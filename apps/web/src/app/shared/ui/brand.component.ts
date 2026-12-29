@@ -26,7 +26,7 @@ import { LocaleService } from '../../core/i18n/locale.service';
       border-radius: 50% 50% 50% 6px;
     }
     small:lang(km) {
-      font-size: 11px;
+      font-size: 11px; line-height:1.5;
     }
     .dark strong,
     .dark small {
@@ -46,17 +46,19 @@ export class BrandComponent {
   selector: 'rb-language',
   template: `<button
     type="button"
-    class="inline-flex gap-2 items-center rounded-pill border border-current/20 px-3 text-[13px] hover:underline"
+    class="inline-flex gap-1 items-center rounded-pill border border-current/20 px-1 text-[13px] hover:underline"
     (click)="i.switchLanguage()"
   >
     <span class="sr-only">{{ i.t('locale') }}</span>
-    <span lang="en" [class.font-bold]="!i.isKhmer()">{{ i.t('languageEn') }}</span><span class="opacity-30"
-      >|</span
-    >
-    <span lang="km" [class.font-bold]="i.isKhmer()" style="font-family:'Noto Sans Khmer'">{{
+    <span lang="en" class="rounded-full px-2 py-1" [class.font-bold]="!i.isKhmer()">{{ i.t('languageEn') }}</span>
+    <span lang="km" class="rounded-full px-2 py-1" [class.font-bold]="i.isKhmer()" style="font-family:'Noto Sans Khmer'">{{
       i.t('languageKm')
     }}</span>
   </button>`,
+ styles: `
+ .font-bold { background:var(--rb-cream-100);color:var(--rb-forest-800) }
+ :host-context(footer) .font-bold {background:rgb(255 255 255 / .15);color:var(--rb-cream-50)}
+ `,
 })
 export class LanguageComponent {
   readonly i = inject(LocaleService);

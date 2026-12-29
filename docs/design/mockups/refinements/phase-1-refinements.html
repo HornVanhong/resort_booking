@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phase 1 Visual Refinements — Before vs. After (Option 4 Hybrid)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Noto+Serif+Khmer:wght@500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --forest-900: #122820; --forest-800: #1b3b2f; --forest-100: #e3eee8;
+    --brass-700: #7a5d30; --brass-500: #b8925a; --brass-300: #d7b477;
+    --cream-50: #f7f3eb; --cream-100: #efeae0; --cream-200: #e6e0d4;
+    --ink-900: #1e2923; --ink-600: #5a665f; --danger: #9c3d32; --danger-bg: #fae7e4;
+  }
+  body {
+    margin: 0; padding: 24px; background: #e9e4da; color: var(--ink-900);
+    font-family: 'DM Sans', 'Noto Sans Khmer', sans-serif;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  h1 { margin: 0 0 6px; font-family: 'Playfair Display', serif; font-size: 32px; color: var(--forest-800); font-weight: 500; }
+  .sub { margin: 0 0 24px; font-size: 13.5px; color: var(--ink-600); }
+  .block {
+    background: var(--cream-50); border: 1px solid #d5cec0; border-radius: 14px;
+    padding: 20px; margin-bottom: 20px;
+  }
+  .block-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+  .block-head h2 { margin: 0; font-size: 15px; font-weight: 700; color: var(--forest-800); }
+  .tag { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+  .t-before { background: #ebe7de; color: #5b635e; }
+  .t-after { background: var(--forest-100); color: #1d5740; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .col-label { display: inline-block; margin-bottom: 8px; }
+
+  /* UI-01 Hero scrim comparison */
+  .hero-sim {
+    position: relative; height: 220px; border-radius: 12px; overflow: hidden; padding: 22px;
+    display: flex; flex-direction: column; justify-content: center; color: #fff;
+    background:
+      radial-gradient(circle at 76% 24%, rgba(244, 206, 134, 0.7), transparent 36%),
+      linear-gradient(180deg, #215b58 0%, #337c78 46%, #184243 100%);
+  }
+  .hero-sim::before { content: ""; position: absolute; inset: 0; }
+  .hero-before::before {
+    background:
+      linear-gradient(90deg, rgba(10,31,23,0.92), rgba(10,31,23,0.81) 48%, rgba(10,31,23,0.08) 76%),
+      linear-gradient(0deg, rgba(10,31,23,0.86), transparent 44%);
+  }
+  .hero-after::before {
+    background:
+      linear-gradient(90deg, rgba(12,34,26,0.78), rgba(12,34,26,0.48) 46%, rgba(12,34,26,0.04) 76%),
+      linear-gradient(0deg, rgba(12,34,26,0.40), transparent 34%);
+  }
+  .hero-sim > * { position: relative; z-index: 2; }
+  .hero-sim h3 { margin: 6px 0 8px; font-family: 'Playfair Display', serif; font-size: 28px; line-height: 1.08; font-weight: 500; }
+  .hero-sim h3 em { color: var(--brass-300); }
+  .cta { display: inline-block; background: var(--brass-300); color: var(--forest-800); padding: 8px 15px; border-radius: 999px; font-size: 11px; font-weight: 700; width: fit-content; }
+  .cap { position: absolute; right: 16px; bottom: 14px; font-size: 10px; text-align: right; color: rgba(255,255,255,0.9); }
+
+  /* UI-02 Compact destination scrim */
+  .dest-sim {
+    position: relative; border-radius: 14px; overflow: hidden; padding: 18px;
+    display: flex; flex-direction: column; justify-content: flex-end; color: #fff;
+    background: linear-gradient(155deg, #277880 0%, #49a89d 52%, #d8c8a2 100%);
+  }
+  .dest-sim::before { content: ""; position: absolute; inset: 0; }
+  .dest-before { height: 150px; }
+  .dest-before::before { background: linear-gradient(0deg, rgba(9,29,22,0.95), rgba(9,29,22,0.82) 102px, transparent 140px); }
+  .dest-after { height: 175px; }
+  .dest-after::before { background: linear-gradient(0deg, rgba(9,29,22,0.84) 0%, rgba(9,29,22,0.48) 44%, transparent 74%); }
+  .dest-sim > * { position: relative; z-index: 2; }
+  .dest-sim strong { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 500; }
+  .dest-sim small { font-size: 11.5px; color: rgba(255,255,255,0.92); }
+
+  /* UI-03 Resort card */
+  .rc { background: #fff; border: 1px solid var(--cream-200); border-radius: 14px; overflow: hidden; }
+  .rc-media {
+    height: 120px; padding: 12px; display: flex; justify-content: space-between; align-items: flex-start;
+    background: linear-gradient(155deg, #1d575e, #488e8b 56%, #d9c49d);
+  }
+  .badge-solid { background: #fff; color: var(--forest-800); font-size: 10px; font-weight: 700; padding: 5px 10px; border-radius: 999px; }
+  .heart-solid { width: 32px; height: 32px; border-radius: 50%; background: #fff; display: grid; place-items: center; color: var(--forest-800); }
+  .heart-glass { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.85); backdrop-filter: blur(6px); display: grid; place-items: center; color: var(--forest-800); box-shadow: 0 2px 8px rgba(0,0,0,0.14); }
+  .rc-body { padding: 14px 16px; }
+  .rc-body h4 { margin: 0; font-family: 'Playfair Display', serif; font-size: 18px; color: var(--forest-800); font-weight: 500; }
+  .rc-foot { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--cream-200); margin-top: 10px; padding-top: 10px; font-size: 12px; color: var(--ink-600); }
+  .rc-foot b { font-size: 17px; color: var(--forest-800); font-variant-numeric: tabular-nums; }
+
+  /* UI-04 Owner banner */
+  .owner-before {
+    background: var(--forest-800); color: #fff; border-radius: 14px; padding: 26px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 150px;
+  }
+  .owner-after {
+    background: var(--forest-800); color: #fff; border-radius: 14px; padding: 24px;
+    display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 20px; align-items: center; min-height: 150px;
+  }
+  .owner-photo {
+    height: 118px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14);
+    background: radial-gradient(circle at 75% 25%, rgba(235,198,128,0.5), transparent 40%), linear-gradient(145deg, #3c5d4c, #8fa387 55%, #d6c5a1);
+  }
+
+  /* UI-05 Category fade */
+  .rail-wrap { position: relative; background: var(--cream-50); border: 1px solid var(--cream-200); border-radius: 10px; padding: 12px; max-width: 340px; overflow: hidden; }
+  .rail { display: flex; gap: 20px; white-space: nowrap; font-size: 12px; color: var(--ink-600); }
+  .rail b { color: var(--forest-800); border-bottom: 2px solid var(--forest-800); padding-bottom: 4px; }
+  .fade-mask { position: absolute; inset: 0 0 0 auto; width: 46px; background: linear-gradient(90deg, transparent, var(--cream-50) 88%); pointer-events: none; }
+
+  /* UI-07 Invalid date */
+  .date-card { background: #fff; border: 1px solid var(--cream-200); border-radius: 12px; padding: 14px; }
+  .d-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .d-field { background: var(--cream-50); border-radius: 8px; padding: 8px 10px; font-size: 11.5px; }
+  .d-field.err { background: #fdf3f1; box-shadow: inset 0 0 0 1px var(--danger); }
+  .d-field small { display: block; font-size: 9px; font-weight: 700; letter-spacing: 0.12em; color: var(--brass-700); text-transform: uppercase; }
+  .err-pill { background: var(--danger-bg); color: var(--danger); padding: 7px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 600; }
+
+  @media (max-width: 780px) { .cols, .owner-after { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Phase 1 Visual Refinements</h1>
+  <p class="sub">Targeted Before vs. After mockups preserving the approved Option 4 Hybrid (Tonlé Editorial × Bayon Discovery) identity. Open alongside <code>PHASE_1_UI_REVIEW.md</code>.</p>
+
+  <!-- UI-01 -->
+  <section class="block">
+    <div class="block-head"><h2>UI-01 · Hero Scrim &amp; Honest Location Caption</h2></div>
+    <div class="cols">
+      <div>
+        <span class="tag t-before col-label">Before — Heavy 0.92 / 0.86 scrim + 01/04</span>
+        <div class="hero-sim hero-before">
+          <small style="color:#d7b477;font-size:9.5px;letter-spacing:0.16em">CAMBODIA · CURATED STAYS</small>
+          <h3>Find your own<br><em>kind of paradise.</em></h3>
+          <span class="cta">Explore resorts →</span>
+          <div class="cap">01 / 04<br>Koh Rong Archipelago</div>
+        </div>
+      </div>
+      <div>
+        <span class="tag t-after col-label">After — Sunlit 0.78 / 0.40 scrim + caption only</span>
+        <div class="hero-sim hero-after">
+          <small style="color:#d7b477;font-size:9.5px;letter-spacing:0.16em">CAMBODIA · CURATED STAYS</small>
+          <h3>Find your own<br><em>kind of paradise.</em></h3>
+          <span class="cta">Explore resorts →</span>
+          <div class="cap">Koh Rong Archipelago</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UI-02 -->
+  <section class="block">
+    <div class="block-head"><h2>UI-02 · Compact Destination Card Scrim &amp; Height</h2></div>
+    <div class="cols">
+      <div>
+        <span class="tag t-before col-label">Before — 210px height, ~69% dark slab</span>
+        <div class="dest-sim dest-before">
+          <small style="color:#d7b477;font-size:9px;letter-spacing:0.14em">BAREFOOT DAYS · 12 SAMPLE STAYS</small>
+          <strong>Koh Rong Samloem</strong>
+          <small>White sand &amp; quiet coves</small>
+        </div>
+      </div>
+      <div>
+        <span class="tag t-after col-label">After — 240px desktop, soft bottom-third ease</span>
+        <div class="dest-sim dest-after">
+          <small style="color:#d7b477;font-size:9px;letter-spacing:0.14em">BAREFOOT DAYS · 12 SAMPLE STAYS</small>
+          <strong>Koh Rong Samloem</strong>
+          <small>White sand &amp; quiet coves</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UI-03 -->
+  <section class="block">
+    <div class="block-head"><h2>UI-03 · Resort Card Photo Serenity &amp; Frosted Heart</h2></div>
+    <div class="cols">
+      <div>
+        <span class="tag t-before col-label">Before — Repeated opaque pill on all 6 cards</span>
+        <article class="rc">
+          <div class="rc-media"><span class="badge-solid">Pay at property</span><span class="heart-solid">♡</span></div>
+          <div class="rc-body"><h4>Song Saa Sanctuary Villa</h4><div class="rc-foot"><span>Private pool · Spa</span><span><b>$285</b> / night</span></div></div>
+        </article>
+      </div>
+      <div>
+        <span class="tag t-after col-label">After — Clean photo + frosted glass heart</span>
+        <article class="rc">
+          <div class="rc-media" style="justify-content:flex-end"><span class="heart-glass">♡</span></div>
+          <div class="rc-body"><h4>Song Saa Sanctuary Villa</h4><div class="rc-foot"><span>Pool · Spa · Pay at property</span><span><b>$285</b> / night</span></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- UI-04 -->
+  <section class="block">
+    <div class="block-head"><h2>UI-04 · Owner Invitation Editorial Balance</h2></div>
+    <div class="cols">
+      <div>
+        <span class="tag t-before col-label">Before — Sparse flat rectangle</span>
+        <div class="owner-before">
+          <div><small style="color:#d7b477;font-size:9.5px;letter-spacing:0.14em">FOR RESORT OWNERS</small><h3 style="margin:6px 0 0;font-family:'Playfair Display',serif;font-size:21px;font-weight:500">Share your corner of Cambodia.</h3></div>
+          <span class="cta">List your resort →</span>
+        </div>
+      </div>
+      <div>
+        <span class="tag t-after col-label">After — 2-column with supporting copy &amp; imagery</span>
+        <div class="owner-after">
+          <div>
+            <small style="color:#d7b477;font-size:9.5px;letter-spacing:0.14em">FOR RESORT OWNERS</small>
+            <h3 style="margin:6px 0 6px;font-family:'Playfair Display',serif;font-size:21px;font-weight:500">Share your corner of Cambodia.</h3>
+            <p style="margin:0 0 12px;font-size:11.5px;color:#d6dfd9;line-height:1.5">Publish your sanctuary after review and welcome guests with pay-at-property bookings.</p>
+            <span class="cta">List your resort →</span>
+          </div>
+          <div class="owner-photo" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UI-05 & UI-07 -->
+  <section class="block">
+    <div class="block-head"><h2>UI-05 · Category Rail Fade &amp; UI-07 · Invalid Date Highlighting</h2></div>
+    <div class="cols">
+      <div>
+        <span class="tag t-after col-label">Mobile Category Rail (with cream fade cue)</span>
+        <div class="rail-wrap">
+          <div class="rail"><b>All stays</b><span>Island</span><span>Riverside</span><span>Jungle</span><span>Heritage</span><span>Wellness</span></div>
+          <div class="fade-mask"></div>
+        </div>
+      </div>
+      <div>
+        <span class="tag t-after col-label">Invalid Date State (field borders + tinted alert)</span>
+        <div class="date-card">
+          <div class="d-row">
+            <div class="d-field err"><small>Check-in</small>14 Feb 2028</div>
+            <div class="d-field err"><small>Check-out</small>14 Feb 2028</div>
+          </div>
+          <div class="err-pill">⚠ Check-out must be after check-in.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

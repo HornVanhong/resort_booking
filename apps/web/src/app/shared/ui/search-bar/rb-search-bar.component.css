@@ -39,7 +39,7 @@ form {
   letter-spacing: 0.14em;
 }
 .eyebrow:lang(km) {
-  font-size: 12px;
+  font-size:12.5px;letter-spacing:0;
 }
 .submit {
   border-radius: 10px;
@@ -96,13 +96,14 @@ form {
   }
 }
 @media (max-width: 639px) {
+ :host {margin-top:-24px}
   form {
     padding: 12px;
     font-size: 13px;
   }
   .segment,
   .segment:not(.destination) {
-    padding: 9px 10px;
+    padding: 10px 12px;
   }
   .destination,
   #guests {
@@ -121,4 +122,16 @@ form {
   #checkOut rb-icon {
     display: none;
   }
+}
+@supports (appearance: base-select) {
+  select, select::picker(select) {appearance:base-select}
+  select::picker(select) {
+    border:1px solid var(--rb-cream-200);
+    border-radius:10px;
+    color:var(--rb-forest-800);
+    padding:6px;
+    font:inherit;
+  }
+  option {padding:8px 12px; min-height:44px; border-radius:6px}
+  option:checked,option:hover {background:var(--rb-cream-100)}
 }

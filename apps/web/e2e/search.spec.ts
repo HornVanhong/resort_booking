@@ -3,7 +3,7 @@ import { test, expect, openSearch, invalidRange, choose, changeCounts, screensho
 test('TC-006 select and clear destination', async ({ page, lang, copy }) => {
   await openSearch(page, lang);
   await expect(page.locator('option')).toHaveCount(7);
-  await expect(page.locator('label [aria-hidden=true]').last()).toHaveText(lang === 'km' ? 'កំពត' : 'Kampot');
+  await expect(page.locator('label.destination span[aria-hidden=true]:not(rb-icon)')).toHaveText(lang === 'km' ? 'កំពត' : 'Kampot');
   await page.locator('select').selectOption('');
   await page.locator('.submit').click();
   await expect(page.locator('dd').first()).toHaveText(copy.any);

@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resort Booking Cambodia — Three Homepage Concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Noto+Serif+Khmer:wght@500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--background, #f4f4f5);
+    color: var(--foreground, #18181b);
+    font-family: 'Inter', var(--font-sans, system-ui), sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .switcher-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 0 14px 0;
+  }
+  .switcher-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tab-btn {
+    border: 1px solid var(--border, #d4d4d8);
+    background: var(--card, #ffffff);
+    color: var(--muted-foreground, #52525b);
+    font: 600 12px/1 'Inter', sans-serif;
+    padding: 9px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 150ms ease;
+  }
+  .tab-btn:hover {
+    background: var(--accent, #e4e4e7);
+    color: var(--accent-foreground, #18181b);
+  }
+  .tab-btn.active {
+    background: #1b3b2f;
+    border-color: #1b3b2f;
+    color: #f7f3eb;
+  }
+  .locale-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--border, #d4d4d8);
+    background: var(--card, #ffffff);
+    color: var(--foreground, #18181b);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font: 600 11px/1 'Inter', 'Noto Sans Khmer', sans-serif;
+    cursor: pointer;
+  }
+  .locale-pill span.sep { color: var(--muted-foreground, #a1a1aa); }
+  .locale-pill span.on { color: #1b3b2f; font-weight: 700; }
+
+  .concept-panel { display: none; }
+  .concept-panel.active { display: block; }
+
+  .frame {
+    border-radius: var(--radius, 12px);
+    overflow: hidden;
+    border: 1px solid var(--border, #d4d4d8);
+    box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.22);
+    background: #fff;
+  }
+  .browser-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px;
+    background: #efede8;
+    border-bottom: 1px solid #dedad1;
+    font-size: 11px;
+    color: #6b6860;
+  }
+  .dots { display: flex; gap: 5px; }
+  .dots i { width: 8px; height: 8px; border-radius: 50%; display: block; }
+  .dots i:nth-child(1) { background: #e07b67; }
+  .dots i:nth-child(2) { background: #e5be6c; }
+  .dots i:nth-child(3) { background: #77b28c; }
+  .url {
+    flex: 1;
+    background: rgba(255,255,255,0.75);
+    border: 1px solid #dcd7ce;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font: 500 10.5px/1.2 'Inter', monospace;
+    color: #4f4d46;
+  }
+
+  .km { display: none; font-family: 'Noto Sans Khmer', sans-serif; }
+  .is-km .en { display: none; }
+  .is-km .km { display: inline; }
+  .is-km .km-block { display: block; }
+  .km-block { display: none; }
+  .is-km .en-block { display: none; }
+  .en-block { display: block; }
+
+  /* =========================================================
+     CONCEPT A — TONLE EDITORIAL (Quiet Luxury Magazine)
+     ========================================================= */
+  .ca {
+    background: #f7f3eb;
+    color: #1e2923;
+    font-family: 'DM Sans', 'Noto Sans Khmer', sans-serif;
+  }
+  .ca-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 32px;
+    background: #ffffff;
+    border-bottom: 1px solid #e6e0d4;
+  }
+  .ca-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .ca-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 50% 50% 50% 6px;
+    background: #1b3b2f;
+    display: grid;
+    place-items: center;
+    color: #e8cfa0;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-style: italic;
+  }
+  .ca-brand-text {
+    line-height: 1.05;
+  }
+  .ca-brand-text strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #1b3b2f;
+  }
+  .ca-brand-text strong span { color: #a7824b; font-weight: 500; }
+  .ca-brand-text small {
+    font-size: 8px;
+    letter-spacing: 0.24em;
+    color: #7c7f77;
+    text-transform: uppercase;
+  }
+  .ca-links {
+    display: flex;
+    gap: 24px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #546058;
+  }
+  .ca-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .ca-btn-forest {
+    background: #1b3b2f;
+    color: #f7f3eb;
+    padding: 9px 15px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .ca-hero {
+    position: relative;
+    min-height: 330px;
+    padding: 54px 44px 72px;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 78% 24%, rgba(235, 198, 128, 0.45), transparent 36%),
+      linear-gradient(180deg, #1d4a46 0%, #26605d 36%, #1c5055 58%, #14393b 100%);
+    color: #ffffff;
+  }
+  .ca-hero-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .ca-hero-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(16, 36, 28, 0.84) 0%, rgba(16, 36, 28, 0.48) 48%, rgba(16, 36, 28, 0.14) 100%);
+  }
+  .ca-hero-copy {
+    position: relative;
+    max-width: 440px;
+    z-index: 2;
+  }
+  .ca-eyebrow {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: #e4c996;
+    text-transform: uppercase;
+  }
+  .ca-h1 {
+    margin: 12px 0 12px;
+    font-family: 'Playfair Display', 'Noto Serif Khmer', serif;
+    font-size: 42px;
+    line-height: 1.08;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .is-km .ca-h1 { font-size: 32px; line-height: 1.45; letter-spacing: 0; }
+  .ca-h1 em { color: #e2c58d; font-style: italic; }
+  .ca-sub {
+    margin: 0 0 22px;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: rgba(247, 243, 235, 0.88);
+    max-width: 340px;
+  }
+  .ca-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #d6b479;
+    color: #1b3b2f;
+    padding: 11px 18px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .ca-hero-meta {
+    position: absolute;
+    right: 32px;
+    bottom: 50px;
+    z-index: 2;
+    text-align: right;
+    color: rgba(255,255,255,0.88);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+  .ca-hero-meta strong { display: block; font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 500; letter-spacing: 0; }
+  .ca-search-wrap {
+    position: relative;
+    z-index: 5;
+    margin: -30px 36px 0;
+  }
+  .ca-search {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.15fr auto;
+    align-items: center;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 10px 10px 10px 18px;
+    border: 1px solid #e6e0d4;
+    box-shadow: 0 18px 36px -14px rgba(27, 59, 47, 0.18);
+  }
+  .ca-field {
+    padding: 4px 14px 4px 0;
+    margin-right: 14px;
+    border-right: 1px solid #ebe6dc;
+  }
+  .ca-field span {
+    display: block;
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #9b835b;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  .ca-field strong {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #24332a;
+  }
+  .ca-search-btn {
+    background: #1b3b2f;
+    color: #fff;
+    padding: 13px 18px;
+    border-radius: 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .ca-section {
+    padding: 36px 36px 30px;
+  }
+  .ca-sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 18px;
+  }
+  .ca-sec-head h2 {
+    margin: 4px 0 0;
+    font-family: 'Playfair Display', 'Noto Serif Khmer', serif;
+    font-size: 26px;
+    font-weight: 500;
+    color: #1b3b2f;
+  }
+  .ca-sec-head h2 em { color: #a7824b; }
+  .ca-sec-link {
+    font-size: 11px;
+    font-weight: 600;
+    color: #1b3b2f;
+    border-bottom: 1px solid #b8925a;
+    padding-bottom: 4px;
+  }
+  .ca-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr 1fr;
+    gap: 14px;
+  }
+  .ca-dest {
+    position: relative;
+    height: 158px;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 16px;
+    color: #fff;
+  }
+  .ca-dest::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(14, 30, 23, 0.78) 0%, rgba(14, 30, 23, 0.08) 65%);
+  }
+  .ca-dest > * { position: relative; z-index: 2; }
+  .ca-dest-kr { background: linear-gradient(155deg, #277880 0%, #3ca29e 48%, #d7c7a2 100%); }
+  .ca-dest-kp { background: linear-gradient(155deg, #355849 0%, #5f7f67 52%, #b8b39a 100%); }
+  .ca-dest-sr { background: linear-gradient(155deg, #62503e 0%, #9b7f5e 45%, #374a3e 100%); }
+  .ca-dest span { font-size: 8.5px; letter-spacing: 0.16em; color: #e8cfa0; font-weight: 700; }
+  .ca-dest strong { font-family: 'Playfair Display', 'Noto Serif Khmer', serif; font-size: 21px; font-weight: 500; margin-top: 3px; }
+  .ca-dest small { font-size: 10px; color: rgba(255,255,255,0.85); }
+  .ca-trust {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 18px;
+    padding: 12px 18px;
+    border-top: 1px solid #e3dccf;
+    font-size: 10.5px;
+    color: #56635b;
+  }
+  .ca-trust b { color: #1b3b2f; }
+
+  /* =========================================================
+     CONCEPT B — BAYON DISCOVERY (Marketplace-First Utility)
+     ========================================================= */
+  .cb {
+    background: #faf9f6;
+    color: #1c2420;
+    font-family: 'Inter', 'Noto Sans Khmer', sans-serif;
+  }
+  .cb-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 24px;
+    background: #ffffff;
+    border-bottom: 1px solid #e9e6df;
+  }
+  .cb-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #2f5d50;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .cb-dot { width: 10px; height: 10px; border-radius: 50%; background: #c26d4a; display: inline-block; }
+  .cb-pill-search {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #dfdcd4;
+    border-radius: 999px;
+    padding: 5px 6px 5px 16px;
+    gap: 14px;
+    box-shadow: 0 4px 14px rgba(28, 36, 32, 0.06);
+    font-size: 11px;
+  }
+  .cb-pill-search .div { width: 1px; height: 18px; background: #e5e2da; }
+  .cb-pill-search strong { font-weight: 600; color: #1c2420; }
+  .cb-pill-search span { color: #6c7570; }
+  .cb-lens {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #2f5d50;
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+  }
+  .cb-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .cb-avatar {
+    border: 1px solid #dcd9d1;
+    padding: 5px 10px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #1c2420;
+  }
+  .cb-cats {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 24px;
+    background: #ffffff;
+    border-bottom: 1px solid #ece9e2;
+  }
+  .cb-cat-list {
+    display: flex;
+    gap: 18px;
+    overflow: hidden;
+  }
+  .cb-cat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    color: #6a736e;
+    padding-bottom: 6px;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+  }
+  .cb-cat.active {
+    color: #1c2420;
+    font-weight: 600;
+    border-bottom-color: #2f5d50;
+  }
+  .cb-cat svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.7; }
+  .cb-filter-btn {
+    border: 1px solid #d7d3cb;
+    background: #fff;
+    border-radius: 10px;
+    padding: 7px 12px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #1c2420;
+    white-space: nowrap;
+  }
+  .cb-body {
+    position: relative;
+    padding: 20px 24px 36px;
+  }
+  .cb-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .cb-card {}
+  .cb-img {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+  .cb-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #2f5d50;
+    font-size: 8.5px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 999px;
+  }
+  .cb-heart {
+    position: absolute;
+    top: 8px;
+    right: 9px;
+    color: rgba(255,255,255,0.95);
+    font-size: 14px;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+  }
+  .cb-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 11.5px;
+  }
+  .cb-meta strong { font-weight: 600; color: #1c2420; }
+  .cb-meta span { font-size: 10.5px; color: #1c2420; white-space: nowrap; }
+  .cb-loc { font-size: 10.5px; color: #6c7570; margin-top: 2px; }
+  .cb-price { font-size: 11.5px; margin-top: 4px; color: #1c2420; font-variant-numeric: tabular-nums; }
+  .cb-price b { font-weight: 700; }
+  .cb-price span { color: #6c7570; font-weight: 400; }
+  .cb-map-pill {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    background: #1c2420;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 9px 18px;
+    border-radius: 999px;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.2);
+  }
+
+  /* =========================================================
+     CONCEPT C — MEKONG PAVILION (Split-Frame Khmer Modernism)
+     ========================================================= */
+  .cc {
+    background: #efeae0;
+    color: #162a30;
+    font-family: 'DM Sans', 'Noto Sans Khmer', sans-serif;
+  }
+  .cc-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 32px;
+    border-bottom: 1px solid #dfd7c9;
+  }
+  .cc-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: #162a30;
+  }
+  .cc-links { display: flex; gap: 24px; font-size: 11.5px; font-weight: 500; color: #405358; }
+  .cc-btn-outline {
+    border: 1px solid #162a30;
+    color: #162a30;
+    padding: 7px 14px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .cc-split {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 28px;
+    padding: 28px 32px 32px;
+    align-items: center;
+  }
+  .cc-eyebrow {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: #a86b55;
+    text-transform: uppercase;
+  }
+  .cc-h1 {
+    margin: 10px 0 18px;
+    font-family: 'Cormorant Garamond', 'Noto Serif Khmer', serif;
+    font-size: 46px;
+    line-height: 1.02;
+    font-weight: 600;
+    color: #162a30;
+  }
+  .is-km .cc-h1 { font-size: 32px; line-height: 1.45; }
+  .cc-h1 em { color: #a86b55; font-style: italic; font-weight: 500; }
+  .cc-form-card {
+    background: #faf8f4;
+    border: 1px solid #dfd7c9;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 14px 32px -18px rgba(22, 42, 48, 0.2);
+  }
+  .cc-input {
+    border: 1px solid #ded6c7;
+    background: #fff;
+    border-radius: 6px;
+    padding: 9px 12px;
+    margin-bottom: 10px;
+  }
+  .cc-input span { display: block; font-size: 8.5px; font-weight: 700; letter-spacing: 0.14em; color: #7a8580; text-transform: uppercase; }
+  .cc-input strong { font-size: 11.5px; color: #162a30; font-weight: 500; }
+  .cc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cc-submit {
+    width: 100%;
+    text-align: center;
+    background: #162a30;
+    color: #efeae0;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+  .cc-micro {
+    margin-top: 10px;
+    font-size: 10px;
+    color: #5b6a6c;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .cc-arch-wrap {
+    position: relative;
+    height: 365px;
+    border-radius: 210px 210px 8px 8px;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 68% 22%, rgba(244, 212, 160, 0.65), transparent 36%),
+      linear-gradient(180deg, #b88a68 0%, #7d8f7d 45%, #27484f 78%, #162a30 100%);
+    box-shadow: 0 22px 44px -20px rgba(22, 42, 48, 0.35);
+  }
+  .cc-caption {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 18px;
+    background: rgba(250, 248, 244, 0.92);
+    backdrop-filter: blur(8px);
+    border-radius: 8px;
+    padding: 11px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #162a30;
+    font-size: 11px;
+  }
+  .cc-caption strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 16px; }
+  .cc-caption span { color: #5b6a6c; font-size: 10px; }
+  .cc-caption b { font-variant-numeric: tabular-nums; color: #a86b55; }
+  .cc-band {
+    background: #162a30;
+    color: #efeae0;
+    padding: 20px 32px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .cc-band h3 { margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 500; }
+  .cc-band p { margin: 3px 0 0; font-size: 10.5px; color: #b8c2be; }
+  .cc-thumbs { display: flex; gap: 10px; }
+  .cc-thumb {
+    width: 104px;
+    padding: 10px;
+    border-radius: 6px;
+    background: rgba(239, 234, 224, 0.08);
+    border: 1px solid rgba(239, 234, 224, 0.16);
+    font-size: 10.5px;
+    color: #efeae0;
+  }
+  .cc-thumb small { display: block; color: #d8a790; font-size: 8.5px; letter-spacing: 0.1em; margin-bottom: 3px; }
+
+  /* Rationale footer strip */
+  .meta-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .meta-card {
+    background: var(--card, #ffffff);
+    border: 1px solid var(--border, #e4e4e7);
+    border-radius: var(--radius, 10px);
+    padding: 12px 14px;
+    font-size: 11.5px;
+    line-height: 1.5;
+  }
+  .meta-card strong {
+    display: block;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted-foreground, #71717a);
+    margin-bottom: 4px;
+  }
+  .swatches { display: flex; gap: 6px; margin-top: 6px; align-items: center; }
+  .sw { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.12); }
+
+  @media (max-width: 720px) {
+    .ca-links, .cc-links, .ca-hero-meta { display: none; }
+    .ca-search { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .ca-field { border-right: 0; margin: 0; padding: 4px; }
+    .ca-grid { grid-template-columns: 1fr; }
+    .cb-grid { grid-template-columns: 1fr 1fr; }
+    .cb-pill-search span, .cb-pill-search .div { display: none; }
+    .cc-split { grid-template-columns: 1fr; }
+    .cc-band { flex-direction: column; align-items: flex-start; }
+    .meta-bar { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="switcher-bar">
+  <div class="switcher-tabs" role="tablist" aria-label="Homepage concepts">
+    <button class="tab-btn active" role="tab" aria-selected="true" onclick="selectConcept('a', this)">Concept A · Tonlé Editorial</button>
+    <button class="tab-btn" role="tab" aria-selected="false" onclick="selectConcept('b', this)">Concept B · Bayon Discovery</button>
+    <button class="tab-btn" role="tab" aria-selected="false" onclick="selectConcept('c', this)">Concept C · Mekong Pavilion</button>
+  </div>
+  <button class="locale-pill" type="button" onclick="toggleLocale(this)" aria-label="Toggle preview language">
+    <span id="loc-en" class="on">EN</span><span class="sep">|</span><span id="loc-km">ខ្មែរ</span>
+  </button>
+</div>
+
+<div id="stage">
+  <!-- CONCEPT A -->
+  <section id="panel-a" class="concept-panel active">
+    <div class="frame ca">
+      <div class="browser-bar">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="url">resortescape.com.kh/<span class="en">en</span><span class="km">km</span></div>
+      </div>
+      <nav class="ca-nav">
+        <div class="ca-brand">
+          <div class="ca-mark">r</div>
+          <div class="ca-brand-text">
+            <strong>resort<span>escape</span></strong>
+            <small>Cambodia</small>
+          </div>
+        </div>
+        <div class="ca-links">
+          <span><span class="en">Explore</span><span class="km">ស្វែងរក</span></span>
+          <span><span class="en">Destinations</span><span class="km">គោលដៅ</span></span>
+          <span><span class="en">Experiences</span><span class="km">បទពិសោធន៍</span></span>
+          <span><span class="en">Journal</span><span class="km">រឿងរ៉ាវ</span></span>
+        </div>
+        <div class="ca-actions">
+          <span><span class="en">EN | ខ្មែរ</span><span class="km">ខ្មែរ | EN</span></span>
+          <span><span class="en">Sign in</span><span class="km">ចូលគណនី</span></span>
+          <span class="ca-btn-forest"><span class="en">List your resort</span><span class="km">ចុះឈ្មោះរីសត</span></span>
+        </div>
+      </nav>
+
+      <div class="ca-hero">
+        <svg class="ca-hero-art" viewBox="0 0 1000 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <!-- Distant island horizon -->
+          <path d="M440 205 Q580 150 710 188 Q830 140 1000 175 L1000 225 L440 225 Z" fill="#183f3d" opacity="0.72"/>
+          <!-- Sun glow -->
+          <circle cx="790" cy="95" r="46" fill="#f3d8a4" opacity="0.7"/>
+          <circle cx="790" cy="95" r="95" fill="#f3d8a4" opacity="0.16"/>
+          <!-- Infinity pool plane -->
+          <rect x="430" y="218" width="570" height="162" fill="#2d7a78" opacity="0.86"/>
+          <rect x="430" y="218" width="570" height="4" fill="#d8e9e4" opacity="0.7"/>
+          <!-- Water shimmer lines -->
+          <path d="M680 245 H880 M710 264 H855 M650 286 H900 M725 308 H840" stroke="#e9d2a2" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+          <!-- Teak pavilion roof silhouette -->
+          <path d="M510 178 L635 128 L760 178 Z" fill="#192922" opacity="0.92"/>
+          <rect x="548" y="178" width="8" height="42" fill="#192922" opacity="0.9"/>
+          <rect x="714" y="178" width="8" height="42" fill="#192922" opacity="0.9"/>
+          <rect x="545" y="198" width="180" height="12" fill="#3a2c20" opacity="0.85"/>
+          <!-- Palm fronds right -->
+          <path d="M980 340 Q940 210 895 110" stroke="#132b22" stroke-width="8" fill="none"/>
+          <path d="M895 110 Q830 95 795 130 M895 110 Q855 58 805 68 M895 110 Q930 55 985 75 M895 110 Q948 100 995 138" stroke="#132b22" stroke-width="6" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="ca-hero-shade"></div>
+        <div class="ca-hero-copy">
+          <div class="ca-eyebrow"><span class="en">CAMBODIA · CURATED TROPICAL STAYS</span><span class="km">កម្ពុជា · កន្លែងស្នាក់នៅជ្រើសរើសពិសេស</span></div>
+          <h1 class="ca-h1">
+            <span class="en">Find your own<br><em>kind of paradise.</em></span>
+            <span class="km">ស្វែងរកទីកន្លែង<br><em>សម្រាកកាយក្នុងក្តីស្រមៃ</em></span>
+          </h1>
+          <p class="ca-sub">
+            <span class="en">Handpicked sanctuaries from turquoise islands in Koh Rong to misty riverside retreats in Kampot.</span>
+            <span class="km">រីសតល្អឯកនៅកម្ពុជា ចាប់ពីកោះរ៉ុងសមុទ្រខៀវស្រងាត់ រហូតដល់មាត់ទន្លេកំពតដ៏ស្ងប់ស្ងាត់។</span>
+          </p>
+          <span class="ca-cta"><span class="en">Explore resorts →</span><span class="km">មើលរីសតទាំងអស់ →</span></span>
+        </div>
+        <div class="ca-hero-meta">
+          <span>01 / 04</span>
+          <strong>Koh Rong · Song Saa Corridor</strong>
+        </div>
+      </div>
+
+      <div class="ca-search-wrap">
+        <div class="ca-search">
+          <div class="ca-field">
+            <span><span class="en">Destination</span><span class="km">គោលដៅ</span></span>
+            <strong><span class="en">Koh Rong, Kampot, Siem Reap…</span><span class="km">កោះរ៉ុង, កំពត, សៀមរាប…</span></strong>
+          </div>
+          <div class="ca-field">
+            <span><span class="en">Check in</span><span class="km">ថ្ងៃចូល</span></span>
+            <strong><span class="en">14 Jan 2027</span><span class="km">14 មករា 2027</span></strong>
+          </div>
+          <div class="ca-field">
+            <span><span class="en">Check out</span><span class="km">ថ្ងៃចេញ</span></span>
+            <strong><span class="en">17 Jan 2027</span><span class="km">17 មករា 2027</span></strong>
+          </div>
+          <div class="ca-field" style="border-right:0">
+            <span><span class="en">Guests</span><span class="km">ភ្ញៀវ</span></span>
+            <strong><span class="en">2 guests · 1 room</span><span class="km">ភ្ញៀវ 2 នាក់ · 1 បន្ទប់</span></strong>
+          </div>
+          <div class="ca-search-btn"><span class="en">Search stays</span><span class="km">ស្វែងរក</span></div>
+        </div>
+      </div>
+
+      <div class="ca-section">
+        <div class="ca-sec-head">
+          <div>
+            <div class="ca-eyebrow" style="color:#9b835b"><span class="en">DESTINATIONS</span><span class="km">គោលដៅពេញនិយម</span></div>
+            <h2><span class="en">Places worth <em>getting lost in.</em></span><span class="km">ទីកន្លែងដែល<em>គួរទៅទស្សនា</em></span></h2>
+          </div>
+          <span class="ca-sec-link"><span class="en">All destinations ↗</span><span class="km">គោលដៅទាំងអស់ ↗</span></span>
+        </div>
+        <div class="ca-grid">
+          <div class="ca-dest ca-dest-kr">
+            <span><span class="en">ISLAND LIFE · 18 STAYS</span><span class="km">ជីវិតកោះ · 18 រីសត</span></span>
+            <strong><span class="en">Koh Rong</span><span class="km">កោះរ៉ុង</span></strong>
+            <small><span class="en">Turquoise lagoons &amp; overwater villas</span><span class="km">ទឹកសមុទ្រថ្លា និងវីឡាលើទឹក</span></small>
+          </div>
+          <div class="ca-dest ca-dest-kp">
+            <span><span class="en">SLOW LIVING · 14 STAYS</span><span class="km">សម្រាកកាយ · 14 រីសត</span></span>
+            <strong><span class="en">Kampot</span><span class="km">កំពត</span></strong>
+            <small><span class="en">Riverside calm &amp; Bokor mist</span><span class="km">មាត់ទន្លេស្ងប់ស្ងាត់ និងជួរភ្នំបូកគោ</span></small>
+          </div>
+          <div class="ca-dest ca-dest-sr">
+            <span><span class="en">HERITAGE · 24 STAYS</span><span class="km">បេតិកភណ្ឌ · 24 រីសត</span></span>
+            <strong><span class="en">Siem Reap</span><span class="km">សៀមរាប</span></strong>
+            <small><span class="en">Walled gardens &amp; Angkor light</span><span class="km">សួនត្រូពិក និងពន្លឺអង្គរ</span></small>
+          </div>
+        </div>
+        <div class="ca-trust">
+          <span><b>✓</b> <span class="en">Admin-verified resorts</span><span class="km">រីសតត្រួតពិនិត្យរួចរាល់</span></span>
+          <span><b>$</b> <span class="en">Transparent USD pricing</span><span class="km">តម្លៃ USD ច្បាស់លាស់</span></span>
+          <span><b>⌂</b> <span class="en">Pay directly at property</span><span class="km">ទូទាត់ផ្ទាល់នៅរីសត</span></span>
+          <span><b>⚡</b> <span class="en">Instant confirmed inventory</span><span class="km">បញ្ជាក់បន្ទប់ភ្លាមៗ</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="meta-bar">
+      <div class="meta-card"><strong>Design Personality</strong>Quiet sanctuary magazine (Aman × Song Saa). Aspirational photography first, calm pacing, elevated perceived value.</div>
+      <div class="meta-card"><strong>Color Direction</strong><div class="swatches"><i class="sw" style="background:#1b3b2f"></i><i class="sw" style="background:#f7f3eb"></i><i class="sw" style="background:#b8925a"></i><i class="sw" style="background:#1e2923"></i><span>Forest · Limestone · Brass</span></div></div>
+      <div class="meta-card"><strong>Strength / Trade-off</strong>Strongest emotional brand storytelling. Only destination cards sit above the fold; individual rooms are one click deeper.</div>
+    </div>
+  </section>
+
+  <!-- CONCEPT B -->
+  <section id="panel-b" class="concept-panel">
+    <div class="frame cb">
+      <div class="browser-bar">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="url">resortescape.com.kh/<span class="en">en</span><span class="km">km</span>?category=all</div>
+      </div>
+      <nav class="cb-nav">
+        <div class="cb-brand"><i class="cb-dot"></i>resortescape</div>
+        <div class="cb-pill-search">
+          <strong><span class="en">Anywhere in Cambodia</span><span class="km">គ្រប់ទីកន្លែងក្នុងកម្ពុជា</span></strong>
+          <i class="div"></i>
+          <span><span class="en">Any dates</span><span class="km">កាលបរិច្ឆេទ</span></span>
+          <i class="div"></i>
+          <span><span class="en">2 guests</span><span class="km">ភ្ញៀវ 2 នាក់</span></span>
+          <span class="cb-lens">⌕</span>
+        </div>
+        <div class="cb-right">
+          <span><span class="en">EN | ខ្មែរ</span><span class="km">ខ្មែរ | EN</span></span>
+          <span style="color:#4b5550"><span class="en">List resort</span><span class="km">ចុះឈ្មោះ</span></span>
+          <span class="cb-avatar">≡ ●</span>
+        </div>
+      </nav>
+      <div class="cb-cats">
+        <div class="cb-cat-list">
+          <div class="cb-cat active"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg><span class="en">All stays</span><span class="km">ទាំងអស់</span></div>
+          <div class="cb-cat"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M2 19c4-3 8-3 10 0 2-3 6-3 10 0M12 10v6"/></svg><span class="en">Island</span><span class="km">កោះ</span></div>
+          <div class="cb-cat"><svg viewBox="0 0 24 24"><path d="M2 12c3-4 6 4 10 0s7 4 10 0M2 17c3-4 6 4 10 0s7 4 10 0"/></svg><span class="en">Riverside</span><span class="km">មាត់ទន្លេ</span></div>
+          <div class="cb-cat"><svg viewBox="0 0 24 24"><path d="M12 3l6 8h-3l4 6H5l4-6H6zM12 17v4"/></svg><span class="en">Jungle</span><span class="km">ព្រៃភ្នំ</span></div>
+          <div class="cb-cat"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 20V9l6-5 6 5v11M10 20v-5h4v5"/></svg><span class="en">Heritage</span><span class="km">បេតិកភណ្ឌ</span></div>
+          <div class="cb-cat"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span class="en">Wellness</span><span class="km">សុខភាព</span></div>
+          <div class="cb-cat"><svg viewBox="0 0 24 24"><rect x="3" y="10" width="18" height="7" rx="2"/><path d="M7 10V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/></svg><span class="en">Pool Villa</span><span class="km">វីឡាអាងទឹក</span></div>
+          <div class="cb-cat"><svg viewBox="0 0 24 24"><path d="M4 17l4-8 4 5 3-4 5 7z"/></svg><span class="en">Highlands</span><span class="km">ខ្ពង់រាប</span></div>
+        </div>
+        <div class="cb-filter-btn">⊞ <span class="en">Filters</span><span class="km">តម្រង</span></div>
+      </div>
+
+      <div class="cb-body">
+        <div class="cb-grid">
+          <div class="cb-card">
+            <div class="cb-img" style="background:linear-gradient(160deg,#1d6d74,#4db3ad 55%,#d4c29a)">
+              <span class="cb-badge"><span class="en">Pay at property</span><span class="km">ទូទាត់នៅរីសត</span></span>
+              <span class="cb-heart">♡</span>
+            </div>
+            <div class="cb-meta"><strong>Koh Rong Pearl Villa</strong><span>★ 4.9</span></div>
+            <div class="cb-loc"><span class="en">Koh Rong, Sihanoukville</span><span class="km">កោះរ៉ុង, ព្រះសីហនុ</span></div>
+            <div class="cb-price"><b>$285</b> <span>/ <span class="en">night</span><span class="km">យប់</span></span></div>
+          </div>
+          <div class="cb-card">
+            <div class="cb-img" style="background:linear-gradient(160deg,#2c4f41,#64896f 58%,#cfc8b4)">
+              <span class="cb-heart">♡</span>
+            </div>
+            <div class="cb-meta"><strong>Praek River Sanctuary</strong><span>★ 4.8</span></div>
+            <div class="cb-loc"><span class="en">Kampot River</span><span class="km">ដងទន្លេកំពត</span></div>
+            <div class="cb-price"><b>$145</b> <span>/ <span class="en">night</span><span class="km">យប់</span></span></div>
+          </div>
+          <div class="cb-card">
+            <div class="cb-img" style="background:linear-gradient(160deg,#5b4836,#a4815d 52%,#3a5447)">
+              <span class="cb-badge"><span class="en">Pay at property</span><span class="km">ទូទាត់នៅរីសត</span></span>
+              <span class="cb-heart">♡</span>
+            </div>
+            <div class="cb-meta"><strong>Angkor Courtyard House</strong><span>★ 4.9</span></div>
+            <div class="cb-loc"><span class="en">Siem Reap</span><span class="km">សៀមរាប</span></div>
+            <div class="cb-price"><b>$195</b> <span>/ <span class="en">night</span><span class="km">យប់</span></span></div>
+          </div>
+          <div class="cb-card">
+            <div class="cb-img" style="background:linear-gradient(160deg,#2e4a52,#658d91 55%,#c7b89c)">
+              <span class="cb-heart">♡</span>
+            </div>
+            <div class="cb-meta"><strong>Kep Cliffside Retreat</strong><span>★ 4.7</span></div>
+            <div class="cb-loc"><span class="en">Kep Province</span><span class="km">ខេត្តកែប</span></div>
+            <div class="cb-price"><b>$165</b> <span>/ <span class="en">night</span><span class="km">យប់</span></span></div>
+          </div>
+          <div class="cb-card">
+            <div class="cb-img" style="background:linear-gradient(160deg,#223d2d,#4d6f4e 55%,#bfa77a)">
+              <span class="cb-heart">♡</span>
+            </div>
+            <div class="cb-meta"><strong>Cardamom Canopy Lodge</strong><span>★ 4.9</span></div>
+            <div class="cb-loc"><span class="en">Koh Kong</span><span class="km">កោះកុង</span></div>
+            <div class="cb-price"><b>$240</b> <span>/ <span class="en">night</span><span class="km">យប់</span></span></div>
+          </div>
+          <div class="cb-card">
+            <div class="cb-img" style="background:linear-gradient(160deg,#3d6e70,#7ab5a9 55%,#e1d6b8)">
+              <span class="cb-badge"><span class="en">New</span><span class="km">ថ្មី</span></span>
+              <span class="cb-heart">♡</span>
+            </div>
+            <div class="cb-meta"><strong>Saracen Bay Bungalows</strong><span>★ 4.8</span></div>
+            <div class="cb-loc"><span class="en">Koh Rong Samloem</span><span class="km">កោះរ៉ុងសន្លឹម</span></div>
+            <div class="cb-price"><b>$178</b> <span>/ <span class="en">night</span><span class="km">យប់</span></span></div>
+          </div>
+          <div class="cb-card">
+            <div class="cb-img" style="background:linear-gradient(160deg,#4c5840,#87926f 55%,#d2c4a6)">
+              <span class="cb-heart">♡</span>
+            </div>
+            <div class="cb-meta"><strong>Mondulkiri Pine Resort</strong><span>★ 4.8</span></div>
+            <div class="cb-loc"><span class="en">Sen Monorom</span><span class="km">មណ្ឌលគិរី</span></div>
+            <div class="cb-price"><b>$132</b> <span>/ <span class="en">night</span><span class="km">យប់</span></span></div>
+          </div>
+          <div class="cb-card">
+            <div class="cb-img" style="background:linear-gradient(160deg,#6e5344,#c28969 52%,#2a4649)">
+              <span class="cb-heart">♡</span>
+            </div>
+            <div class="cb-meta"><strong>Borei Heritage Pool</strong><span>★ 4.9</span></div>
+            <div class="cb-loc"><span class="en">Phnom Penh</span><span class="km">ភ្នំពេញ</span></div>
+            <div class="cb-price"><b>$210</b> <span>/ <span class="en">night</span><span class="km">យប់</span></span></div>
+          </div>
+        </div>
+        <div class="cb-map-pill">🗺 <span class="en">Show map</span><span class="km">បង្ហាញផែនទី</span></div>
+      </div>
+    </div>
+    <div class="meta-bar">
+      <div class="meta-card"><strong>Design Personality</strong>Effortless high-utility marketplace (Airbnb × Four Seasons polish). Zero hero friction — 8 bookable resorts appear instantly above the fold.</div>
+      <div class="meta-card"><strong>Color Direction</strong><div class="swatches"><i class="sw" style="background:#2f5d50"></i><i class="sw" style="background:#faf9f6"></i><i class="sw" style="background:#c26d4a"></i><i class="sw" style="background:#1c2420"></i><span>Sage · Chalk · Terracotta</span></div></div>
+      <div class="meta-card"><strong>Strength / Trade-off</strong>Highest browse-to-booking speed and comparison clarity. Less dramatic luxury storytelling on first impression.</div>
+    </div>
+  </section>
+
+  <!-- CONCEPT C -->
+  <section id="panel-c" class="concept-panel">
+    <div class="frame cc">
+      <div class="browser-bar">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="url">resortescape.com.kh/<span class="en">en</span><span class="km">km</span></div>
+      </div>
+      <nav class="cc-nav">
+        <div class="cc-brand">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#162a30" stroke-width="1.6"><path d="M4 21V11a8 8 0 0 1 16 0v10M8 21v-6a4 4 0 0 1 8 0v6"/></svg>
+          resortescape
+        </div>
+        <div class="cc-links">
+          <span><span class="en">Stays</span><span class="km">កន្លែងស្នាក់</span></span>
+          <span><span class="en">Provinces</span><span class="km">ខេត្តក្រុង</span></span>
+          <span><span class="en">Collections</span><span class="km">បណ្ដុំរីសត</span></span>
+        </div>
+        <div class="ca-actions">
+          <span><span class="en">EN | ខ្មែរ</span><span class="km">ខ្មែរ | EN</span></span>
+          <span><span class="en">Sign in</span><span class="km">ចូល</span></span>
+          <span class="cc-btn-outline"><span class="en">List resort</span><span class="km">ចុះឈ្មោះ</span></span>
+        </div>
+      </nav>
+      <div class="cc-split">
+        <div>
+          <div class="cc-eyebrow"><span class="en">NEW KHMER HOSPITALITY</span><span class="km">បដិសណ្ឋារកិច្ចខ្មែរទំនើប</span></div>
+          <h1 class="cc-h1">
+            <span class="en">Stays shaped by<br><em>land &amp; light.</em></span>
+            <span class="km">រចនាឡើងដោយ<br><em>ធម្មជាតិ និងពន្លឺ</em></span>
+          </h1>
+          <div class="cc-form-card">
+            <div class="cc-input">
+              <span><span class="en">Destination</span><span class="km">គោលដៅ</span></span>
+              <strong><span class="en">Siem Reap, Kampot, Koh Rong…</span><span class="km">សៀមរាប, កំពត, កោះរ៉ុង…</span></strong>
+            </div>
+            <div class="cc-row">
+              <div class="cc-input">
+                <span><span class="en">Check in</span><span class="km">ថ្ងៃចូល</span></span>
+                <strong>14 Jan 2027</strong>
+              </div>
+              <div class="cc-input">
+                <span><span class="en">Check out</span><span class="km">ថ្ងៃចេញ</span></span>
+                <strong>17 Jan 2027</strong>
+              </div>
+            </div>
+            <div class="cc-input">
+              <span><span class="en">Guests &amp; rooms</span><span class="km">ភ្ញៀវ និងបន្ទប់</span></span>
+              <strong><span class="en">2 adults · 1 room</span><span class="km">មនុស្សធំ 2 · 1 បន្ទប់</span></strong>
+            </div>
+            <div class="cc-submit"><span class="en">Find available stays →</span><span class="km">ស្វែងរកបន្ទប់ទំនេរ →</span></div>
+          </div>
+          <div class="cc-micro">
+            <span>✓ <span class="en">Pay at property</span><span class="km">ទូទាត់នៅរីសត</span></span>
+            <span>✓ <span class="en">Instant confirmation</span><span class="km">បញ្ជាក់ភ្លាមៗ</span></span>
+            <span>✓ <span class="en">USD transparent rates</span><span class="km">តម្លៃ USD</span></span>
+          </div>
+        </div>
+        <div class="cc-arch-wrap">
+          <svg viewBox="0 0 400 380" preserveAspectRatio="xMidYMax slice" style="width:100%;height:100%" aria-hidden="true">
+            <!-- Architectural pavilion courtyard -->
+            <rect x="0" y="255" width="400" height="125" fill="#1d3c42"/>
+            <rect x="40" y="135" width="320" height="122" fill="#d8cbb6" opacity="0.9"/>
+            <rect x="40" y="128" width="320" height="12" fill="#4f3e31"/>
+            <!-- Colonnade arches inspired by New Khmer Architecture -->
+            <path d="M75 257 V185 a22 22 0 0 1 44 0 v72 z" fill="#21353a" opacity="0.85"/>
+            <path d="M148 257 V185 a22 22 0 0 1 44 0 v72 z" fill="#21353a" opacity="0.85"/>
+            <path d="M221 257 V185 a22 22 0 0 1 44 0 v72 z" fill="#21353a" opacity="0.85"/>
+            <path d="M294 257 V185 a22 22 0 0 1 44 0 v72 z" fill="#21353a" opacity="0.85"/>
+            <!-- Warm sun reflection -->
+            <rect x="130" y="259" width="140" height="4" fill="#efd29e" opacity="0.7"/>
+            <rect x="155" y="274" width="90" height="3" fill="#efd29e" opacity="0.45"/>
+          </svg>
+          <div class="cc-caption">
+            <div><strong>Sra'aem Courtyard Retreat</strong><span>Siem Reap · Approved sanctuary</span></div>
+            <b>$290 / nt</b>
+          </div>
+        </div>
+      </div>
+      <div class="cc-band">
+        <div>
+          <h3><span class="en">Explore by region</span><span class="km">ស្វែងរកតាមតំបន់</span></h3>
+          <p><span class="en">Six distinct Cambodian landscapes</span><span class="km">ទេសភាពពិសេស 6 តំបន់</span></p>
+        </div>
+        <div class="cc-thumbs">
+          <div class="cc-thumb"><small>01</small>Koh Rong</div>
+          <div class="cc-thumb"><small>02</small>Kampot</div>
+          <div class="cc-thumb"><small>03</small>Siem Reap</div>
+          <div class="cc-thumb"><small>04</small>Kep</div>
+        </div>
+      </div>
+    </div>
+    <div class="meta-bar">
+      <div class="meta-card"><strong>Design Personality</strong>Architectural tropical modernism honoring New Khmer Architecture (Vann Molyvann) with sculptural arch framing.</div>
+      <div class="meta-card"><strong>Color Direction</strong><div class="swatches"><i class="sw" style="background:#efeae0"></i><i class="sw" style="background:#162a30"></i><i class="sw" style="background:#a86b55"></i><i class="sw" style="background:#4e6148"></i><span>Sand · Slate · Lotus Clay</span></div></div>
+      <div class="meta-card"><strong>Strength / Trade-off</strong>Most distinctive &amp; memorable brand identity; full search form is always visible. Needs crisp tall portrait photography to shine.</div>
+    </div>
+  </section>
+</div>
+
+<script>
+  function selectConcept(id, btn) {
+    document.querySelectorAll('.concept-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.classList.remove('active');
+      b.setAttribute('aria-selected', 'false');
+    });
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected', 'true');
+  }
+  function toggleLocale(btn) {
+    const stage = document.getElementById('stage');
+    const isKm = stage.classList.toggle('is-km');
+    document.getElementById('loc-en').classList.toggle('on', !isKm);
+    document.getElementById('loc-km').classList.toggle('on', isKm);
+  }
+</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 import { Component, inject, input, output } from '@angular/core';
 import { LocaleService } from '../../../core/i18n/locale.service';
 import { Resort } from '../../../core/models/marketplace.models';
-import { BadgeComponent } from '../badge/rb-badge.component';
+
 import { IconComponent } from '../icon.component';
 import { PhotoComponent } from '../photo.component';
 
@@ -14,19 +14,19 @@ const usd = new Intl.NumberFormat('en-US', {
 
 @Component({
   selector: 'rb-resort-card',
-  imports: [IconComponent, BadgeComponent, PhotoComponent],
+  imports: [IconComponent, PhotoComponent],
   template: ` @let item = resort();
     @let lang = i.locale();
     <article
       class="group rounded-card border border-cream-200 bg-white h-full flex flex-col hover:shadow-card transition-shadow"
     >
-      <div class="relative aspect-[4/3]">
+      <div class="relative overflow-hidden rounded-t-card aspect-[4/3]">
         <rb-photo class="rounded-t-card" [url]="item.imageUrl" [alt]="item.imageAlt[lang]" />
-        <div class="absolute inset-x-4 top-4 flex justify-between items-start">
-          <rb-badge>{{ t('pay') }}</rb-badge>
+        <div class="absolute right-4 top-4">
+
           <button
             type="button"
-            class="round bg-white text-forest"
+            class="round bg-white/85 backdrop-blur-sm hover:bg-white shadow-sm text-forest"
             [attr.aria-pressed]="saved()"
             [attr.aria-label]="t('save') + ' ' + item.name[lang]"
             (click)="toggle.emit(item.id)"
@@ -35,17 +35,17 @@ const usd = new Intl.NumberFormat('en-US', {
           </button>
         </div>
       </div>
-      <div class="p-5 flex flex-col flex-1">
+      <div class="p-4 xl:p-5 flex flex-col flex-1">
         <div class="flex justify-between items-start gap-2">
-          <h3>{{ item.name[lang] }}</h3>
+          <h3 class="min-h-[2.6rem] leading-snug break-words" [title]="item.name[lang]">{{ item.name[lang] }}</h3>
           <span class="inline-flex items-center gap-1 text-sm font-bold">
             <span class="sr-only">{{ t('rating') }}</span>
             <rb-icon name="star" class="text-brass-700" [filled]="true" [size]="14" />{{ item.rating }}
           </span>
         </div>
         <p class="mt-1 mb-4 text-sm text-ink-600">{{ item.destinationName[lang] }}</p>
-        <div class="rate mt-auto border-t border-cream-200 pt-4 flex justify-between items-center gap-2">
-          <span class="text-ink-600 text-[13px]">
+        <div class="rate mt-auto border-t border-cream-200 pt-4 flex justify-between items-start gap-2">
+          <span class="text-ink-600 text-[13px] leading-snug">
             @for (a of item.topAmenities; track a.en) {
               {{ a[lang] }}
               @if (!$last) {
@@ -62,7 +62,7 @@ const usd = new Intl.NumberFormat('en-US', {
     </article>`,
   styles: `
     article { container-type: inline-size }
-    @container (max-width: 330px) {
+    @container (max-width: 265px) {
       .rate { flex-direction: column; align-items: start }
     }
   `,

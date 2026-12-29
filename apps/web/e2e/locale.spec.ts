@@ -8,7 +8,7 @@ test('TC-018 localized content, labels and date text', async ({ page, lang, copy
   await expect(page.locator('footer')).toContainText(copy.legal);
   await expect(page.locator('.hero img')).toHaveAttribute('alt', copy.heroAlt);
   await expect(page.locator('#checkIn')).toContainText(lang === 'en' ? 'Feb' : 'កុម្ភៈ');
-  await expect(page.locator('article rb-badge').first()).toHaveText(copy.pay);
+  await expect(page.locator('#featured .notice')).toHaveText(copy.sample + ' · ' + copy.pay);
   await expect(page.locator('article button').first()).toHaveAccessibleName(new RegExp(copy.save));
   await invalidRange(page);
   await expect(page.getByRole('alert')).toHaveText(copy.rangeError);

@@ -1,6 +1,8 @@
 import { Component, input } from '@angular/core';
 
 const paths = {
+  info: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6M12 7v.5',
+  dollar: 'M12 2v20M17 6H10a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H7',
   all: 'M3 10.5 12 3l9 7.5V21H3Z M10 21v-7h4v7',
   island:
     'M2 20q10-5 20 0 M10 18Q9 12 14 6 M14 6q-5-6-10 1 4-2 10-1-8 1-9 7 5-4 9-7 0 6 4 8 0-5-4-8 4-1 8 2-1-6-8-2',

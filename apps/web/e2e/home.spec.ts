@@ -48,7 +48,9 @@ test('TC-004 sample prices, ratings and disclosure', async ({ page, lang, copy }
   await page.goto('/' + lang);
   await expect(page.locator('#featured')).toContainText(copy.sample);
   await expect(page.locator('.tabular-price')).toHaveText(['$285', '$145', '$195', '$165', '$240', '$178']);
-  await expect(page.locator('article rb-badge')).toHaveText(Array(6).fill(copy.pay));
+  await expect(page.locator('article rb-badge')).toHaveCount(0);
+  await expect(page.locator('#featured .notice')).toBeVisible();
+  await expect(page.locator('#featured .notice')).toHaveText(copy.sample + ' · ' + copy.pay);
   await expect(page.locator('article .sr-only')).toHaveText(Array(6).fill(copy.rating));
   await expect(page.locator('body')).not.toContainText(
     /only \d left|verified reviews|បន្ទប់នៅសល់|credit card|khqr/i,
@@ -65,7 +67,7 @@ test('TC-005 fallback preserves photo dimensions', async ({ page, lang }) => {
   await page.route('**/*.jpg', (r) => r.abort());
   await page.reload();
   await page.evaluate(() => document.querySelectorAll('img').forEach((i) => (i.loading = 'eager')));
-  await expect(page.locator('rb-photo [role=img]')).toHaveCount(14);
+  await expect(page.locator('rb-photo [role=img]')).toHaveCount(15);
   await page.evaluate(() => document.fonts.ready);
   expect(await boxes()).toEqual(before);
 });

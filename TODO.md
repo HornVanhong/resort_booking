@@ -12,3 +12,4 @@
 | T-006 | Record Phase 1 approval and prepare specification, tests and traceability | Codex | done | [Handoff](docs/agents/handoffs/2026-12-29-T-006.md) |
 | CHORE-001 | Restore Angular 21 install, build and unit test baseline | Codex | done | [Readiness report](docs/verify/VERIFY-2026-12-29-phase-1-readiness.md) |
 | CHORE-002 | Recheck development dependency audit findings against compatible Angular 21 updates | Frontend | ready | 13 moderate, 5 high in development tree. Review before release. |
+| T-007 | Refine Phase 1 static UI R-01–R-12 | Codex | in-progress | SPEC-001 · FR-009–017, NFR-006 · Owner-authorized Gemini review |

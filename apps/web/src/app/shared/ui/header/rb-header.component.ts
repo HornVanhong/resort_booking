@@ -38,7 +38,7 @@ import { IconComponent } from '../icon.component';
       class="ml-auto mr-0 h-dvh max-h-none w-80 bg-cream p-6 text-forest backdrop:bg-forest-900/60"
       (click)="$event.target === drawer && drawer.close()"
     >
-      <div class="flex justify-between items-center mb-8">
+<div><div class="flex justify-between items-center mb-8">
         <rb-brand (click)="drawer.close()" />
         <button class="round" autofocus [attr.aria-label]="t('close')" (click)="drawer.close()">
           <rb-icon name="close" />
@@ -49,7 +49,9 @@ import { IconComponent } from '../icon.component';
         <hr />
         <ng-container *ngTemplateOutlet="actions" />
       </nav>
-    </dialog>
+</div>
+ <div class="border-t border-cream-200 pt-4"><rb-language (click)="drawer.close()" /><p class="mt-3 text-xs text-ink-600">{{ t('usd') }} · {{ t('pay') }}</p></div>
+ </dialog>
     <ng-template #links>
       <a [routerLink]="['/', i.locale(), 'resorts']">{{ t('explore') }}</a>
       <a [routerLink]="['/', i.locale()]" fragment="destinations">{{ t('destinations') }}</a>
@@ -68,7 +70,7 @@ import { IconComponent } from '../icon.component';
     a:not(.pill):hover {
       color: var(--rb-brass-700);
     }
-    dialog[open] {
+    dialog[open] {display:flex;flex-direction:column;justify-content:space-between;gap:32px;
       animation: slide 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
     @keyframes slide {

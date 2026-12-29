@@ -80,6 +80,8 @@ export const en = {
   payText: 'Settle directly with your hosts when you arrive.',
   instant: 'Instant confirmation',
   instantText: 'Once booking opens, confirmation will cover every night of your stay.',
+  ownerAlt: 'Courtyard pool fringed by palms',
+  ownerText: 'After review, welcome guests to your resort and let them pay when they arrive.',
   owner: 'For resort owners',
   invite: 'Share your corner of Cambodia.',
   tagline: 'Find your place to unwind across Cambodia.',

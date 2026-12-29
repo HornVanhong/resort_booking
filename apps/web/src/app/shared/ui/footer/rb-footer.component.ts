@@ -1,3 +1,4 @@
+import {IconComponent} from '../icon.component';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LocaleService } from '../../../core/i18n/locale.service';
@@ -6,7 +7,7 @@ import { BrandComponent, LanguageComponent } from '../brand.component';
 
 @Component({
   selector: 'rb-footer',
-  imports: [RouterLink, BrandComponent, LanguageComponent],
+  imports: [IconComponent, RouterLink, BrandComponent, LanguageComponent],
   template: ` <footer class="bg-forest-900 text-[#bac7bf] text-sm">
     <div class="page pt-16">
       <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_1fr] pb-12">
@@ -15,7 +16,7 @@ import { BrandComponent, LanguageComponent } from '../brand.component';
           <p class="my-5 max-w-56 leading-7">{{ t('tagline') }}</p>
           <div class="flex flex-wrap gap-2">
             @for (key of badges; track key) {
-              <span class="text-xs border border-white/25 rounded-pill py-2 px-3">{{ t(key) }}</span>
+              <span class="inline-flex items-center gap-1 text-xs"><rb-icon [size]="14" [name]="key === 'usd' ? 'dollar' : 'check'" />{{ t(key) }}</span>@if (!$last) { · }
             }
           </div>
         </div>

@@ -1,8 +1,8 @@
 @let lang = i.locale();
 @let preview = ['/', lang, 'resorts'];
 <section class="hero relative isolate flex items-center text-white">
-  <rb-photo class="-z-20" url="assets/images/hero.jpg" [hero]="true" [alt]="t('heroAlt')" />
-  <div class="page w-full relative py-20">
+  <rb-photo class="-z-20" url="assets/images/hero.jpg" mobileUrl="assets/images/hero-mobile.jpg" [hero]="true" [alt]="t('heroAlt')" />
+  <div class="page w-full relative pt-10 pb-14 sm:py-20">
     <div class="hero-copy">
       <p class="eyebrow text-brass-300">{{ t('eyebrow') }}</p>
       <h1 class="text-white my-5">
@@ -13,7 +13,7 @@
     </div>
   </div>
   <div class="absolute bottom-16 right-[max(40px,calc(50%-600px))] hidden md:block text-right text-xs">
-    01 / 04 <span class="block font-display mt-1 text-base">{{ t('caption') }}</span>
+    <span class="block rounded-pill px-3 py-1 bg-forest-900/70 font-display text-base">{{ t('caption') }}</span>
   </div>
 </section>
 <rb-search-bar />
@@ -39,14 +39,14 @@
   <div class="mosaic">
     @for (place of market.destinations; track place.id; let n = $index) {
       <a
-        class="group place"
+        class="group place overflow-hidden"
         [class.compact]="n >= 3"
         [routerLink]="preview"
         [queryParams]="{ destination: place.slug }"
       >
         <rb-photo class="-z-20 rounded-card" [url]="place.imageUrl" [alt]="place.imageAlt[lang]" />
         <div>
-          <span class="eyebrow text-brass-300"
+          <span class="eyebrow text-cream"
             >{{ place.eyebrow[lang] }} · {{ place.resortCount }} {{ t('stays') }}</span
           >
           <h3 class="text-white mt-1 mb-1.5">{{ place.name[lang] }}</h3>
@@ -68,7 +68,7 @@
       {{ active() === 'all' ? t('see') : t('seeCategory') + ' ' + t(active()) }} <rb-icon name="up" />
     </a>
   </div>
-  <p class="text-ink-600 text-sm mb-5">{{ t('sample') }}</p>
+  <p class="notice inline-flex items-center gap-2 rounded-full bg-cream-100 border border-cream-200 px-3.5 py-1.5 text-[12px] text-ink-600 mb-6"><rb-icon name="info" [size]="16" />{{ t('sample') }} · {{ t('pay') }}</p>
   <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6" aria-live="polite">
     @for (resort of filtered(); track resort.id) {
       <rb-resort-card
@@ -81,7 +81,7 @@
 </section>
 <section class="bg-cream-100" id="promise">
   <div class="page grid md:grid-cols-2 gap-8 lg:gap-20 py-12 md:py-16 lg:py-24">
-    <div class="relative min-h-[320px] md:min-h-[560px]">
+    <div class="relative w-full overflow-hidden aspect-[4/3] md:aspect-[4/5] md:self-center lg:aspect-auto lg:self-stretch lg:min-h-[520px] rounded-card">
       <rb-photo url="assets/images/promise.jpg" [alt]="t('promiseAlt')" class="rounded-card" />
     </div>
     <div class="self-center max-w-lg">
@@ -103,13 +103,17 @@
   </div>
 </section>
 <section class="page py-12 lg:py-20">
-  <div class="rounded-card bg-forest p-7 md:p-12 flex flex-wrap items-center justify-between gap-6">
+  <div class="rounded-card bg-forest p-8 md:p-12 lg:p-14 grid md:grid-cols-2 items-center gap-8 lg:gap-14">
     <div>
       <p class="eyebrow text-brass-300 mb-3">{{ t('owner') }}</p>
       <h2 class="text-white">{{ t('invite') }}</h2>
-    </div>
-    <a class="pill accent" [routerLink]="['/', lang, 'auth', 'register']" [queryParams]="{ role: 'owner' }"
+      <p class="text-cream mt-4">{{ t('ownerText') }}</p>
+    <a class="pill accent mt-6" [routerLink]="['/', lang, 'auth', 'register']" [queryParams]="{ role: 'owner' }"
       >{{ t('list') }} <rb-icon name="arrow"
     /></a>
+    </div>
+    <div class="hidden md:block relative aspect-[16/10] rounded-[10px] overflow-hidden ring-1 ring-white/10">
+      <rb-photo url="assets/images/courtyard.jpg" [alt]="t('ownerAlt')" />
+    </div>
   </div>
 </section>

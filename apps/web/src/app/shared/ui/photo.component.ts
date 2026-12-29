@@ -5,8 +5,8 @@ import { Component, input, signal } from '@angular/core';
   host: { class: 'absolute inset-0 block overflow-hidden bg-forest' },
   template: ` @if (!failed()) {
       <picture>
-        @if (hero()) {
-          <source media="(max-width: 767px)" srcset="assets/images/hero-mobile.jpg" />
+        @if (mobileUrl()) {
+          <source media="(max-width: 767px)" [srcset]="mobileUrl()!" />
         }
         <img
           class="h-full w-full object-cover"
@@ -22,16 +22,17 @@ import { Component, input, signal } from '@angular/core';
     }`,
   styles: `
     img {
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
     :host-context(.group:hover) img {
-      transform: scale(1.04);
+      transform: scale(var(--photo-scale, 1.03));
     }
   `,
 })
 export class PhotoComponent {
   readonly url = input.required<string>();
   readonly alt = input.required<string>();
+  readonly mobileUrl = input<string>();
   readonly hero = input(false);
   readonly failed = signal(false);
 }

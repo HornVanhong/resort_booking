@@ -135,7 +135,7 @@
     line-height: 1.5;
   }
   .eyebrow:lang(km) {
-    font-size: 12px;
+    font-size: 12.5px; font-weight:600;letter-spacing:0;text-transform:none;
     line-height: 1.8;
   }
   .tabular-price {

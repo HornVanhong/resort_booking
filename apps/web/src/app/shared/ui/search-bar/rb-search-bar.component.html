@@ -20,7 +20,7 @@
       </select>
       <span aria-hidden="true">{{ destinationName() }}</span>
     </span>
-  </label>
+  <rb-icon name="right" class="rotate-90 pointer-events-none" [size]="16" /></label>
   @for (key of dates; track key) {
     <button
       [id]="key"
@@ -29,7 +29,7 @@
       (click)="toggle(key)"
       [attr.aria-expanded]="panel() === key"
       aria-haspopup="dialog"
-      [attr.aria-invalid]="!!error()"
+      [class]="error() ? 'ring-1 ring-status-danger bg-status-danger-bg/40' : ''" [attr.aria-invalid]="!!error()"
       [attr.aria-describedby]="error() ? 'date-error' : null"
     >
       <rb-icon name="calendar" />
@@ -99,6 +99,6 @@
   }
   <button rb-button class="submit" type="submit"><rb-icon name="search" />{{ t('search') }}</button>
   @if (error(); as message) {
-    <p id="date-error" role="alert" class="col-span-full text-status-danger px-4 pt-3">{{ t(message) }}</p>
+    <p id="date-error" role="alert" class="col-span-full flex items-center gap-2 rounded-control bg-status-danger-bg/80 px-3 py-2 text-[13px] font-medium text-status-danger">{{ t(message) }}</p>
   }
 </form>

@@ -45,7 +45,7 @@ test('TC-024 mobile drawer traps and restores focus', async ({ page, lang }) => 
   await page.goto('/' + lang);
   const open = page.locator('header .round');
   await open.click();
-  await expect(page.locator('dialog button')).toBeFocused();
+  await expect(page.locator('dialog button[autofocus]')).toBeFocused();
   await page.screenshot({ path: screenshots + lang + '-drawer.png', animations: 'disabled' });
   for (const key of ['Tab', 'Shift+Tab']) {
     for (let n = 0; n < 9; n++) {
