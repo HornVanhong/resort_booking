@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --rb-forest-900: #122820;
+  --rb-forest-800: #1b3b2f;
+  --rb-forest-700: #244b3a;
+  --rb-forest-600: #2f5d50;
+  --rb-forest-100: #e3eee8;
+  --rb-brass-700: #7a5d30;
+  --rb-brass-500: #b8925a;
+  --rb-brass-300: #d7b477;
+  --rb-brass-100: #f5ecda;
+  --rb-cream-50: #f7f3eb;
+  --rb-cream-100: #efeae0;
+  --rb-cream-200: #e6e0d4;
+  --rb-border-strong: #c9c1b2;
+  --rb-surface: #ffffff;
+  --rb-ink-900: #1e2923;
+  --rb-ink-600: #5a665f;
+  --rb-ink-500: #6f7b74;
+  --rb-terracotta: #a8553b;
+  --rb-success: #1d5740;
+  --rb-success-bg: var(--rb-forest-100);
+  --rb-warning: #7d5717;
+  --rb-warning-bg: #f8efd9;
+  --rb-info: #1d4e61;
+  --rb-info-bg: #e4eef2;
+  --rb-danger: #9c3d32;
+  --rb-danger-bg: #fae7e4;
+}
+
+@layer base {
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-medium text-forest;
+    letter-spacing: -0.02em;
+  }
+  h1 {
+    font-size: clamp(42px, 5.5vw, 72px);
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+  }
+  h2 {
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1.16;
+  }
+  h3 {
+    font-size: 20px;
+    line-height: 1.28;
+  }
+  em {
+    @apply text-brass-700;
+  }
+  a,
+  button,
+  select {
+    transition:
+      color 180ms,
+      background-color 180ms,
+      border-color 180ms;
+  }
+  a,
+  button,
+  select,
+  input {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+  }
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  [id],
+  :focus {
+    scroll-margin-top: 88px;
+  }
+  :focus-visible,
+  .rb-focus:focus-visible {
+    outline: 3px solid #8a672e;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px white;
+  }
+  main:focus {
+    outline: none;
+  }
+  body:lang(km) {
+    font-family: 'Noto Sans Khmer', sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  :lang(km) {
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    font-style: normal !important;
+  }
+  :is(h1, h2, h3):lang(km) {
+    font-family: 'Noto Serif Khmer', serif;
+    line-height: 1.55;
+  }
+  h1:lang(km) {
+    font-size: clamp(30px, 4vw, 48px);
+  }
+  h2:lang(km) {
+    font-size: clamp(22px, 2.5vw, 30px);
+  }
+  h3:lang(km) {
+    font-size: 18px;
+  }
+  :lang(km):is(button, a, select, small) {
+    line-height: 1.75;
+  }
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+@layer components {
+  .page {
+    @apply mx-auto max-w-page px-4 sm:px-6 lg:px-10;
+  }
+  .eyebrow {
+    @apply text-[11px] uppercase font-bold tracking-[.18em] text-brass-700;
+    line-height: 1.5;
+  }
+  .eyebrow:lang(km) {
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  .tabular-price {
+    font-variant-numeric: tabular-nums;
+  }
+  .pill {
+    @apply inline-flex items-center justify-center gap-3 rounded-pill px-6 py-3 text-sm font-bold bg-forest text-white hover:bg-forest-700;
+  }
+  .accent {
+    @apply bg-brass-300 text-forest-900 hover:bg-[#e8cfa0];
+  }
+  .more {
+    @apply gap-2 text-sm font-semibold text-forest underline decoration-brass underline-offset-[7px] hover:text-brass-700;
+  }
+  .round {
+    @apply inline-grid place-items-center rounded-full hover:bg-cream-100;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,115 @@
+@let lang = i.locale();
+@let preview = ['/', lang, 'resorts'];
+<section class="hero relative isolate flex items-center text-white">
+  <rb-photo class="-z-20" url="assets/images/hero.jpg" [hero]="true" [alt]="t('heroAlt')" />
+  <div class="page w-full relative py-20">
+    <div class="hero-copy">
+      <p class="eyebrow text-brass-300">{{ t('eyebrow') }}</p>
+      <h1 class="text-white my-5">
+        {{ t('hero') }}<br /><em class="text-brass-300">{{ t('accent') }}</em>
+      </h1>
+      <p class="max-w-[435px] mb-8 text-cream leading-relaxed text-pretty">{{ t('intro') }}</p>
+      <a class="pill accent" [routerLink]="preview">{{ t('explore') }} <rb-icon name="arrow" /></a>
+    </div>
+  </div>
+  <div class="absolute bottom-16 right-[max(40px,calc(50%-600px))] hidden md:block text-right text-xs">
+    01 / 04 <span class="block font-display mt-1 text-base">{{ t('caption') }}</span>
+  </div>
+</section>
+<rb-search-bar />
+<rb-category-rail [categories]="market.categories" [activeSlug]="active()" (select)="active.set($event)" />
+@if (active() !== 'all') {
+  <div class="text-center pt-4" aria-live="polite">
+    <a class="more" [routerLink]="['/', lang]" fragment="featured" queryParamsHandling="preserve">
+      {{ t('featured') }} · {{ t(active()) }} ({{ filtered().length }})
+      <rb-icon name="arrow" class="rotate-90" />
+    </a>
+  </div>
+}
+<section class="page py-12 md:py-16 lg:py-24" id="destinations">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow mb-2">{{ t('destinations') }}</p>
+      <h2>
+        {{ t('places') }} <em>{{ t('lost') }}</em>
+      </h2>
+    </div>
+    <a class="more" [routerLink]="preview">{{ t('allPlaces') }} <rb-icon name="up" /></a>
+  </div>
+  <div class="mosaic">
+    @for (place of market.destinations; track place.id; let n = $index) {
+      <a
+        class="group place"
+        [class.compact]="n >= 3"
+        [routerLink]="preview"
+        [queryParams]="{ destination: place.slug }"
+      >
+        <rb-photo class="-z-20 rounded-card" [url]="place.imageUrl" [alt]="place.imageAlt[lang]" />
+        <div>
+          <span class="eyebrow text-brass-300"
+            >{{ place.eyebrow[lang] }} · {{ place.resortCount }} {{ t('stays') }}</span
+          >
+          <h3 class="text-white mt-1 mb-1.5">{{ place.name[lang] }}</h3>
+          <span class="text-sm">{{ place.tagline[lang] }}</span>
+        </div>
+      </a>
+    }
+  </div>
+</section>
+<section class="page pb-12 md:pb-16 lg:pb-24" id="featured">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow mb-2">{{ t('featured') }}</p>
+      <h2>
+        {{ t('picked') }} <em>{{ t('sanctuaries') }}</em>
+      </h2>
+    </div>
+    <a class="more" [routerLink]="preview" [queryParams]="active() === 'all' ? {} : { category: active() }">
+      {{ active() === 'all' ? t('see') : t('seeCategory') + ' ' + t(active()) }} <rb-icon name="up" />
+    </a>
+  </div>
+  <p class="text-ink-600 text-sm mb-5">{{ t('sample') }}</p>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6" aria-live="polite">
+    @for (resort of filtered(); track resort.id) {
+      <rb-resort-card
+        [resort]="resort"
+        [saved]="market.saved().has(resort.id)"
+        (toggle)="market.toggle($event)"
+      />
+    }
+  </div>
+</section>
+<section class="bg-cream-100" id="promise">
+  <div class="page grid md:grid-cols-2 gap-8 lg:gap-20 py-12 md:py-16 lg:py-24">
+    <div class="relative min-h-[320px] md:min-h-[560px]">
+      <rb-photo url="assets/images/promise.jpg" [alt]="t('promiseAlt')" class="rounded-card" />
+    </div>
+    <div class="self-center max-w-lg">
+      <p class="eyebrow mb-3">{{ t('promise') }}</p>
+      <h2>
+        {{ t('unwind') }} <em>{{ t('longer') }}</em>
+      </h2>
+      <p class="text-ink-600 mt-5 mb-8">{{ t('story') }}</p>
+      @for (pillar of pillars; track pillar[0]) {
+        <div class="flex items-start gap-4 py-4 border-t border-border-strong/60">
+          <rb-icon class="text-brass-700 mt-1" name="check" />
+          <div>
+            <h3>{{ t(pillar[0]) }}</h3>
+            <p class="text-ink-600 text-sm mt-1">{{ t(pillar[1]) }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+<section class="page py-12 lg:py-20">
+  <div class="rounded-card bg-forest p-7 md:p-12 flex flex-wrap items-center justify-between gap-6">
+    <div>
+      <p class="eyebrow text-brass-300 mb-3">{{ t('owner') }}</p>
+      <h2 class="text-white">{{ t('invite') }}</h2>
+    </div>
+    <a class="pill accent" [routerLink]="['/', lang, 'auth', 'register']" [queryParams]="{ role: 'owner' }"
+      >{{ t('list') }} <rb-icon name="arrow"
+    /></a>
+  </div>
+</section>

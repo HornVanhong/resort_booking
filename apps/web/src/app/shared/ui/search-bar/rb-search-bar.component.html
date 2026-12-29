@@ -1,0 +1,104 @@
+<form
+  [formGroup]="form"
+  (ngSubmit)="submit()"
+  [attr.aria-label]="t('search')"
+  class="relative grid rounded-card bg-white shadow-search border border-cream-200 items-center text-sm font-medium"
+>
+  <label class="segment destination">
+    <rb-icon name="pin" />
+    <span class="min-w-0 flex-1">
+      <span class="eyebrow">{{ t('destination') }}</span>
+      <select
+        formControlName="destination"
+        [attr.aria-label]="t('destination')"
+        class="absolute inset-0 w-full opacity-0 cursor-pointer"
+      >
+        <option value="">{{ t('where') }}</option>
+        @for (place of market.destinations; track place.id) {
+          <option [value]="place.slug">{{ place.name[i.locale()] }}</option>
+        }
+      </select>
+      <span aria-hidden="true">{{ destinationName() }}</span>
+    </span>
+  </label>
+  @for (key of dates; track key) {
+    <button
+      [id]="key"
+      type="button"
+      class="segment"
+      (click)="toggle(key)"
+      [attr.aria-expanded]="panel() === key"
+      aria-haspopup="dialog"
+      [attr.aria-invalid]="!!error()"
+      [attr.aria-describedby]="error() ? 'date-error' : null"
+    >
+      <rb-icon name="calendar" />
+      <span
+        ><span class="eyebrow">{{ t(key) }}</span
+        >{{ i.formatDate(controls[key].value) }}</span
+      >
+    </button>
+    @if (panel() === key) {
+      <div role="dialog" class="popup" [attr.aria-label]="t(key)">
+        <span class="block text-center text-brass-700">{{ t(key) }}</span>
+        <rb-calendar
+          [start]="controls.checkIn.value"
+          [end]="controls.checkOut.value"
+          [selected]="controls[key].value"
+          (pick)="pick($event)"
+        />
+      </div>
+    }
+  }
+  <button
+    id="guests"
+    type="button"
+    class="segment"
+    aria-haspopup="dialog"
+    (click)="toggle('guests')"
+    [attr.aria-expanded]="panel() === 'guests'"
+  >
+    <rb-icon name="users" />
+    <span
+      ><span class="eyebrow">{{ t('guests') }}</span
+      >{{ summary() }}</span
+    >
+  </button>
+  @if (panel() === 'guests') {
+    <div role="dialog" class="popup guests" [attr.aria-label]="t('guests')">
+      @for (key of counts; track key) {
+        @let control = controls[key];
+        <div class="flex items-center justify-between gap-2 py-2">
+          <span>{{ t(key) }}</span>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              class="round step border"
+              [attr.aria-label]="t('remove') + ' ' + t(key)"
+              [disabled]="control.value <= min[key]"
+              (click)="control.setValue(control.value - 1)"
+            >
+              −
+            </button>
+            <output class="min-w-5 text-center">{{ control.value }}</output>
+            <button
+              type="button"
+              class="round step border"
+              [attr.aria-label]="t('add') + ' ' + t(key)"
+              (click)="control.setValue(control.value + 1)"
+            >
+              +
+            </button>
+          </div>
+        </div>
+      }
+      <button rb-button type="button" class="mt-3" [fullWidth]="true" (click)="close()">
+        {{ t('done') }}
+      </button>
+    </div>
+  }
+  <button rb-button class="submit" type="submit"><rb-icon name="search" />{{ t('search') }}</button>
+  @if (error(); as message) {
+    <p id="date-error" role="alert" class="col-span-full text-status-danger px-4 pt-3">{{ t(message) }}</p>
+  }
+</form>

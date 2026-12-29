@@ -1,0 +1,114 @@
+.hero {
+  min-height: clamp(540px, 65vh, 680px);
+}
+.hero-copy {
+  max-width: 600px;
+  margin-bottom: 32px;
+}
+.hero::before,
+.place::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+}
+.hero::before {
+  background:
+    linear-gradient(90deg, rgba(10, 31, 23, 0.92), rgba(10, 31, 23, 0.81) 43%, rgba(10, 31, 23, 0.08) 72%),
+    linear-gradient(0deg, rgba(10, 31, 23, 0.86), transparent 40%);
+}
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.mosaic {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1.35fr 1fr 1fr;
+}
+.place {
+  isolation: isolate;
+  position: relative;
+  min-height: 340px;
+  align-items: end;
+  color: white;
+  border-radius: 14px;
+  padding: 26px;
+}
+.place::before {
+  background: linear-gradient(0deg, rgba(9, 29, 22, 0.95), rgba(9, 29, 22, 0.82) 142px, transparent 265px);
+}
+.place h3 {
+  font-size: 30px;
+}
+.place h3:lang(km) {
+  font-size: 23px;
+}
+.compact {
+  min-height: 210px;
+}
+.compact::before {
+  background: linear-gradient(0deg, rgba(9, 29, 22, 0.94), rgba(9, 29, 22, 0.8) 122px, transparent 200px);
+}
+.compact h3 {
+  font-size: 24px;
+}
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .place {
+    padding: 20px;
+  }
+  .place .eyebrow:lang(en) {
+    letter-spacing: 0.1em;
+  }
+  .compact::before {
+    background: linear-gradient(0deg, rgba(9, 29, 22, 0.94), rgba(9, 29, 22, 0.82) 145px, transparent);
+  }
+}
+@media (max-width: 1023px) {
+  .mosaic {
+    grid-template-columns: 1fr 1fr;
+  }
+  .place {
+    min-height: 290px;
+    padding: 20px;
+  }
+  .hero::before {
+    background:
+      linear-gradient(90deg, rgba(10, 31, 23, 0.9), rgba(10, 31, 23, 0.74) 45%, rgba(10, 31, 23, 0.15)),
+      linear-gradient(0deg, rgba(10, 31, 23, 0.84), transparent 40%);
+  }
+}
+@media (max-width: 767px) {
+  .hero::before {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 31, 23, 0.29),
+      rgba(10, 31, 23, 0.81) 19%,
+      rgba(10, 31, 23, 0.8) 47%,
+      rgba(10, 31, 23, 0.63) 60%,
+      rgba(10, 31, 23, 0.15)
+    );
+  }
+  .hero-copy {
+    margin-inline: 6px;
+  }
+  .hero h1:lang(en) {
+    font-size: clamp(36px, 10.6vw, 46px);
+  }
+  .section-head {
+    align-items: start;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .mosaic {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .compact {
+    min-height: 190px;
+  }
+}

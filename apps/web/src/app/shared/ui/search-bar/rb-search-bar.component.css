@@ -1,0 +1,124 @@
+:host {
+  display: block;
+  position: relative;
+  z-index: 20;
+  margin: -32px auto 0;
+  max-width: 1152px;
+  padding-inline: 16px;
+}
+form {
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr auto;
+  padding: 14px;
+  line-height: 1.55;
+}
+.segment {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 16px;
+  text-align: left;
+}
+.segment:not(.destination) {
+  border-left: 1px solid var(--rb-cream-200);
+}
+.segment:hover,
+.segment[aria-expanded='true'] {
+  background: var(--rb-cream-50);
+}
+.destination:focus-within {
+  outline: 3px solid var(--rb-brass-700);
+}
+.segment rb-icon {
+  color: var(--rb-forest-600);
+}
+.eyebrow {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+}
+.eyebrow:lang(km) {
+  font-size: 12px;
+}
+.submit {
+  border-radius: 10px;
+  min-height: 54px;
+}
+.popup {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 344px;
+  padding: 16px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 16px 36px -12px #12282040;
+  border: 1px solid var(--rb-cream-200);
+  max-height: 80dvh;
+  overflow: auto;
+  scroll-margin-block: 100px 16px;
+}
+.guests {
+  left: auto;
+  right: 12%;
+  transform: none;
+}
+@media (max-width: 1100px) {
+  .segment {
+    padding-inline: 10px;
+    gap: 8px;
+  }
+}
+@media (max-width: 1023px) {
+  form {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 16px;
+  }
+  .segment,
+  .segment:not(.destination) {
+    border: none;
+    border-radius: 10px;
+    background: var(--rb-cream-50);
+    padding: 10px 14px;
+    height: 100%;
+  }
+  .submit {
+    grid-column: 1/-1;
+  }
+  .guests {
+    left: 50%;
+    transform: translateX(-50%);
+    right: auto;
+  }
+}
+@media (max-width: 639px) {
+  form {
+    padding: 12px;
+    font-size: 13px;
+  }
+  .segment,
+  .segment:not(.destination) {
+    padding: 9px 10px;
+  }
+  .destination,
+  #guests {
+    grid-column: 1/-1;
+  }
+  .submit {
+    min-height: 48px;
+  }
+  .popup {
+    max-width: calc(100vw - 12px);
+    padding: 10px;
+  }
+}
+@media (max-width: 389px) {
+  #checkIn rb-icon,
+  #checkOut rb-icon {
+    display: none;
+  }
+}
