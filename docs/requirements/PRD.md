@@ -2,7 +2,7 @@
 
 > **Project:** Resort Booking Cambodia
 > **Owner:** Product owner
-> **Status:** PRD-001 through PRD-007 remain Draft. The product owner approved only PRD-008 and PRD-009.
+> **Status:** PRD-001 through PRD-007 remain Draft. PRD-008 and PRD-009 are approved for Phase 1 static UI. PRD-010 is approved for Phase 2A static listing only. PRD-011 and PRD-012 remain proposed and unapproved.
 > **Last Updated:** 2026-12-29
 
 ## 1. Personas
@@ -80,6 +80,14 @@
 - **Acceptance:** The homepage, navigation, controls, validation, mock content and placeholders work in both languages. Switching preserves the page, query and unsent inputs. Both versions support keyboard navigation and readable layouts on mobile, tablet and desktop.
 - **Status:** Approved
 
+### PRD-010: Explore and refine sample resort discovery
+- **Links:** BR-008, BR-001
+- **Derived from:** PRD-001
+- **Story:** As a traveler, I want to refine and compare localized sample resorts so I can evaluate the discovery experience without live inventory.
+- **Priority:** Must
+- **Acceptance:** The localized listing contains twelve typed sample resorts and supports destination, category, inclusive USD nightly price, all-selected-amenities filtering, deterministic sorting, six-item pagination, URL-synchronized criteria, removable filter chips, reset, loading and empty states, and safe recovery from invalid query values. Search criteria use the Phase 1.2 Cambodia date and occupancy rules. Sample data, illustrative nightly prices and sample ratings are disclosed, and live availability is explicitly unchecked. The page makes no booking or detail-page claim.
+- **Status:** Approved (Phase 2A static prototype only)
+
 ## 3. User Flows
 
 1. Customer: browse → search → resort detail → choose room/dates → guest details → price review → confirm → booking reference.
@@ -90,6 +98,7 @@
 
 | Release | PRD items | Target |
 |---|---|---|
+| Phase 2A static listing prototype | PRD-010 | Product Owner approval of SPEC-002 required before implementation |
 | Phase 1 static prototype | PRD-008, PRD-009 | Owner UI review |
 | MVP | PRD-001 through PRD-006 | To be scheduled |
 | Post-MVP | PRD-007 and enhancements | To be scheduled |
@@ -112,3 +121,4 @@
 |---|---|---|---|
 | 2026-12-29 | PRD-BASE | Initial product baseline | Pending |
 | 2026-12-29 | PRD-008, PRD-009 | Approved the bilingual public prototype and simulated discovery only | Product owner |
+| 2026-12-30 | PRD-010 | Approved static listing and local mock discovery only | Product owner |

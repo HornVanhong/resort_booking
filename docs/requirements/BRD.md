@@ -2,7 +2,7 @@
 
 > **Project:** Resort Booking Cambodia
 > **Owner:** Product owner
-> **Status:** BR-001 through BR-005 remain Draft. The product owner approved only the Phase 1 objectives below.
+> **Status:** BR-001 through BR-005 remain Draft. BR-006/BR-007 are approved for Phase 1 static UI and BR-008 is approved for Phase 2A static discovery only.
 > **Last Updated:** 2026-12-29
 
 ## 1. Background & Problem
@@ -27,6 +27,14 @@ Travelers need a convenient way to discover and compare resorts in Cambodia and 
 | BR-007 | Let English and Khmer readers evaluate the same public experience | Both locales pass the Phase 1 language, keyboard and responsive checks at all six agreed widths | BR-005 | Approved |
 
 The prototype makes no reservation, customer review verification or live availability claim. Production policies in §7 remain open.
+
+### Phase 2A static experience
+
+| ID | Objective | Success measure | Derived from | Status |
+|---|---|---|---|---|
+| BR-008 | Validate the static guest discovery journey | Visitors can filter, compare, sort and page through twelve localized sample stays, edit search criteria, and inspect honest prototype disclosures without contacting live inventory | BR-001, BR-002 | Approved |
+
+BR-008 supports a staged static prototype roadmap. Approval here covers Phase 2A discovery only. It does not approve resort detail or booking-flow implementation, real search, inventory, reservations, authentication or payments.
 
 ## 3. Stakeholders
 
@@ -92,3 +100,4 @@ The prototype makes no reservation, customer review verification or live availab
 |---|---|---|---|
 | 2026-12-29 | BRD-BASE | Initial project baseline | Pending |
 | 2026-12-29 | BR-006, BR-007 | Approved the Option 4 static UI objectives only | Product owner |
+| 2026-12-30 | BR-008 | Approved Phase 2A static resort discovery scope only | Product owner |

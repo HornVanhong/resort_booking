@@ -27,3 +27,10 @@ Each row follows the parent links in the [FRD](requirements/FRD.md) and [PRD](re
 | FR-016 | PRD-009 | BR-007 | SPEC-001 | TC-017, TC-018 | Verified |
 | FR-017 | PRD-009 | BR-007 | SPEC-001 | TC-019, TC-020 | Verified |
 | NFR-006 | PRD-009 | BR-007 | SPEC-001 | TC-021, TC-022, TC-023, TC-024, TC-025, TC-026 | Verified |
+
+| BR-008 | PRD-010 | BR-008, BR-001 | SPEC-002 | TC-027–TC-045 | Approved (Phase 2A prototype roadmap objective; 2B/2C not approved) |
+| PRD-010 | PRD-010 | BR-008, BR-001 | SPEC-002 | TC-027–TC-045 | Approved (Phase 2A static prototype only) |
+| FR-018 | PRD-010 | BR-008, BR-001 | SPEC-002 | TC-027–TC-035, TC-041 | Approved (static mock data only; tests Not Run) |
+| FR-019 | PRD-010 | BR-008, BR-001 | SPEC-002 | TC-036–TC-040 | Approved (static mock criteria only; tests Not Run) |
+| NFR-008 | PRD-010 | BR-008, BR-001 | SPEC-002 | TC-042–TC-045 | Approved (Phase 2A only; tests Not Run) |
+| NFR-007 | PRD-010, PRD-011, PRD-012 | BR-008 | - | - | Draft |

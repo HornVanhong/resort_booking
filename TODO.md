@@ -12,4 +12,15 @@
 | T-006 | Record Phase 1 approval and prepare specification, tests and traceability | Codex | done | [Handoff](docs/agents/handoffs/2026-12-29-T-006.md) |
 | CHORE-001 | Restore Angular 21 install, build and unit test baseline | Codex | done | [Readiness report](docs/verify/VERIFY-2026-12-29-phase-1-readiness.md) |
 | CHORE-002 | Recheck development dependency audit findings against compatible Angular 21 updates | Frontend | ready | 13 moderate, 5 high in development tree. Review before release. |
-| T-007 | Refine Phase 1 static UI R-01–R-12 | Codex | in-progress | SPEC-001 · FR-009–017, NFR-006 · Owner-authorized Gemini review |
+| T-007 | Refine Phase 1 static UI R-01–R-12 | Codex | done | SPEC-001 · FR-009–017, NFR-006 · Phase 1.2 approved at 90/100 per independent audit; baseline preserved |
+| T-008 | Implement Phase 2A static search and resort listing | Codex | ready | [SPEC-002](docs/specs/SPEC-002-phase-2a-static-listing.md) · BR-008, PRD-010, FR-018, FR-019, NFR-008 · Implementation blocked pending Product Owner SPEC-002 approval and authorization. TCs 027–045 Not Run. |
+
+### Non-blocking UI polish backlog
+
+| ID | Area | Follow-up | Status |
+|---|---|---|---|
+| MIN-01 | Category rail | Refine scroll-end fade tolerance and settled-scroll capture | Non-blocking |
+| MIN-02 | Resort card | Increase amenity-to-price spacing at 1024px | Non-blocking |
+| MIN-03 | Photography | Review brighter Kampot/Samloem and mobile hero crops | Non-blocking |
+| MIN-04 | Hero caption | Review lighter editorial caption treatment | Non-blocking |
+| MIN-05 | Screenshot archive | Keep future phase evidence in isolated folders | Non-blocking |

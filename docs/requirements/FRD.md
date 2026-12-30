@@ -2,7 +2,7 @@
 
 > **Project:** Resort Booking Cambodia
 > **Owner:** Product owner
-> **Status:** Only the Phase 1 records in §3 are Approved. The production baseline in §§1–2 remains Draft.
+> **Status:** Production baseline FR-001–FR-008 and NFR-001–NFR-005 remains Draft. Phase 1 FR-009–FR-017 and NFR-006 are approved. Phase 2A FR-018, FR-019 and NFR-008 are approved for static mock behavior only. NFR-007 and all Phase 2B/2C requirements remain Draft.
 > **Last Updated:** 2026-12-29
 
 ## 1. Functional requirements
@@ -208,6 +208,47 @@ The product owner's 2026-12-29 decision covers discovery derived from FR-003, bi
   - Given either locale, when inspecting the page, then headings and landmarks are meaningful, controls and informative images have localized accessible names or alternatives, errors are associated with inputs, decorative icons are hidden, overlay and button text contrast is at least 4.5:1, mobile targets are at least 44 × 44 CSS pixels and reduced motion is respected.
 - **Status:** Approved
 
+### FR-018: Filter, sort, paginate and synchronize sample stays
+- **Links:** PRD-010
+- **Priority:** Must
+- **Requirement:** Visitors shall filter, deterministically sort and paginate the twelve typed local sample resorts on the localized listing route, with supported criteria synchronized to allowlisted URL query parameters.
+- **Acceptance (Given/When/Then):**
+  - Given the twelve approved-status mock fixtures, when the listing loads, then it shows sample data disclosures and six results per page without contacting an API or implying real platform approval or live availability.
+  - Given destination or category selections, when multiple values are selected, then values within that group combine with OR and separate filter groups combine with AND. Given amenities, then every selected amenity must match. Given inclusive USD minimum and maximum values, then resorts at either boundary match.
+  - Given recommended sorting, then the approved fixture order is used. Given price or sample-rating sorting, then ties use the fixture order as a stable secondary key.
+  - Given a filter or sort change, then pagination returns to page one. Given page values below one or above the current page count, then the page is safely clamped. Six results appear per page.
+  - Given active filters, when a chip is removed or reset is activated, then only the requested filter is removed or all filters return to defaults.
+  - Given no matching fixtures, then a localized empty state and reset action appear. Given filter or sort changes, then a 300 ms sample loading state appears unless reduced motion requests a static state.
+  - Given unsupported or malformed individual filter, sort, page or search values in the URL, then invalid values are normalized or removed using an allowlist. Invalid core date ranges restore valid Cambodia-local defaults and show a localized recovery notice. Untrusted query text is never rendered as markup.
+  - Given resort cards before Phase 2B, then they do not navigate to an unimplemented detail route.
+- **Status:** Approved (Phase 2A static mock behavior only)
+
+### FR-019: Edit listing search criteria and apply mobile filters
+- **Links:** PRD-010
+- **Priority:** Must
+- **Requirement:** Visitors shall edit destination, stay dates, guest counts and rooms on the localized listing and use an accessible draft-and-apply filter drawer below 1024 CSS pixels.
+- **Acceptance:**
+  - Given a new search, then default check-in is tomorrow in Asia/Phnom_Penh and checkout is three nights later. Same-day check-in is allowed, past arrival is rejected, checkout must be later than arrival, and the minimum stay is one night. Existing Phase 1.2 occupancy bounds and defaults apply.
+  - Given dates and occupancy in the URL, when the listing opens, then valid values initialize the editable criteria. Given malformed or invalid ranges, when parsed, then valid defaults replace them and a localized recovery notice appears. Dates and occupancy are prototype criteria and never assert inventory availability.
+  - Given desktop filters, when a value changes, then applied results update immediately and page resets to one.
+  - Given the mobile filter drawer opens, then applied filters are copied to draft state. Editing drafts updates the preview count. Show N Stays applies the draft, synchronizes URL state and closes the drawer. Escape or dismissal discards changes. Reset clears draft values. Keyboard focus is trapped while open and restored to the opener on close.
+- **Status:** Approved (Phase 2A static mock behavior only)
+
+### NFR-008: Accessible bilingual Phase 2A listing prototype
+- **Links:** PRD-010
+- **Requirement:** The Phase 2A listing and its states shall provide equivalent English and Khmer content, target WCAG 2.2 AA and remain usable at 375, 390, 768, 1024, 1280 and 1440 CSS pixel widths.
+- **Acceptance:**
+  - Given either locale and each specified width, when listing, loading, empty, invalid-query, filtered and drawer states render, then no unintended page overflow, content overlap or clipped Khmer diacritics occurs and mobile targets are at least 44 × 44 CSS pixels.
+  - Given keyboard-only use, then search inputs, filters, chips, sort, pagination and drawer controls are operable with visible focus; drawer focus is contained, Escape closes it and focus returns to its opener.
+  - Given content or controls over imagery and color surfaces, then text contrast meets 4.5:1; meaningful controls have localized accessible names, result updates are announced appropriately, and reduced-motion preferences are respected.
+  - Given a language switch, then equivalent route and allowlisted query state are preserved and all listing copy remains localized.
+- **Status:** Approved (Phase 2A only)
+
+### NFR-007: Accessible bilingual Phase 2 experience
+- **Links:** PRD-010, PRD-011, PRD-012
+- **Requirement:** All Phase 2A–2C routes, states, errors, lightbox, drawers, print views and disclosures shall provide bilingual parity, target WCAG 2.2 AA, keyboard operation, 44 × 44 CSS pixel mobile targets, reduced-motion support and clean layouts at 375, 390, 768, 1024, 1280 and 1440 CSS pixels.
+- **Status:** Draft (cross-phase intent retained; Phase 2B and 2C unapproved)
+
 ## 4. Change log
 
 | Date | ID | Change | Approved by |
@@ -215,3 +256,4 @@ The product owner's 2026-12-29 decision covers discovery derived from FR-003, bi
 | 2026-12-29 | FR-009 through FR-017, NFR-006 | Recorded the approved Phase 1 scope and acceptance criteria | Product owner |
 | 2026-12-29 | NFR-004 | Linked to PRD-006. Production scope remains Draft. | Product owner (link only) |
 | 2026-12-29 | NFR-001, NFR-002, NFR-003, NFR-005 | Documented draft parent mappings for matrix repair | Pending |
+| 2026-12-30 | BR-008, PRD-010, FR-018, FR-019, NFR-008 | Approved Phase 2A static listing scope and isolated Phase 2A accessibility requirement | Product owner |
