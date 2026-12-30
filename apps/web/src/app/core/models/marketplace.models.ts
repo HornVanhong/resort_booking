@@ -41,7 +41,7 @@ export interface Resort {
 
 
 export type AmenityKey = 'privatePool' | 'pool' | 'spa' | 'breakfast' | 'seaView' | 'beach' | 'garden' | 'kayaks' | 'trails' | 'snorkeling';
-export interface ListingResort extends Resort { amenityKeys: readonly AmenityKey[]; fixtureOrder: number; }
+export interface ListingResort extends Resort { amenityKeys: readonly AmenityKey[]; fixtureOrder: number; roomSamples?: RoomTypeSample[]; ownerEmail?: string; }
 
 export interface GalleryImage {
   url: string;

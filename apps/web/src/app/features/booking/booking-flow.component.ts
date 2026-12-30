@@ -20,7 +20,7 @@ export class BookingFlowComponent {
   readonly t = this.locale.t;
   readonly booking = inject(BookingDraftService);
   readonly market = inject(MockMarketplaceService);
-  private readonly portalState = inject(PortalDemoStateService);
+  readonly portalState = inject(PortalDemoStateService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   readonly step = signal<'details' | 'review'>('details');
@@ -62,11 +62,18 @@ export class BookingFlowComponent {
     const resort = this.resort;
     const room = this.room;
     if (!resort || !room || !this.acknowledged()) return;
+    const draft = this.booking.draft();
+    if (!draft || !this.portalState.canReserve(room.id, draft.checkIn, draft.checkOut, draft.quantity)) {
+      this.portalState.showNotice(this.t('sampleRoomUnavailable'));
+      return;
+    }
     this.booking.update({ acknowledgedPrototype: true });
     const snapshot = this.booking.confirm(resort.name, resort.address, room.name, room.imageUrl, room.sampleNightlyUsd);
     if (snapshot) {
-      this.portalState.addBookingPreview(snapshot);
-      void this.router.navigate(['/', this.locale.locale(), 'bookings', 'preview', snapshot.reference]);
+      if (this.portalState.addBookingPreview(snapshot)) {
+        this.booking.saveSession(snapshot);
+        void this.router.navigate(['/', this.locale.locale(), 'bookings', 'preview', snapshot.reference]);
+      } else this.portalState.showNotice(this.t('sampleRoomUnavailable'));
     }
   }
 

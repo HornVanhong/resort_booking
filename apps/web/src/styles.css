@@ -13,7 +13,8 @@
   --rb-brass-500: #b8925a;
   --rb-brass-300: #d7b477;
   --rb-brass-100: #f5ecda;
-  --rb-cream-50: #f7f3eb;
+  /* Quiet limestone backdrop with a cleaner, less yellow cast. */
+  --rb-cream-50: #f4f5f1;
   --rb-cream-100: #efeae0;
   --rb-cream-200: #e6e0d4;
   --rb-border-strong: #c9c1b2;
@@ -51,6 +52,24 @@
   --input: var(--rb-border-strong);
   --ring: #8a672e;
   --radius: 14px;
+
+  /* HeroUI-inspired surface elevation & soft focus tokens */
+  --rb-shadow-ui: 0 1px 2px rgba(18, 40, 32, 0.04), 0 8px 24px -14px rgba(18, 40, 32, 0.14);
+  --rb-shadow-ui-lg: 0 2px 6px rgba(18, 40, 32, 0.05), 0 18px 40px -22px rgba(18, 40, 32, 0.22);
+  --rb-shadow-primary: 0 6px 18px -8px rgba(27, 59, 47, 0.45);
+
+  /* shadcn/ui Base Sidebar tokens mapped to Option 4 tropical palette */
+  --sidebar-background: #eff1ec;
+  --sidebar-foreground: var(--rb-ink-900);
+  --sidebar-primary: var(--rb-forest-800);
+  --sidebar-primary-foreground: var(--rb-cream-50);
+  --sidebar-accent: #e9e3d7;
+  --sidebar-accent-foreground: var(--rb-forest-800);
+  --sidebar-border: #e2dbce;
+  --sidebar-ring: #8a672e;
+  --sidebar-width: 16rem;
+  --sidebar-width-icon: 3.5rem;
+  --sidebar-width-mobile: 18rem;
 }
 
 @layer base {

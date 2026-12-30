@@ -1,27 +1,26 @@
-<main class="page portal-page py-7 md:py-10">
-  <header class="portal-heading"><div><p class="eyebrow">{{ t('demoRole') }} · {{ roleTitle() }}</p><h1>{{ title() }}</h1><p>{{ t('portalPrototypeNotice') }}</p></div><span class="demo-badge"><rb-icon name="info" [size]="16" />{{ t('demoOnly') }}</span></header>
-  @if (screen()!=='login' && screen()!=='register' && screen()!=='forgot' && screen()!=='reset') {
-    <div class="role-switch" [attr.aria-label]="t('demoRole')"><span>{{ t('switchDemoRole') }}</span><a [routerLink]="localized('/account')" [class.current]="role()==='customer'">{{ t('customerPortal') }}</a><a [routerLink]="localized('/owner')" [class.current]="role()==='owner'">{{ t('ownerPortal') }}</a><a [routerLink]="localized('/admin')" [class.current]="role()==='admin'">{{ t('adminPortal') }}</a></div>
-  }
-  <div class="portal-layout" [class.login-layout]="screen()==='login' || screen()==='register'">
-    @if (screen()!=='login' && screen()!=='register') { <nav class="portal-nav" [attr.aria-label]="t('portalNavigation')">
-      @for (item of nav(); track item.route) { <a [routerLink]="localized(item.route)" [attr.aria-current]="item.screen===screen()?'page':null"><rb-icon [name]="item.icon" [size]="17" />{{ t(item.label) }}</a> }
-    </nav> }
+@if (isAuthScreen()) {
+  <div class="page portal-page py-8 md:py-12">
+    <div class="auth-topbar">
+      <rb-brand />
+      <rb-language />
+    </div>
     <section class="portal-content" [attr.aria-label]="title()">
       @if (screen()==='login') {
         <div class="login-card">
           <section class="login-panel" aria-labelledby="login-title">
             <span class="login-kicker"><rb-icon name="info" [size]="16" />{{ t('customerPortal') }} · {{ t('demoOnly') }}</span>
-            <h2 id="login-title">{{ t('demoSignInTitle') }}</h2>
+            <h1 id="login-title">{{ t('demoSignInTitle') }}</h1>
             <p class="login-intro">{{ t('demoSignInCopy') }}</p>
-            <div class="login-fields" aria-describedby="login-fields-note">
-              <label>{{ t('loginEmailLabel') }}<span class="login-input"><rb-icon name="info" [size]="17" /><input type="email" value="guest@example.test" disabled /></span></label>
-              <label>{{ t('loginPasswordLabel') }}<span class="login-input"><rb-icon name="info" [size]="17" /><input type="password" disabled [placeholder]="t('loginPasswordPlaceholder')" /></span></label>
-              <p id="login-fields-note">{{ t('loginFieldsDisabled') }}</p>
+            <div class="login-fields">
+              <label>{{ t('loginEmailLabel') }}<span class="login-input"><rb-icon name="info" [size]="17" /><input type="email" autocomplete="username" [value]="loginEmail()" (input)="loginEmail.set($any($event.target).value)" /></span></label>
+              <label>{{ t('loginPasswordLabel') }}<span class="login-input"><rb-icon name="info" [size]="17" /><input type="password" autocomplete="current-password" [value]="loginPassword()" (input)="loginPassword.set($any($event.target).value)" /></span></label>
+              @if (loginError()) { <p class="field-error" role="alert">{{ t('invalidDemoCredentials') }}</p> }
+              <p id="login-fields-note">{{ t('demoStorageNotice') }}</p>
             </div>
-            <button class="pill primary login-submit" type="button" (click)="openDemo()" [routerLink]="localized('/account')"><span>{{ t('enterCustomerDemo') }}</span><rb-icon name="arrow" [size]="18" /></button>
+            <button class="pill primary login-submit" type="button" (click)="signIn()"><span>{{ t('login') }}</span><rb-icon name="arrow" [size]="18" /></button>
             <p class="login-safety"><rb-icon name="info" [size]="16" />{{ t('noCredentialsNotice') }}</p>
-            <div class="login-links"><a [routerLink]="localized('/account/register')">{{ t('register') }} <rb-icon name="arrow" [size]="14" /></a><a [routerLink]="localized('/account/forgot-password')">{{ t('forgotPassword') }}</a></div>
+            <div class="demo-account-shortcuts"><span>{{ t('demoLoginAccounts') }}</span><button type="button" (click)="quickLogin('customer')">{{ t('demoCustomerAccount') }}</button><button type="button" (click)="quickLogin('owner')">{{ t('demoOwnerAccount') }}</button><button type="button" (click)="quickLogin('admin')">{{ t('demoAdminAccount') }}</button></div>
+            <div class="login-links"><a [routerLink]="localized('/account/register')">{{ t('register') }} <rb-icon name="arrow" [size]="14" /></a><a [routerLink]="localized('/account/forgot-password')">{{ t('forgotPassword') }}</a><a [routerLink]="localized('/')">{{ t('back') }}</a></div>
           </section>
           <aside class="login-photo"><img src="assets/images/song.jpg" [alt]="t('loginImageAlt')" /><div class="login-photo-caption"><p class="eyebrow">{{ t('country') }} · {{ t('sampleStay') }}</p><h3>{{ t('loginVisualTitle') }}</h3><p>{{ t('loginVisualCopy') }}</p></div></aside>
         </div>
@@ -29,58 +28,456 @@
         <div class="login-card register-card">
           <section class="login-panel" aria-labelledby="register-title">
             <span class="login-kicker"><rb-icon name="info" [size]="16" />{{ t('customerPortal') }} · {{ t('demoOnly') }}</span>
-            <h2 id="register-title">{{ t('registrationPreviewTitle') }}</h2>
+            <h1 id="register-title">{{ t('registrationPreviewTitle') }}</h1>
             <p class="login-intro">{{ t('registrationPreviewCopy') }}</p>
             <div class="login-fields">
               <label>{{ t('fullName') }}<span class="login-input"><rb-icon name="info" [size]="17" /><input [ngModel]="state.customerName()" (ngModelChange)="state.customerName.set($event)" [ngModelOptions]="{standalone:true}" /></span></label>
               <label>{{ t('email') }}<span class="login-input"><rb-icon name="info" [size]="17" /><input type="email" [ngModel]="state.customerEmail()" (ngModelChange)="state.customerEmail.set($event)" [ngModelOptions]="{standalone:true}" /></span></label>
               <p>{{ t('unsavedSampleChange') }}</p>
             </div>
-            <button class="pill primary login-submit" type="button" (click)="showPreview()"><span>{{ t('previewRegistration') }}</span><rb-icon name="arrow" [size]="18" /></button>
+            @if (registerError()) { <p class="field-error" role="alert">{{ t('invalidDemoCredentials') }}</p> }
+            <button class="pill primary login-submit" type="button" (click)="registerDemo()"><span>{{ t('previewRegistration') }}</span><rb-icon name="arrow" [size]="18" /></button>
             <div class="login-links"><a [routerLink]="localized('/account/login')">{{ t('backToSignIn') }}</a></div>
           </section>
           <aside class="login-photo"><img src="assets/images/song.jpg" [alt]="t('loginImageAlt')" /><div class="login-photo-caption"><p class="eyebrow">{{ t('country') }} · {{ t('sampleStay') }}</p><h3>{{ t('loginVisualTitle') }}</h3><p>{{ t('loginVisualCopy') }}</p></div></aside>
         </div>
-      } @else if (screen()==='forgot' || screen()==='reset') {
-        <div class="portal-card access-card"><p class="eyebrow">{{ screen()==='forgot' ? t('forgotPassword') : t('resetPassword') }}</p><h2>{{ screen()==='forgot' ? t('recoveryPreviewTitle') : t('resetPreviewTitle') }}</h2><p>{{ t('recoveryPreviewCopy') }}</p><div class="preview-placeholder"><rb-icon name="info" />{{ t('noCredentialsNotice') }}</div><button class="pill primary mt-5" type="button" (click)="showPreview()">{{ t('previewRecovery') }}</button>@if (screen()==='forgot') { <a class="text-link ml-4" [routerLink]="localized('/account/reset-password')">{{ t('openResetPreview') }}</a> }<a class="text-link ml-4" [routerLink]="localized('/account/login')">{{ t('backToSignIn') }}</a></div>
-      } @else if (screen()==='dashboard') {
-        <div class="portal-grid metrics-grid"><article class="metric-card"><span>{{ t(dashboardMetricLabel()) }}</span><strong>{{ dashboardCount() }}</strong><a [routerLink]="localized(role()==='customer'?'/account/bookings':role()==='owner'?'/owner/bookings':'/admin/resorts/review')">{{ t('viewDetails') }}</a></article><article class="metric-card"><span>{{ role()==='customer' ? t('favorites') : t('sampleResorts') }}</span><strong>{{ role()==='customer' ? favorites().length : market.listingResorts.length }}</strong><a [routerLink]="localized(role()==='customer'?'/account/favorites':role()==='owner'?'/owner/resorts':'/admin/resorts')">{{ t('openSample') }}</a></article><article class="metric-card"><span>{{ t('sampleData') }}</span><strong>{{ t('demoOnly') }}</strong><small>{{ t('noProductionChanges') }}</small></article></div>
-        <article class="portal-card mt-5"><p class="eyebrow">{{ t('welcomeBack') }}</p><h2>{{ role()==='customer' ? state.customerName() : roleTitle() }}</h2><p>{{ role()==='customer' ? t('dashboardCustomerIntro') : role()==='owner' ? t('dashboardOwnerIntro') : t('dashboardAdminIntro') }}</p><div class="quick-links"><a class="pill outline" [routerLink]="localized(role()==='customer'?'/account/bookings':role()==='owner'?'/owner/resorts':'/admin/resorts/review')">{{ role()==='customer' ? t('bookings') : role()==='owner' ? t('resorts') : t('reviewQueue') }}</a><a class="pill outline" [routerLink]="localized(role()==='customer'?'/account/profile':role()==='owner'?'/owner/analytics':'/admin/reports')">{{ role()==='customer' ? t('profile') : t('analytics') }}</a></div></article>
-      } @else if (screen()==='owner-bookings') {
-        <div class="portal-card"><p class="eyebrow">{{ t('ownerPortal') }} · {{ t('sampleData') }}</p><h2>{{ t('bookingManagement') }}</h2><p>{{ t('bookingListDisclosure') }}</p><label class="form-label">{{ t('searchRecords') }}<input type="search" [value]="recordQuery()" (input)="recordQuery.set($any($event.target).value)" /></label>@for (booking of visibleOwnerBookings(); track booking.id) { <article class="record-row"><div class="record-main"><h3>{{ resortName(booking.resortSlug) }}</h3><p>{{ booking.date }} · {{ booking.id }}</p><span class="status-pill">{{ t(booking.status==='pending'?'ownerPendingSample':'ownerConfirmedSample') }}</span></div><button class="pill outline" (click)="showPreview()">{{ t('openSample') }}</button></article>} @empty { <p class="empty-portal">{{ t('noMatchingRecords') }}</p> }</div>
-      } @else if (screen()==='bookings' || screen()==='admin-bookings' || screen()==='booking-detail' || screen()==='admin-booking-detail') {
-        <div class="portal-card"><div class="section-title"><div><p class="eyebrow">{{ t('sampleData') }}</p><h2>{{ screen()==='booking-detail' ? t('bookingDetail') : t('bookings') }}</h2></div><span class="sample-chip">{{ t('sampleRecords') }}</span></div>
-          @if(screen()==='booking-detail' || screen()==='admin-booking-detail'){ @if(selectedBooking();as booking){<article class="booking-detail-card"><img [src]="resortImage(booking.resortSlug)" [alt]="resortName(booking.resortSlug)"/><div><h3>{{ resortName(booking.resortSlug) }}</h3><p>{{ booking.checkIn }} → {{ booking.checkOut }}</p><p>{{ t(booking.status==='upcoming'?'upcomingStays':'completedStay') }} · {{ booking.id }}</p><strong class="tabular-price">{{ booking.totalUsd | currency:'USD':'symbol':'1.0-0' }}</strong><p class="subtle-note">{{ t('bookingDetailsAreSample') }}</p><a class="pill outline mt-3 inline-flex" [routerLink]="localized(role()==='admin'?'/admin/bookings':'/account/bookings')">{{ t('backToBookings') }}</a></div></article>} @else {<div class="empty-portal"><h3>{{ t('sampleBookingNotFound') }}</h3><a class="pill outline mt-3" [routerLink]="localized(role()==='admin'?'/admin/bookings':'/account/bookings')">{{ t('backToBookings') }}</a></div>} } @else { <div class="record-tools"><label class="form-label">{{ t('filterRecords') }}<select [value]="bookingStatus()" (change)="bookingStatus.set($any($event.target).value)"><option value="all">{{ t('allRecords') }}</option><option value="upcoming">{{ t('upcomingOnly') }}</option><option value="completed">{{ t('completedOnly') }}</option></select></label><label class="form-label">{{ t('searchRecords') }}<input type="search" [value]="recordQuery()" (input)="recordQuery.set($any($event.target).value)" /></label></div>@for (booking of visibleBookings(); track booking.id) { <article class="record-row"><img [src]="resortImage(booking.resortSlug)" [alt]="resortName(booking.resortSlug)" /><div class="record-main"><h3>{{ resortName(booking.resortSlug) }}</h3><p>{{ booking.checkIn }} → {{ booking.checkOut }}</p><p>{{ t(booking.status==='upcoming'?'upcomingStays':booking.status==='completed'?'completedStay':'sampleData') }} · {{ booking.id }}</p></div><strong class="tabular-price">{{ booking.totalUsd | currency:'USD':'symbol':'1.0-0' }}</strong><a class="pill outline" [routerLink]="localized((role()==='admin'?'/admin/bookings/':'/account/bookings/')+booking.id)">{{ t('openSample') }}</a></article>} @empty { <p class="empty-portal">{{ t('noMatchingRecords') }}</p> } }
-          <p class="subtle-note">{{ t('bookingListDisclosure') }}</p>
-        </div>
-      } @else if (screen()==='favorites') {
-        <div class="portal-card"><div class="section-title"><div><p class="eyebrow">{{ t('customerPortal') }}</p><h2>{{ t('savedResorts') }}</h2></div><button class="text-link" (click)="clearFavorites()">{{ t('resetSample') }}</button></div>
-          @if (favorites().length) { <div class="resort-grid">@for (resort of favorites(); track resort.id) { <rb-resort-card [resort]="resort" [saved]="true" (toggle)="market.toggle($event)" /> }</div> } @else { <div class="empty-portal"><rb-icon name="heart" [size]="26" /><h3>{{ t('noFavorites') }}</h3><a class="pill primary mt-4 inline-flex" [routerLink]="localized('/resorts')">{{ t('explore') }}</a></div> }
-        </div>
-      } @else if (screen()==='profile' || (screen()==='settings' && role()==='customer')) {
-        <div class="portal-card"><p class="eyebrow">{{ t('customerPortal') }}</p><h2>{{ screen()==='profile' ? t('profileInfo') : t('accountPreferences') }}</h2><label class="form-label">{{ t('fullName') }}<input [ngModel]="state.customerName()" (ngModelChange)="state.customerName.set($event)" [ngModelOptions]="{standalone:true}" /></label><label class="form-label">{{ t('email') }}<input [value]="state.customerEmail()" readonly /></label><label class="form-label">{{ t('language') }}<input [value]="locale.locale()==='en'?'English':'ខ្មែរ'" readonly /></label><p class="subtle-note">{{ t('unsavedSampleChange') }}</p><div class="quick-links"><button class="pill primary" (click)="saveProfile()">{{ t('savePreview') }}</button><button class="pill outline" (click)="resetProfile()">{{ t('resetSample') }}</button></div></div>
-      } @else if (screen()==='settings') {
-        <div class="portal-card"><p class="eyebrow">{{ roleTitle() }} · {{ t('sampleData') }}</p><h2>{{ t('settings') }}</h2><p>{{ t('settingsPreviewCopy') }}</p>@if(role()==='owner'){<label class="settings-toggle"><input type="checkbox" [checked]="state.ownerSampleNotifications()" (change)="state.ownerSampleNotifications.set($any($event.target).checked)" /><span>{{ t('ownerSampleNotifications') }}</span></label>} @else {<label class="settings-toggle"><input type="checkbox" [checked]="state.adminSampleBanner()" (change)="state.adminSampleBanner.set($any($event.target).checked)" /><span>{{ t('adminSampleBanner') }}</span></label>}<p class="subtle-note">{{ t('sampleSettingDescription') }}</p><button class="pill outline mt-4" (click)="showPreview()">{{ t('savePreview') }}</button><button class="pill outline mt-4 ml-3" (click)="resetPortalSettings()">{{ t('resetSample') }}</button></div>
-      } @else if (screen()==='resorts') {
-        <div class="portal-card"><div class="section-title"><div><p class="eyebrow">{{ t('sampleData') }}</p><h2>{{ t('resorts') }}</h2></div>@if (role()==='owner') { <a class="pill primary" [routerLink]="localized('/owner/resorts/new')">{{ t('addSampleResort') }}</a> }</div><label class="form-label">{{ t('searchRecords') }}<input type="search" [value]="recordQuery()" (input)="recordQuery.set($any($event.target).value)" /></label><div class="data-list">@if(role()==='owner' && ownerPreviewMatches()){<article class="record-row"><div class="record-main"><h3>{{ state.ownerPreview()['resortName'] }}</h3><p>{{ t('sampleData') }} · {{ state.ownerPreview()['nightlyUsd'] | currency:'USD':'symbol':'1.0-0' }} / {{ t('night') }}</p><span class="status-pill">{{ t('demoOnly') }}</span></div><a class="pill outline" [routerLink]="localized('/owner/resorts/new')">{{ t('editSample') }}</a></article>}@for (resort of visibleResorts(); track resort.id) { <article class="record-row"><img [src]="resort.imageUrl" [alt]="resort.imageAlt[locale.locale()]" /><div class="record-main"><h3>{{ resort.name[locale.locale()] }}</h3><p>{{ resort.destinationName[locale.locale()] }} · {{ t('sampleRate') }} {{ resort.nightlyPriceUsd | currency:'USD':'symbol':'1.0-0' }}</p><span class="status-pill">{{ t('sampleData') }}</span></div><a class="pill outline" [routerLink]="localized(role()==='owner'?'/owner/resorts/'+resort.slug+'/edit':'/resorts/'+resort.slug)">{{ role()==='owner' ? t('editSample') : t('openSample') }}</a></article>} @empty { @if(role()!=='owner' || !ownerPreviewMatches()){ <p class="empty-portal">{{ t('noMatchingRecords') }}</p> } }</div></div>
-      } @else if (screen()==='resort-edit') {
-        <div class="portal-card"><p class="eyebrow">{{ t('ownerPortal') }} · {{ t('sampleData') }}</p><h2>{{ t('editSampleResort') }}</h2><p>{{ t('ownerFormNotice') }}</p><label class="form-label">{{ t('resortName') }}<input [value]="state.ownerDraft()['resortName']" (input)="updateOwnerDraft('resortName',$any($event.target).value)" [attr.aria-invalid]="ownerFormError() && !state.ownerDraft()['resortName'].trim()" /></label><label class="form-label">{{ t('roomName') }}<input [value]="state.ownerDraft()['roomName']" (input)="updateOwnerDraft('roomName',$any($event.target).value)" [attr.aria-invalid]="ownerFormError() && !state.ownerDraft()['roomName'].trim()" /></label><label class="form-label">{{ t('nightlyUsd') }}<input type="number" min="1" [value]="state.ownerDraft()['nightlyUsd']" (input)="updateOwnerDraft('nightlyUsd',$any($event.target).value)" [attr.aria-invalid]="ownerFormError() && (+state.ownerDraft()['nightlyUsd']<1 || !state.ownerDraft()['nightlyUsd'])" /></label><label class="form-label">{{ t('maximumGuests') }}<input type="number" min="1" max="8" [value]="state.ownerDraft()['maxGuests']" (input)="updateOwnerDraft('maxGuests',$any($event.target).value)" /></label>@if(ownerFormError()){<p class="field-error" role="alert">{{ t('ownerFormInvalid') }}</p>}<div class="quick-links"><button class="pill primary" (click)="saveOwnerPreview()">{{ t('savePreview') }}</button><button class="pill outline" (click)="resetOwnerPreview()">{{ t('resetSample') }}</button></div><p class="subtle-note">{{ t('changesArePreviewOnly') }}</p></div>
-      } @else if (screen()==='rooms' || screen()==='availability' || screen()==='pricing') {
-        <div class="portal-card"><p class="eyebrow">{{ t('ownerPortal') }} · {{ t('sampleData') }}</p><h2>{{ title() }}</h2><p>{{ t('ownerToolsNotice') }}</p><div class="management-grid">@if(screen()==='rooms'){<article><h3>{{ t('roomName') }}</h3><label class="form-label"><span class="sr-only">{{ t('roomName') }}</span><input [value]="state.ownerDraft()['roomName']" (input)="updateOwnerDraft('roomName',$any($event.target).value)" /></label><label class="form-label">{{ t('nightlyUsd') }}<input type="number" min="1" [value]="state.ownerDraft()['nightlyUsd']" (input)="updateOwnerDraft('nightlyUsd',$any($event.target).value)" /></label><label class="form-label">{{ t('maximumGuests') }}<input type="number" min="1" max="8" [value]="state.ownerDraft()['maxGuests']" (input)="updateOwnerDraft('maxGuests',$any($event.target).value)" /></label></article>} @else if(screen()==='pricing'){<article><h3>{{ t('pricingManagement') }}</h3><label class="form-label">{{ t('nightlyUsd') }}<input type="number" min="1" [value]="state.ownerDraft()['nightlyUsd']" (input)="updateOwnerDraft('nightlyUsd',$any($event.target).value)" /></label></article>} @else {<article><h3>{{ t('calendarSample') }}</h3><p>{{ t('sampleAvailability') }}</p><div class="calendar-grid" [attr.aria-label]="t('calendarSample')">@for(day of calendarDays;track day){<button class="day-toggle" [class.day-blocked]="blockedDays().has(day)" [attr.aria-pressed]="blockedDays().has(day)" [attr.aria-label]="t('sampleDay')+' '+day+' · '+(blockedDays().has(day)?t('sampleReserved'):t('sampleOpen'))" (click)="toggleDay(day)">{{ day }}</button>}</div><p class="subtle-note">{{ t('noLiveInventory') }}</p></article>}<article><h3>{{ state.ownerPreview()['roomName'] }}</h3><p>{{ state.ownerPreview()['resortName'] }}</p><p>{{ t('maximumGuests') }}: {{ state.ownerPreview()['maxGuests'] }}</p><p class="tabular-price">{{ state.ownerPreview()['nightlyUsd'] | currency:'USD':'symbol':'1.0-0' }} / {{ t('night') }}</p></article></div><button class="pill outline mt-4" (click)="saveOwnerPreview()">{{ t('savePreview') }}</button><button class="pill outline mt-4 ml-3" (click)="resetOwnerPreview()">{{ t('resetSample') }}</button></div>
-      } @else if (screen()==='review-queue') {
-        <div class="portal-card"><div class="section-title"><div><p class="eyebrow">{{ t('adminPortal') }} · {{ t('sampleData') }}</p><h2>{{ t('reviewQueue') }}</h2></div><button class="pill outline" (click)="resetAdminPreview()">{{ t('resetSample') }}</button></div><p>{{ t('adminReviewNotice') }}</p>@for (decision of state.reviewDecisions() | keyvalue; track decision.key) { <article class="record-row"><img [src]="resortImage(decision.key)" [alt]="resortName(decision.key)" /><div class="record-main"><h3>{{ resortName(decision.key) }}</h3><span class="status-pill">{{ decision.value==='Pending sample'?t('pendingSample'):decision.value==='Approved preview'?t('approvedPreview'):t('rejectedPreview') }}</span></div><div class="quick-links"><button class="pill outline" (click)="state.decideResort(decision.key,'Approved preview');showPreview()">{{ t('approvePreview') }}</button><button class="pill outline" (click)="state.decideResort(decision.key,'Rejected preview');showPreview()">{{ t('rejectPreview') }}</button></div></article> }</div>
-      } @else if (screen()==='users') {
-        <div class="portal-card"><p class="eyebrow">{{ t('adminPortal') }}</p><h2>{{ t('userManagement') }}</h2><p>{{ t('userSampleNotice') }}</p><div class="user-grid"><article><span>{{ t('customerPortal') }}</span><strong>24</strong><small>{{ t('sampleRecords') }}</small></article><article><span>{{ t('ownerPortal') }}</span><strong>8</strong><small>{{ t('sampleRecords') }}</small></article></div><label class="form-label">{{ t('searchRecords') }}<input type="search" [value]="recordQuery()" (input)="recordQuery.set($any($event.target).value)" /></label>@for(user of visibleUsers();track user.id){<article class="record-row"><div class="record-main"><h3>{{ user.name }}</h3><p>{{ user.email }} · {{ t(user.role) }}</p></div><button class="pill outline" (click)="selectUser(user.id)">{{ selectedUser()===user.id?t('close'):t('openSample') }}</button></article>@if(selectedUser()===user.id){<p class="subtle-note">{{ t('userDetailSample') }} · {{ user.email }}</p>}} @empty { <p class="empty-portal">{{ t('noMatchingRecords') }}</p> }</div>
-      } @else if (screen()==='analytics' || screen()==='reports') {
-        <div class="portal-card"><p class="eyebrow">{{ roleTitle() }} · {{ t('sampleData') }}</p><h2>{{ title() }}</h2><p>{{ t('analyticsNotice') }}</p><label class="form-label">{{ t('sampleRange') }}<select [value]="reportRange()" (change)="reportRange.set($any($event.target).value)"><option value="30">{{ t('last30Days') }}</option><option value="90">{{ t('last90Days') }}</option><option value="365">{{ t('last12Months') }}</option></select></label><div class="report-bars"><div><span>{{ t('sampleResorts') }}</span><i style="--bar:82%"></i><strong>12</strong></div><div><span>{{ t('sampleBookings') }}</span><i style="--bar:58%"></i><strong>38</strong></div><div><span>{{ t('sampleGuests') }}</span><i style="--bar:68%"></i><strong>74</strong></div></div><p class="subtle-note">{{ t('illustrativeMetrics') }}</p></div>
-      } @else if (screen()==='categories') {
-        <div class="portal-card"><div class="section-title"><div><p class="eyebrow">{{ t('adminPortal') }}</p><h2>{{ t('categories') }}</h2><p>{{ t('categoryPreviewNotice') }}</p></div><button class="text-link" (click)="state.resetCategories()">{{ t('resetSample') }}</button></div><div class="category-chips">@for (category of state.categories(); track category) { <span>{{ categoryLabel(category) }}</span> }</div><label class="form-label">{{ t('categoryName') }}<input [value]="categoryName()" (input)="categoryName.set($any($event.target).value)" /></label><button class="pill primary mt-4" (click)="addCategory()">{{ t('addCategoryPreview') }}</button></div>
-      } @else if (screen()==='activity') {
-        <div class="portal-card"><p class="eyebrow">{{ t('adminPortal') }} · {{ t('sampleData') }}</p><h2>{{ t('activityLog') }}</h2><p>{{ t('activitySampleNotice') }}</p><label class="form-label">{{ t('searchRecords') }}<input type="search" [value]="recordQuery()" (input)="recordQuery.set($any($event.target).value)" /></label><ul class="activity-list">@for(item of visibleActivity();track item.date){<li>{{ item.date }} · {{ t(item.label) }}</li>} @empty { <li>{{ t('noMatchingRecords') }}</li> }</ul></div>
       } @else {
-        <div class="portal-card"><p class="eyebrow">{{ roleTitle() }}</p><h2>{{ title() }}</h2><p>{{ t('pagePreviewAvailable') }}</p><a class="pill outline mt-4 inline-flex" [routerLink]="localized('/'+role())">{{ t('dashboard') }}</a></div>
+        <div class="portal-card access-card mx-auto"><p class="eyebrow">{{ screen()==='forgot' ? t('forgotPassword') : t('resetPassword') }}</p><h1>{{ screen()==='forgot' ? t('recoveryPreviewTitle') : t('resetPreviewTitle') }}</h1><p>{{ t('recoveryPreviewCopy') }}</p><div class="preview-placeholder"><rb-icon name="info" />{{ t('noCredentialsNotice') }}</div><div class="quick-links"><button class="pill primary" type="button" (click)="state.showNotice(t('demoResetPassword'))">{{ t('previewRecovery') }}</button>@if (screen()==='forgot') { <a class="pill secondary-pill" [routerLink]="localized('/account/reset-password')">{{ t('openResetPreview') }}</a> }<a class="text-link" [routerLink]="localized('/account/login')">{{ t('backToSignIn') }}</a></div></div>
       }
     </section>
   </div>
-  @if (notice()) { <p class="portal-toast" role="status">{{ notice() }}</p> }
-</main>
+} @else {
+  <rb-sidebar-provider>
+    <rb-sidebar variant="sidebar" [ariaLabel]="t('portalNavigation')" [closeLabel]="t('close')">
+      <rb-sidebar-header>
+        <div class="sb-top">
+          <rb-brand />
+        </div>
+        <div class="sb-workspace">
+          <span class="icon-well well-forest sb-role-icon">
+            <rb-icon [name]="role()==='admin'?'check':role()==='owner'?'island':'heart'" [size]="17" />
+          </span>
+          <div class="sb-workspace-copy">
+            <strong>{{ roleTitle() }}</strong>
+            <span class="sb-status"><i aria-hidden="true"></i>{{ t('demoOnly') }}</span>
+          </div>
+        </div>
+      </rb-sidebar-header>
+
+      <rb-sidebar-content>
+        <nav class="sidebar-navigation" [attr.aria-label]="t('portalNavigation')">
+          @for (group of navGroups(); track group.label) {
+            <rb-sidebar-group>
+              <rb-sidebar-group-label>{{ t(group.label) }}</rb-sidebar-group-label>
+              <rb-sidebar-menu>
+                @for (item of group.items; track item.route) {
+                  <a class="rb-sidebar-menu-btn" [routerLink]="localized(item.route)" [attr.aria-current]="item.screen===screen()?'page':null" [attr.title]="t(item.label)">
+                    <rb-icon [name]="item.icon" [size]="17" />
+                    <span class="rb-sidebar-menu-label">{{ t(item.label) }}</span>
+                  </a>
+                }
+              </rb-sidebar-menu>
+            </rb-sidebar-group>
+          }
+          <rb-sidebar-group>
+            <rb-sidebar-menu>
+              <a class="rb-sidebar-menu-btn" [routerLink]="localized('/')" [attr.title]="t('back')">
+                <rb-icon name="left" [size]="16" />
+                <span class="rb-sidebar-menu-label">{{ t('back') }}</span>
+              </a>
+            </rb-sidebar-menu>
+          </rb-sidebar-group>
+        </nav>
+      </rb-sidebar-content>
+
+      <rb-sidebar-footer>
+        <div class="sb-role-switch">
+          <span class="sb-footer-label">{{ t('switchDemoRole') }}</span>
+          <div class="role-tabs-vertical" role="group" [attr.aria-label]="t('switchDemoRole')">
+            <button type="button" class="role-tab" [class.current]="role()==='customer'" [attr.aria-pressed]="role()==='customer'" (click)="quickLogin('customer')">{{ t('customerPortal') }}</button>
+            <button type="button" class="role-tab" [class.current]="role()==='owner'" [attr.aria-pressed]="role()==='owner'" (click)="quickLogin('owner')">{{ t('ownerPortal') }}</button>
+            <button type="button" class="role-tab" [class.current]="role()==='admin'" [attr.aria-pressed]="role()==='admin'" (click)="quickLogin('admin')">{{ t('adminPortal') }}</button>
+          </div>
+        </div>
+        <div class="sb-actions">
+          <button type="button" class="util-btn w-full" [attr.aria-label]="t('demoLogout')" [attr.title]="t('demoLogout')" (click)="logout()">
+            <rb-icon name="arrow" [size]="15" /><span>{{ t('demoLogout') }}</span>
+          </button>
+          <button type="button" class="util-btn util-danger w-full" [attr.aria-label]="t('resetDemoData')" [attr.title]="t('resetDemoData')" (click)="resetDemoData()">
+            <rb-icon name="close" [size]="14" /><span>{{ t('resetDemoData') }}</span>
+          </button>
+        </div>
+      </rb-sidebar-footer>
+      <rb-sidebar-rail [label]="t('toggleSidebar')" />
+    </rb-sidebar>
+
+    <rb-sidebar-inset>
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <rb-sidebar-trigger [label]="t('toggleSidebar')" />
+          <div class="topbar-title">
+            <span class="topbar-crumb">{{ roleTitle() }}</span>
+            <h1>{{ title() }}</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="demo-badge topbar-chip">
+            <span class="demo-badge-dot" aria-hidden="true"></span>
+            <span>{{ t('demoOnly') }}</span>
+          </span>
+          <rb-language />
+        </div>
+      </header>
+
+      <div class="app-content">
+        <p class="portal-subtitle">{{ t('portalPrototypeNotice') }}</p>
+
+        @if (recipientNotices().length) {
+          <section class="portal-card notice-panel my-4" [attr.aria-label]="t('notifications')">
+            <div class="notice-panel-head">
+              <span class="icon-well well-brass"><rb-icon name="info" [size]="18" /></span>
+              <h2>{{ t('notifications') }}</h2>
+            </div>
+            @for (item of recipientNotices(); track item.id) {
+              <p class="notice-row" [class.font-semibold]="!item.read">
+                <span>{{ item.message }}</span>
+                <time [attr.datetime]="item.at">{{ item.at | date:'mediumDate' }}</time>
+                @if (!item.read) {
+                  <button class="text-link" type="button" (click)="state.markNoticeRead(item.id)">{{ t('markRead') }}</button>
+                }
+              </p>
+            }
+          </section>
+        }
+
+        <section class="portal-content" [attr.aria-label]="title()">
+          @if (screen()==='dashboard') {
+            <div class="portal-grid metrics-grid">
+              <article class="metric-card">
+                <div class="metric-top">
+                  <span class="icon-well well-brass"><rb-icon [name]="role()==='admin'?'check':'calendar'" [size]="20" /></span>
+                  <span class="chip chip-warning">{{ t('demoOnly') }}</span>
+                </div>
+                <div class="metric-body">
+                  <span class="metric-label">{{ t(dashboardMetricLabel()) }}</span>
+                  <strong class="metric-value tabular-price">{{ dashboardCount() }}</strong>
+                </div>
+                <div class="metric-foot">
+                  <a [routerLink]="localized(role()==='customer'?'/account/bookings':role()==='owner'?'/owner/bookings':'/admin/resorts/review')">
+                    <span>{{ t('viewDetails') }}</span>
+                    <rb-icon name="arrow" [size]="15" />
+                  </a>
+                </div>
+              </article>
+
+              <article class="metric-card">
+                <div class="metric-top">
+                  <span class="icon-well well-forest"><rb-icon [name]="role()==='customer'?'heart':'island'" [size]="20" /></span>
+                  <span class="chip chip-success">{{ t('sampleRecords') }}</span>
+                </div>
+                <div class="metric-body">
+                  <span class="metric-label">{{ role()==='customer' ? t('favorites') : t('sampleResorts') }}</span>
+                  <strong class="metric-value tabular-price">{{ role()==='customer' ? favorites().length : market.listingResorts.length }}</strong>
+                </div>
+                <div class="metric-foot">
+                  <a [routerLink]="localized(role()==='customer'?'/account/favorites':role()==='owner'?'/owner/resorts':'/admin/resorts')">
+                    <span>{{ t('openSample') }}</span>
+                    <rb-icon name="arrow" [size]="15" />
+                  </a>
+                </div>
+              </article>
+
+              <article class="metric-card">
+                <div class="metric-top">
+                  <span class="icon-well well-info"><rb-icon [name]="role()==='admin'?'calendar':'dollar'" [size]="20" /></span>
+                  <span class="chip chip-info">{{ role()==='customer' || role()==='owner' ? 'USD' : t('sampleData') }}</span>
+                </div>
+                <div class="metric-body">
+                  <span class="metric-label">{{ role()==='customer' || role()==='owner' ? t('usd') : t('sampleBookings') }}</span>
+                  <strong class="metric-value tabular-price">{{ role()==='customer' || role()==='owner' ? (dashboardStats().totalUsd | currency:'USD':'symbol':'1.0-0') : activeBookingCount() }}</strong>
+                </div>
+                <div class="metric-foot">
+                  <small>{{ role()==='customer' || role()==='owner' ? 'USD · '+t('sampleData') : t('sampleData') }}</small>
+                </div>
+              </article>
+            </div>
+
+            <article class="portal-card welcome-card mt-5">
+              <div class="welcome-main">
+                <div class="welcome-copy">
+                  <p class="eyebrow welcome-eyebrow">{{ t('welcomeBack') }}</p>
+                  <h2>{{ role()==='customer' ? state.customerName() : roleTitle() }}</h2>
+                  <p>{{ role()==='customer' ? t('dashboardCustomerIntro') : role()==='owner' ? t('dashboardOwnerIntro') : t('dashboardAdminIntro') }}</p>
+                  <div class="quick-links">
+                    <a class="pill accent-solid" [routerLink]="localized(role()==='customer'?'/account/bookings':role()==='owner'?'/owner/resorts':'/admin/resorts/review')">
+                      <span>{{ role()==='customer' ? t('bookings') : role()==='owner' ? t('resorts') : t('reviewQueue') }}</span>
+                      <rb-icon name="arrow" [size]="16" />
+                    </a>
+                    <a class="pill glass-pill" [routerLink]="localized(role()==='customer'?'/account/profile':role()==='owner'?'/owner/analytics':'/admin/reports')">
+                      <span>{{ role()==='customer' ? t('profile') : t('analytics') }}</span>
+                    </a>
+                  </div>
+                </div>
+                <div class="welcome-visual" aria-hidden="true">
+                  <img src="assets/images/courtyard.jpg" alt="" />
+                </div>
+              </div>
+            </article>
+
+            <div class="portal-grid dashboard-lower mt-5">
+              <article class="portal-card">
+                <div class="section-title">
+                  <div>
+                    <p class="eyebrow">{{ roleTitle() }}</p>
+                    <h3>{{ role()==='customer' ? t('bookings') : role()==='owner' ? t('resorts') : t('reviewQueue') }}</h3>
+                  </div>
+                  <a class="text-link" [routerLink]="localized(role()==='customer'?'/account/bookings':role()==='owner'?'/owner/resorts':'/admin/resorts/review')">{{ t('viewDetails') }} <rb-icon name="arrow" [size]="14" /></a>
+                </div>
+                @if (role()==='admin') {
+                  <div class="compact-list">
+                    @for (resort of market.pendingResorts.slice(0, 3); track resort.id) {
+                      <div class="compact-row">
+                        <img [src]="resort.imageUrl" [alt]="resort.imageAlt[locale.locale()]" />
+                        <div class="compact-meta">
+                          <strong>{{ resort.name[locale.locale()] }}</strong>
+                          <span>{{ resort.destinationName[locale.locale()] }}</span>
+                        </div>
+                        <span class="chip chip-warning">{{ t('pendingSample') }}</span>
+                      </div>
+                    } @empty {
+                      <p class="empty-inline">{{ t('noMatchingRecords') }}</p>
+                    }
+                  </div>
+                } @else if (role()==='owner') {
+                  <div class="compact-list">
+                    @for (resort of ownerResorts().slice(0, 3); track resort.id) {
+                      <div class="compact-row">
+                        <img [src]="resort.imageUrl" [alt]="resort.imageAlt[locale.locale()]" />
+                        <div class="compact-meta">
+                          <strong>{{ resort.name[locale.locale()] }}</strong>
+                          <span class="tabular-price">{{ resort.nightlyPriceUsd | currency:'USD':'symbol':'1.0-0' }} / {{ t('night') }}</span>
+                        </div>
+                        <span class="chip chip-success">{{ t(resortStatusLabel(resort.status)) }}</span>
+                      </div>
+                    } @empty {
+                      <p class="empty-inline">{{ t('noMatchingRecords') }}</p>
+                    }
+                  </div>
+                } @else {
+                  <div class="compact-list">
+                    @for (booking of visibleBookings().slice(0, 3); track booking.id) {
+                      <div class="compact-row">
+                        <img [src]="resortImage(booking.resortSlug)" [alt]="resortName(booking.resortSlug)" />
+                        <div class="compact-meta">
+                          <strong>{{ resortName(booking.resortSlug) }}</strong>
+                          <span>{{ booking.checkIn }} → {{ booking.checkOut }}</span>
+                        </div>
+                        <strong class="tabular-price">{{ booking.totalUsd | currency:'USD':'symbol':'1.0-0' }}</strong>
+                      </div>
+                    } @empty {
+                      <p class="empty-inline">{{ t('noMatchingRecords') }}</p>
+                    }
+                  </div>
+                }
+              </article>
+
+              <article class="portal-card">
+                <div class="section-title">
+                  <div>
+                    <p class="eyebrow">{{ t('sampleData') }}</p>
+                    <h3>{{ t('activityLog') }}</h3>
+                  </div>
+                  @if (role()==='admin') {
+                    <a class="text-link" [routerLink]="localized('/admin/activity')">{{ t('openSample') }} <rb-icon name="arrow" [size]="14" /></a>
+                  }
+                </div>
+                <ul class="activity-preview">
+                  @for (item of visibleActivity().slice(0, 4); track item.id) {
+                    <li>
+                      <span class="activity-dot" aria-hidden="true"></span>
+                      <div>
+                        <strong>{{ item.action }}</strong>
+                        <span>{{ item.actor }} · {{ item.subject }} · <time>{{ item.at | date:'shortDate' }}</time></span>
+                      </div>
+                    </li>
+                  } @empty {
+                    <li class="empty-inline">{{ t('noMatchingRecords') }}</li>
+                  }
+                </ul>
+              </article>
+            </div>
+          } @else if (screen()==='owner-bookings') {
+            <div class="portal-card"><div class="section-title"><div><p class="eyebrow">{{ t('ownerPortal') }} · {{ t('sampleData') }}</p><h2>{{ t('bookingManagement') }}</h2></div><span class="sample-chip">{{ visibleOwnerBookings().length }} {{ t('sampleRecords') }}</span></div><p>{{ t('bookingListDisclosure') }}</p><div class="record-tools"><label class="form-label">{{ t('searchRecords') }}<input type="search" [value]="recordQuery()" (input)="recordQuery.set($any($event.target).value)" /></label><label class="form-label">{{ t('filterRecords') }}<select [value]="ownerBookingFilter()" (change)="ownerBookingFilter.set($any($event.target).value)"><option value="all">{{ t('allRecords') }}</option><option value="confirmed">{{ t('ownerConfirmedSample') }}</option><option value="cancelled">{{ t('cancellationConfirmed') }}</option></select></label></div><div class="records-wrap">@for (booking of visibleOwnerBookings(); track booking.id) { <article class="record-row"><div class="record-main"><h3>{{ resortName(booking.resortSlug) }}</h3><p>{{ booking.date }} · {{ booking.id }}</p><span class="status-pill" [class.chip-danger]="booking.status==='cancelled'" [class.chip-success]="booking.status!=='cancelled'">{{ t(booking.status==='cancelled'?'cancellationConfirmed':'ownerConfirmedSample') }}</span></div>@if(booking.status!=='cancelled'){<button class="pill outline" type="button" (click)="confirmCancelBooking(booking.id)">{{ t('cancelSampleBooking') }}</button>}</article>} @empty { <p class="empty-portal">{{ t('noMatchingRecords') }}</p> }</div></div>
+          } @else if (screen()==='bookings' || screen()==='admin-bookings' || screen()==='booking-detail' || screen()==='admin-booking-detail') {
+            <div class="portal-card"><div class="section-title"><div><p class="eyebrow">{{ t('sampleData') }}</p><h2>{{ screen()==='booking-detail' ? t('bookingDetail') : t('bookings') }}</h2></div><span class="sample-chip">{{ t('sampleRecords') }}</span></div>
+              @if(screen()==='booking-detail' || screen()==='admin-booking-detail'){ @if(selectedBooking();as booking){<article class="booking-detail-card"><img [src]="resortImage(booking.resortSlug)" [alt]="resortName(booking.resortSlug)"/><div><h3>{{ resortName(booking.resortSlug) }}</h3><p>{{ booking.checkIn }} → {{ booking.checkOut }}</p><p>{{ t(booking.status==='upcoming'?'upcomingStays':booking.status==='cancelled'?'cancellationConfirmed':'completedStay') }} · {{ booking.id }}</p><strong class="tabular-price">{{ booking.totalUsd | currency:'USD':'symbol':'1.0-0' }}</strong><p class="subtle-note">{{ t('bookingDetailsAreSample') }}</p><div class="quick-links">@if(booking.status==='upcoming' && role()==='customer'){<button class="pill danger-outline" type="button" (click)="confirmCancelBooking(booking.id)">{{ t('cancelSampleBooking') }}</button>}<a class="pill outline" [routerLink]="localized(role()==='admin'?'/admin/bookings':'/account/bookings')">{{ t('backToBookings') }}</a></div></div></article>} @else {<div class="empty-portal"><h3>{{ t('sampleBookingNotFound') }}</h3><a class="pill outline mt-3" [routerLink]="localized(role()==='admin'?'/admin/bookings':'/account/bookings')">{{ t('backToBookings') }}</a></div>} } @else { <div class="record-tools"><label class="form-label">{{ t('filterRecords') }}<select [value]="bookingStatus()" (change)="bookingStatus.set($any($event.target).value)"><option value="all">{{ t('allRecords') }}</option><option value="upcoming">{{ t('upcomingOnly') }}</option><option value="completed">{{ t('completedOnly') }}</option><option value="cancelled">{{ t('cancellationConfirmed') }}</option></select></label><label class="form-label">{{ t('searchRecords') }}<input type="search" [value]="recordQuery()" (input)="recordQuery.set($any($event.target).value)" /></label></div><div class="records-wrap">@for (booking of visibleBookings(); track booking.id) { <article class="record-row"><img [src]="resortImage(booking.resortSlug)" [alt]="resortName(booking.resortSlug)" /><div class="record-main"><h3>{{ resortName(booking.resortSlug) }}</h3><p>{{ booking.checkIn }} → {{ booking.checkOut }}</p><span class="status-pill" [class.chip-success]="booking.status==='upcoming'" [class.chip-danger]="booking.status==='cancelled'">{{ t(booking.status==='upcoming'?'upcomingStays':booking.status==='completed'?'completedStay':booking.status==='cancelled'?'cancellationConfirmed':'sampleData') }} · {{ booking.id }}</span></div><strong class="tabular-price row-price">{{ booking.totalUsd | currency:'USD':'symbol':'1.0-0' }}</strong><a class="pill outline" [routerLink]="localized((role()==='admin'?'/admin/bookings/':'/account/bookings/')+booking.id)">{{ t('openSample') }}</a></article>} @empty { <p class="empty-portal">{{ t('noMatchingRecords') }}</p> }</div> }
+              <p class="subtle-note">{{ t('bookingListDisclosure') }}</p>
+            </div>
+          } @else if (screen()==='favorites') {
+            <div class="portal-card"><div class="section-title"><div><p class="eyebrow">{{ t('customerPortal') }}</p><h2>{{ t('savedResorts') }}</h2></div><button class="text-link" (click)="clearFavorites()">{{ t('resetSample') }}</button></div>
+              @if (favorites().length) { <div class="resort-grid">@for (resort of favorites(); track resort.id) { <rb-resort-card [resort]="resort" [saved]="true" (toggle)="market.toggle($event)" /> }</div> } @else { <div class="empty-portal"><span class="icon-well well-brass"><rb-icon name="heart" [size]="24" /></span><h3>{{ t('noFavorites') }}</h3><a class="pill primary mt-4 inline-flex" [routerLink]="localized('/resorts')">{{ t('explore') }}</a></div> }
+            </div>
+          } @else if (screen()==='profile' || (screen()==='settings' && role()==='customer')) {
+            <div class="portal-card"><p class="eyebrow">{{ t('customerPortal') }}</p><h2>{{ screen()==='profile' ? t('profileInfo') : t('accountPreferences') }}</h2><div class="preview-fields"><label class="form-label">{{ t('fullName') }}<input [ngModel]="state.customerName()" (ngModelChange)="state.customerName.set($event)" [ngModelOptions]="{standalone:true}" /></label><label class="form-label">{{ t('email') }}<input [value]="state.customerEmail()" readonly /></label><label class="form-label">{{ t('language') }}<input [value]="locale.locale()==='en'?'English':'ខ្មែរ'" readonly /></label></div><p class="subtle-note">{{ t('unsavedSampleChange') }}</p><div class="quick-links"><button class="pill primary" (click)="saveProfile()">{{ t('savePreview') }}</button><button class="pill outline" (click)="resetProfile()">{{ t('resetSample') }}</button></div></div>
+          } @else if (screen()==='settings') {
+            <div class="portal-card"><p class="eyebrow">{{ roleTitle() }} · {{ t('sampleData') }}</p><h2>{{ t('settings') }}</h2><p>{{ t('settingsPreviewCopy') }}</p>@if(role()==='owner'){<h3 class="mt-4">{{ t('ownerProfile') }}</h3><div class="preview-fields"><label class="form-label">{{ t('fullName') }}<input [value]="state.ownerName()" (input)="state.ownerName.set($any($event.target).value)" /></label><label class="form-label">{{ t('email') }}<input [value]="state.ownerEmail()" readonly /></label></div><label class="settings-toggle"><input type="checkbox" [checked]="state.ownerSampleNotifications()" (change)="state.ownerSampleNotifications.set($any($event.target).checked)" /><span>{{ t('ownerSampleNotifications') }}</span></label>} @else {<label class="settings-toggle"><input type="checkbox" [checked]="state.adminSampleBanner()" (change)="state.adminSampleBanner.set($any($event.target).checked)" /><span>{{ t('adminSampleBanner') }}</span></label>}<p class="subtle-note">{{ t('sampleSettingDescription') }}</p><div class="quick-links"><button class="pill primary" (click)="role()==='owner'?saveOwnerProfile():state.showNotice(t('changesArePreviewOnly'))">{{ t('savePreview') }}</button><button class="pill outline" (click)="resetPortalSettings()">{{ t('resetSample') }}</button></div></div>
+          } @else if (screen()==='resorts') {
+            <div class="portal-card"><div class="section-title"><div><p class="eyebrow">{{ t('sampleData') }}</p><h2>{{ t('resorts') }}</h2></div>@if (role()==='owner') { <a class="pill primary" [routerLink]="localized('/owner/resorts/new')">{{ t('addSampleResort') }}</a> }</div><div class="record-tools"><label class="form-label">{{ t('searchRecords') }}<input type="search" [value]="recordQuery()" (input)="recordQuery.set($any($event.target).value)" /></label>@if(role()==='admin'){<label class="form-label">{{ t('filterRecords') }}<select [value]="resortStatusFilter()" (change)="resortStatusFilter.set($any($event.target).value)"><option value="all">{{ t('allRecords') }}</option><option value="APPROVED">{{ t('approvedPreview') }}</option><option value="PENDING_APPROVAL">{{ t('pendingSample') }}</option><option value="REJECTED">{{ t('rejectedPreview') }}</option></select></label>}</div><div class="data-list records-wrap">@for (resort of visibleResorts(); track resort.id) { <article class="record-row"><img [src]="resort.imageUrl" [alt]="resort.imageAlt[locale.locale()]" /><div class="record-main"><h3>{{ resort.name[locale.locale()] }}</h3><p>{{ resort.destinationName[locale.locale()] }} · {{ t('sampleRate') }} <strong class="tabular-price">{{ resort.nightlyPriceUsd | currency:'USD':'symbol':'1.0-0' }}</strong></p><span class="status-pill" [class.chip-success]="resort.status==='APPROVED'" [class.chip-warning]="resort.status==='PENDING_APPROVAL'" [class.chip-danger]="resort.status==='REJECTED'">{{ t(resortStatusLabel(resort.status)) }}</span></div>@if(role()==='owner'){<a class="pill outline" [routerLink]="localized('/owner/resorts/'+resort.slug+'/edit')">{{ t('editSample') }}</a>}@else{<a class="pill outline" [routerLink]="localized('/resorts/'+resort.slug)">{{ t('openSample') }}</a>}</article>} @empty { <p class="empty-portal">{{ t('noMatchingRecords') }}</p> }</div></div>
+          } @else if (screen()==='resort-edit') {
+            <div class="portal-card"><p class="eyebrow">{{ t('ownerPortal') }} · {{ t('sampleData') }}</p><h2>{{ t('editSampleResort') }}</h2><p>{{ t('ownerFormNotice') }}</p><div class="preview-fields"><label class="form-label">{{ t('resortName') }}<input [value]="state.ownerDraft()['resortName']" (input)="updateOwnerDraft('resortName',$any($event.target).value)" [attr.aria-invalid]="ownerFormError() && !state.ownerDraft()['resortName'].trim()" /></label><label class="form-label">{{ t('roomName') }}<input [value]="state.ownerRoomDraft()['roomName']" (input)="updateOwnerRoomDraft('roomName',$any($event.target).value)" [attr.aria-invalid]="ownerFormError() && !state.ownerRoomDraft()['roomName'].trim()" /></label><label class="form-label">{{ t('nightlyUsd') }}<input type="number" min="1" [value]="state.ownerRoomDraft()['nightlyUsd']" (input)="updateOwnerRoomDraft('nightlyUsd',$any($event.target).value)" [attr.aria-invalid]="ownerFormError() && (+state.ownerDraft()['nightlyUsd']<1 || !state.ownerDraft()['nightlyUsd'])" /></label><label class="form-label">{{ t('maximumGuests') }}<input type="number" min="1" max="8" [value]="state.ownerRoomDraft()['maxGuests']" (input)="updateOwnerRoomDraft('maxGuests',$any($event.target).value)" /></label></div>@if(ownerFormError()){<p class="field-error" role="alert">{{ t('ownerFormInvalid') }}</p>}<div class="quick-links"><button class="pill primary" (click)="saveOwnerPreview()">{{ t('savePreview') }}</button><button class="pill outline" (click)="resetOwnerPreview()">{{ t('resetSample') }}</button></div><p class="subtle-note">{{ t('changesArePreviewOnly') }}</p></div>
+          } @else if (screen()==='rooms') {
+            <div class="portal-card owner-rooms-page">
+              <p class="eyebrow">{{ t('ownerPortal') }} · {{ t('sampleData') }}</p>
+              <h2>{{ title() }}</h2>
+              <p>{{ t('ownerToolsNotice') }}</p>
+              <label class="form-label owner-resort-select">{{ t('resorts') }}
+                <select [value]="selectedOwnerResort().slug" (change)="selectOwnerResort($any($event.target).value)">
+                  @for (resort of ownerResorts(); track resort.id) { <option [value]="resort.slug">{{ resort.name[locale.locale()] }}</option> }
+                </select>
+              </label>
+
+              <div class="management-grid owner-room-layout">
+                <article class="owner-room-editor">
+                  <div class="owner-room-editor-heading">
+                    <div><span class="chip chip-info">{{ t('sampleRecords') }}</span><h3>{{ t('roomTypes') }}</h3></div>
+                    <button class="pill outline" type="button" (click)="addOwnerRoom()">{{ t('addRoomType') }}</button>
+                  </div>
+                  <label class="form-label">{{ t('roomTypes') }}
+                    <select [value]="selectedOwnerRoomId()" (change)="selectOwnerRoom($any($event.target).value)">
+                      @for (room of selectedOwnerRooms(); track room.id) { <option [value]="room.id">{{ room.name[locale.locale()] }}</option> }
+                    </select>
+                  </label>
+                  <div class="owner-room-fields">
+                    <label class="form-label room-field-name">{{ t('roomName') }}
+                      <input [value]="state.ownerRoomDraft()['roomName']" (input)="updateOwnerRoomDraft('roomName',$any($event.target).value)" />
+                    </label>
+                    <label class="form-label">{{ t('nightlyUsd') }}
+                      <span class="currency-input"><span aria-hidden="true">$</span><input type="number" min="1" step="1" [value]="state.ownerRoomDraft()['nightlyUsd']" (input)="updateOwnerRoomDraft('nightlyUsd',$any($event.target).value)" /></span>
+                    </label>
+                    <label class="form-label">{{ t('maximumGuests') }}
+                      <input type="number" min="1" max="8" [value]="state.ownerRoomDraft()['maxGuests']" (input)="updateOwnerRoomDraft('maxGuests',$any($event.target).value)" />
+                    </label>
+                    <label class="form-label">{{ t('roomAvailabilityCount') }}
+                      <input type="number" min="0" max="20" [value]="state.ownerRoomDraft()['inventory']" (input)="updateOwnerRoomDraft('inventory',$any($event.target).value)" />
+                    </label>
+                  </div>
+                  <p class="subtle-note">{{ t('noLiveInventory') }}</p>
+                  <div class="quick-links owner-room-actions">
+                    <button class="pill primary" type="button" (click)="saveOwnerRoomDraft()">{{ t('savePreview') }}</button>
+                    <button class="pill outline" type="button" (click)="resetOwnerPreview()">{{ t('resetSample') }}</button>
+                  </div>
+                </article>
+
+                <aside class="preview-summary-box owner-room-summary" [attr.aria-label]="t('sampleData')">
+                  <div class="owner-room-summary-heading"><span class="icon-well well-forest"><rb-icon name="bed" [size]="19" /></span><span class="chip chip-info">{{ t('sampleData') }}</span></div>
+                  <p class="eyebrow">{{ t('roomTypes') }}</p>
+                  <h3>{{ selectedDraftRoomName() || t('roomName') }}</h3>
+                  <p class="owner-room-summary-resort">{{ selectedOwnerResort().name[locale.locale()] }}</p>
+                  <div class="owner-room-summary-price"><strong class="tabular-price">{{ selectedDraftRoomRate() | currency:'USD':'symbol':'1.0-0' }}</strong><span>/ {{ t('night') }}</span></div>
+                  <div class="owner-room-summary-facts">
+                    <span>{{ t('maximumGuests') }} <strong>{{ selectedDraftRoomCapacity() }}</strong></span>
+                    <span>{{ t('roomAvailabilityCount') }} <strong>{{ selectedDraftRoomInventory() }}</strong></span>
+                  </div>
+                  <p class="subtle-note">{{ t('changesArePreviewOnly') }}</p>
+                </aside>
+              </div>
+            </div>
+          } @else if (screen()==='availability' || screen()==='pricing') {
+            <div class="portal-card owner-availability-page">
+              <p class="eyebrow">{{ t('ownerPortal') }} · {{ t('sampleData') }}</p>
+              <h2>{{ title() }}</h2>
+              <p>{{ t('ownerToolsNotice') }}</p>
+              <label class="form-label owner-resort-select">{{ t('resorts') }}
+                <select [value]="selectedOwnerResort().slug" (change)="selectOwnerResort($any($event.target).value)">
+                  @for (resort of ownerResorts(); track resort.id) { <option [value]="resort.slug">{{ resort.name[locale.locale()] }}</option> }
+                </select>
+              </label>
+
+              @if (screen()==='pricing') {
+                <div class="management-grid owner-pricing-layout">
+                  <article class="owner-pricing-editor">
+                    <div class="owner-pricing-heading"><span class="icon-well well-brass"><rb-icon name="dollar" [size]="19" /></span><div><p class="eyebrow">{{ t('sampleData') }}</p><h3>{{ t('pricingManagement') }}</h3></div></div>
+                    <label class="form-label">{{ t('roomTypes') }}
+                      <select [value]="selectedOwnerRoomId()" (change)="selectOwnerRoom($any($event.target).value)">
+                        @for (room of selectedOwnerRooms(); track room.id) { <option [value]="room.id">{{ room.name[locale.locale()] }}</option> }
+                      </select>
+                    </label>
+                    <label class="form-label">{{ t('nightlyUsd') }}
+                      <span class="currency-input"><span aria-hidden="true">$</span><input type="number" min="1" step="1" [value]="state.ownerRoomDraft()['nightlyUsd']" (input)="updateOwnerRoomDraft('nightlyUsd',$any($event.target).value)" /></span>
+                    </label>
+                    <p class="subtle-note">{{ t('changesArePreviewOnly') }}</p>
+                    <div class="quick-links owner-pricing-actions"><button class="pill primary" type="button" (click)="saveOwnerRoomDraft()">{{ t('savePreview') }}</button><button class="pill outline" type="button" (click)="resetOwnerRoomForm()">{{ t('resetSample') }}</button></div>
+                  </article>
+                  <aside class="preview-summary-box owner-pricing-summary">
+                    <div class="owner-room-summary-heading"><span class="icon-well well-forest"><rb-icon name="dollar" [size]="19" /></span><span class="chip chip-info">{{ t('sampleData') }}</span></div>
+                    <p class="eyebrow">{{ t('roomTypes') }}</p>
+                    <h3>{{ selectedDraftRoomName() || t('roomName') }}</h3>
+                    <p class="owner-room-summary-resort">{{ selectedOwnerResort().name[locale.locale()] }}</p>
+                    <div class="owner-room-summary-price"><strong class="tabular-price">{{ selectedDraftRoomRate() | currency:'USD':'symbol':'1.0-0' }}</strong><span>/ {{ t('night') }}</span></div>
+                    <p class="subtle-note">{{ t('changesArePreviewOnly') }}</p>
+                  </aside>
+                </div>
+              } @else {
+                <div class="management-grid owner-availability-layout">
+                  <article class="availability-calendar-card">
+                    <div class="calendar-card-heading">
+                      <div><p class="eyebrow">{{ t('sampleData') }}</p><h3>{{ t('calendarSample') }}</h3></div>
+                      <div class="calendar-month-nav">
+                        <button type="button" class="calendar-month-button" [attr.aria-label]="t('prev')" [title]="t('prev')" (click)="moveCalendarMonth(-1)"><rb-icon name="left" [size]="18" /></button>
+                        <h4 aria-live="polite">{{ calendarMonthLabel() }}</h4>
+                        <button type="button" class="calendar-month-button" [attr.aria-label]="t('next')" [title]="t('next')" (click)="moveCalendarMonth(1)"><rb-icon name="right" [size]="18" /></button>
+                      </div>
+                    </div>
+                    <div class="calendar-weekdays" aria-hidden="true">
+                      @for (weekday of calendarWeekdays(); track $index) { <span>{{ weekday }}</span> }
+                    </div>
+                    <div class="calendar-grid" [attr.aria-label]="calendarMonthLabel()">
+                      @for (cell of calendarCells(); track cell.date) {
+                        <button type="button" class="calendar-day" [class.other-month]="!cell.currentMonth" [class.day-blocked]="blockedDates().has(cell.date)" [class.day-today]="isToday(cell.date)" [disabled]="!cell.currentMonth" [attr.aria-label]="calendarDateLabel(cell.date)" [attr.aria-pressed]="blockedDates().has(cell.date)" [attr.data-date]="cell.date" (click)="toggleSampleDay(cell.date)">
+                          <span>{{ cell.day }}</span><i aria-hidden="true"></i>
+                        </button>
+                      }
+                    </div>
+                    <div class="calendar-legend"><span><i class="legend-open"></i>{{ t('sampleOpen') }}</span><span><i class="legend-blocked"></i>{{ t('sampleReserved') }}</span></div>
+                    <p class="subtle-note">{{ t('noLiveInventory') }}</p>
+                    <label class="form-label calendar-inventory-field">{{ t('roomAvailabilityCount') }}<input type="number" min="0" max="20" [value]="inventoryDraft()" (input)="inventoryDraft.set(+$any($event.target).value)" /></label>
+                  </article>
+                  <aside class="preview-summary-box availability-summary">
+                    <span class="chip chip-info">{{ t('sampleRecords') }}</span>
+                    <h3>{{ ownerPreviewRoomName() }}</h3>
+                    <p>{{ selectedOwnerResort().name[locale.locale()] }}</p>
+                    <p>{{ t('maximumGuests') }}: {{ state.ownerPreview()['maxGuests'] }}</p>
+                    <p class="tabular-price preview-rate">{{ state.ownerPreview()['nightlyUsd'] | currency:'USD':'symbol':'1.0-0' }} <small>/ {{ t('night') }}</small></p>
+                    <p class="subtle-note">{{ t('noLiveInventory') }}</p>
+                  </aside>
+                </div>
+                <div class="quick-links"><button class="pill primary" type="button" (click)="saveInventory()">{{ t('savePreview') }}</button><button class="pill outline" type="button" (click)="resetOwnerPreview()">{{ t('resetSample') }}</button></div>
+              }
+            </div>
+          } @else if (screen()==='review-queue') {
+            <div class="portal-card"><div class="section-title"><div><p class="eyebrow">{{ t('adminPortal') }} · {{ t('sampleData') }}</p><h2>{{ t('reviewQueue') }}</h2></div><button class="pill outline" (click)="resetAdminPreview()">{{ t('resetSample') }}</button></div><p>{{ t('adminReviewNotice') }}</p><div class="records-wrap">@for (resort of market.pendingResorts; track resort.id) { <article class="record-row"><img [src]="resort.imageUrl" [alt]="resort.imageAlt[locale.locale()]" /><div class="record-main"><h3>{{ resort.name[locale.locale()] }}</h3><span class="status-pill chip-warning">{{ t('pendingSample') }}</span></div><div class="quick-links"><button class="pill primary" type="button" (click)="decideResort(resort.slug,'APPROVED')">{{ t('approvePreview') }}</button><label class="form-label inline-input"><span class="sr-only">{{ t('rejectionReasonRequired') }}</span><input [value]="rejectionReason()[resort.slug]||''" (input)="updateRejectionReason(resort.slug,$any($event.target).value)" [attr.placeholder]="t('rejectionReasonRequired')" /></label><button class="pill danger-outline" type="button" (click)="decideResort(resort.slug,'REJECTED')">{{ t('rejectPreview') }}</button></div></article> } @empty { <div class="empty-portal"><span class="icon-well well-forest"><rb-icon name="check" [size]="24" /></span><p>{{ t('noMatchingRecords') }}</p><a class="pill outline" [routerLink]="localized('/owner/resorts/new')">{{ t('addSampleResort') }}</a></div> }</div></div>
+          } @else if (screen()==='users') {
+            <div class="portal-card"><p class="eyebrow">{{ t('adminPortal') }}</p><h2>{{ t('userManagement') }}</h2><p>{{ t('userSampleNotice') }}</p><div class="user-grid"><article class="mini-stat"><span class="icon-well well-forest"><rb-icon name="heart" [size]="18" /></span><div><span>{{ t('customerPortal') }}</span><strong class="tabular-price">{{ customerUserCount() }}</strong><small>{{ t('sampleRecords') }}</small></div></article><article class="mini-stat"><span class="icon-well well-brass"><rb-icon name="island" [size]="18" /></span><div><span>{{ t('ownerPortal') }}</span><strong class="tabular-price">{{ ownerUserCount() }}</strong><small>{{ t('sampleRecords') }}</small></div></article></div><div class="record-tools"><label class="form-label">{{ t('searchRecords') }}<input type="search" [value]="recordQuery()" (input)="recordQuery.set($any($event.target).value)" /></label><div class="split-selects"><label class="form-label">{{ t('filterRole') }}<select [value]="userRoleFilter()" (change)="userRoleFilter.set($any($event.target).value)"><option value="all">{{ t('allRecords') }}</option><option value="customer">{{ t('customerPortal') }}</option><option value="owner">{{ t('ownerPortal') }}</option><option value="admin">{{ t('adminPortal') }}</option></select></label><label class="form-label">{{ t('filterRecords') }}<select [value]="userStatusFilter()" (change)="userStatusFilter.set($any($event.target).value)"><option value="all">{{ t('allRecords') }}</option><option value="active">{{ t('userActive') }}</option><option value="suspended">{{ t('userSuspended') }}</option></select></label></div></div><div class="records-wrap">@for(user of visibleUsers();track user.id){<article class="record-row"><span class="avatar-badge">{{ user.name.slice(0,1) }}</span><div class="record-main"><h3>{{ user.name }}</h3><p>{{ user.email }} · {{ t(user.role==='customer'?'customerPortal':user.role==='owner'?'ownerPortal':'adminPortal') }}</p><span class="status-pill" [class.chip-success]="user.status==='active'" [class.chip-danger]="user.status==='suspended'">{{ t(user.status==='active'?'userActive':'userSuspended') }}</span></div><div class="row-actions"><button class="pill" [class.danger-outline]="user.status==='active'" [class.outline]="user.status!=='active'" type="button" (click)="changeUserStatus(user.id,user.status==='active'?'suspended':'active')">{{ user.status==='active'?t('rejectPreview'):t('approvePreview') }}</button><button class="pill outline" (click)="selectUser(user.id)">{{ selectedUser()===user.id?t('close'):t('openSample') }}</button></div></article>@if(selectedUser()===user.id){<p class="subtle-note">{{ t('userDetailSample') }} · {{ user.email }}</p>}} @empty { <p class="empty-portal">{{ t('noMatchingRecords') }}</p> }</div></div>
+          } @else if (screen()==='analytics' || screen()==='reports') {
+            <div class="portal-card"><div class="section-title"><div><p class="eyebrow">{{ roleTitle() }} · {{ t('sampleData') }}</p><h2>{{ title() }}</h2></div><button class="pill outline" type="button" (click)="exportDemoReport()">{{ t('exportSampleReport') }}</button></div><p>{{ t('analyticsNotice') }}</p><label class="form-label max-w-xs">{{ t('sampleRange') }}<select [value]="reportRange()" (change)="reportRange.set($any($event.target).value)"><option value="30">{{ t('last30Days') }}</option><option value="90">{{ t('last90Days') }}</option><option value="365">{{ t('last12Months') }}</option></select></label><div class="report-bars"><div><span>{{ t('sampleResorts') }}</span><span class="bar-track"><i style="--bar:82%"></i></span><strong>{{ role()==='owner' ? ownerResortCount() : market.allManagedResorts.length }}</strong></div><div><span>{{ t('sampleBookings') }}</span><span class="bar-track"><i style="--bar:58%"></i></span><strong>{{ role()==='owner' ? visibleOwnerBookings().length : state.bookings().length }}</strong></div><div><span>{{ t('sampleGuests') }}</span><span class="bar-track"><i style="--bar:68%"></i></span><strong>{{ customerUserCount() }}</strong></div></div><p class="subtle-note">{{ t('illustrativeMetrics') }}</p></div>
+          } @else if (screen()==='categories') {
+            <div class="portal-card"><div class="section-title"><div><p class="eyebrow">{{ t('adminPortal') }}</p><h2>{{ t('categories') }}</h2><p>{{ t('categoryPreviewNotice') }}</p></div><button class="text-link" type="button" (click)="resetCategories()">{{ t('resetSample') }}</button></div><div class="category-chips">@for (category of state.categories(); track category) { <span class="cat-chip"><strong>{{ categoryLabel(category) }}</strong><button type="button" class="chip-act" [attr.aria-label]="t('editCategory')+' '+category" (click)="editCategory(category)">{{ t('editCategory') }}</button><button type="button" class="chip-del" [attr.aria-label]="t('removeCategoryConfirm')" (click)="removeCategory(category)">×</button></span> }</div><label class="form-label max-w-sm">{{ t('categoryName') }}<input [value]="categoryName()" (input)="categoryName.set($any($event.target).value)" /></label><div class="quick-links"><button class="pill primary" (click)="addCategoryValidated()">{{ editingCategory()?t('savePreview'):t('addCategoryPreview') }}</button>@if(editingCategory()){<button class="pill outline" type="button" (click)="editingCategory.set(null);categoryName.set('')">{{ t('close') }}</button>}</div></div>
+          } @else if (screen()==='activity') {
+            <div class="portal-card"><p class="eyebrow">{{ t('adminPortal') }} · {{ t('sampleData') }}</p><h2>{{ t('activityLog') }}</h2><p>{{ t('activitySampleNotice') }}</p><label class="form-label max-w-sm">{{ t('searchRecords') }}<input type="search" [value]="recordQuery()" (input)="recordQuery.set($any($event.target).value)" /></label><ul class="activity-list">@for(item of visibleActivity();track item.id){<li><span class="activity-dot" aria-hidden="true"></span><div><strong>{{ item.action }}</strong><span>{{ item.at | date:'medium' }} · {{ item.actor }} · {{ item.subject }}</span></div></li>} @empty { <li>{{ t('noMatchingRecords') }}</li> }</ul></div>
+          } @else {
+            <div class="portal-card"><p class="eyebrow">{{ roleTitle() }}</p><h2>{{ title() }}</h2><p>{{ t('pagePreviewAvailable') }}</p><a class="pill primary mt-4 inline-flex" [routerLink]="localized('/'+role())">{{ t('dashboard') }}</a></div>
+          }
+        </section>
+      </div>
+    </div>
+    </rb-sidebar-inset>
+  </rb-sidebar-provider>
+}
+
+@if (notice()) {
+  <p class="portal-toast" role="status">
+    <span class="toast-icon" aria-hidden="true"><rb-icon name="check" [size]="15" /></span>
+    <span>{{ notice() }}</span>
+  </p>
+}

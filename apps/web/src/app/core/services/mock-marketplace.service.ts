@@ -1,5 +1,6 @@
 import { Injectable, signal } from '@angular/core';
 import { AmenityKey, Category, Destination, LocalizedText, ListingResort, Resort, ResortDetail, RoomTypeSample, categories } from '../models/marketplace.models';
+import { readDemoState, updateDemoState } from './demo-storage';
 
 const pair = (en: string, km: string): LocalizedText => ({ en, km });
 const photo = (key: string) => 'assets/images/' + key + '.jpg';
@@ -193,6 +194,11 @@ const extended: ListingResort[] = [
   stay('kep-saltworks',pair('Kep Saltworks Boutique','កែប សលវើក ប៊ូទិក'),'kep',['riverside','wellness'],128,4.5,31,'cliff',pair('Boutique stay by Kep salt fields','រីសតប៊ូទិកក្បែរវាលអំបិលកែប'),[pair('Sea view','ទេសភាពសមុទ្រ'),spa]),
   stay('long-set-cove',pair('Long Set Cove Suites','ឡុង សេត ខូវ ស៊្វីត'),'koh-rong',['island','pool-villa'],320,4.9,67,'song',pair('Suites overlooking Long Set Cove','បន្ទប់ស្នាក់នៅមើលឈូងសមុទ្រឡុងសិត'),[pair('Private pool','អាងឯកជន'),pair('Beach','ឆ្នេរ'),breakfast]),
 ].map((r, fixtureOrder) => ({...r, amenityKeys: amenityKeys(r.topAmenities), fixtureOrder}));
+const ownerReviewSeeds: ListingResort[] = [
+  { ...stay('river-palm-demo', pair('River Palm Sample Retreat', 'រីសតគំរូ ដើមត្នោតមាត់ព្រែក'), 'kampot', ['riverside'], 118, 0, 0, 'kampot', pair('Sample riverside resort', 'រីសតគំរូមាត់ព្រែក'), [pool, breakfast]), status: 'PENDING_APPROVAL', amenityKeys: ['pool', 'breakfast'], fixtureOrder: 20 },
+  { ...stay('forest-edge-demo', pair('Forest Edge Sample Lodge', 'ផ្ទះសំណាក់គំរូ គែមព្រៃ'), 'koh-kong', ['jungle'], 172, 0, 0, 'canopy', pair('Sample forest lodge', 'ផ្ទះសំណាក់គំរូក្នុងព្រៃ'), [spa]), status: 'PENDING_APPROVAL', amenityKeys: ['spa'], fixtureOrder: 21 },
+  { ...stay('old-market-demo', pair('Old Market Sample House', 'ផ្ទះគំរូ ផ្សារចាស់'), 'siem-reap', ['heritage'], 96, 0, 0, 'courtyard', pair('Sample heritage house', 'ផ្ទះបេតិកភណ្ឌគំរូ'), [breakfast]), status: 'REJECTED', amenityKeys: ['breakfast'], fixtureOrder: 22 },
+];
 function amenityKeys(values: LocalizedText[]): AmenityKey[] {
  const text=values.map(v=>v.en.toLowerCase()); const all: [string,AmenityKey][]=[['private pool','privatePool'],['pool','pool'],['spa','spa'],['breakfast','breakfast'],['sea view','seaView'],['beach','beach'],['garden','garden'],['kayaks','kayaks'],['trails','trails'],['snorkeling','snorkeling']];
  return all.filter(([label])=>text.some(v=>v===label||v.includes(label))).map(([,key])=>key);
@@ -239,7 +245,7 @@ function detailFor(resort: ListingResort): ResortDetail {
       { group: pair('Comfort', 'ផាសុកភាព'), items: resort.topAmenities },
       { group: pair('Around the stay', 'តំបន់ជុំវិញ'), items: [pair('Cambodian setting', 'បរិយាកាសកម្ពុជា'), pair('Sample property details', 'ព័ត៌មានរីសតគំរូ')] },
     ],
-    rooms: [
+    rooms: resort.roomSamples ?? [
       room('garden-terrace', pair('Garden Terrace Room', 'បន្ទប់រានហាលសួនច្បារ'), pair('A sample room with a private outdoor sitting area.', 'បន្ទប់គំរូមានកន្លែងអង្គុយខាងក្រៅឯកជន។'), 2, 38, Math.max(55, Math.round(resort.nightlyPriceUsd * 0.72)), photo('promise')),
       room('deluxe-suite', pair('Deluxe View Suite', 'បន្ទប់ស្វីតទេសភាពពិសេស'), pair('A larger sample room with a calm view and lounge space.', 'បន្ទប់គំរូទំហំធំជាង មានទេសភាពស្ងប់ស្ងាត់ និងកន្លែងសម្រាក។'), 3, 56, resort.nightlyPriceUsd, destinationPhoto),
     ],
@@ -250,14 +256,84 @@ function detailFor(resort: ListingResort): ResortDetail {
 export class MockMarketplaceService {
   readonly destinations = destinations;
   readonly categories = categories;
+  readonly demoCategories = signal<string[]>(readDemoState().categories);
   readonly resorts = publicStays(samples);
   readonly listingDestinations = [...destinations, place('koh-kong',pair('Koh Kong','កោះកុង'),pair('Coastal wilderness','ព្រៃធម្មជាតិតាមឆ្នេរ'),pair('Rainforest rivers & quiet shores','ព្រៃភ្លៀង មាត់ព្រែក និងឆ្នេរស្ងប់ស្ងាត់'),6,'canopy',pair('Rainforest lodge in Koh Kong','ផ្ទះស្នាក់ក្បែរព្រៃភ្លៀងនៅកោះកុង'))];
-  readonly listingResorts: ListingResort[] = publicStays(extended) as ListingResort[];
-  readonly resortDetails: ResortDetail[] = this.listingResorts.map(detailFor);
-  readonly saved = signal(new Set<string>());
+  get resortDetails(): ResortDetail[] { return this.listingResorts.map(detailFor); }
+  readonly saved = signal(new Set<string>(readDemoState().saved));
+  readonly managedResorts = signal<ListingResort[]>((() => {
+    const base = [...extended, ...ownerReviewSeeds].map((item) => ({
+      ...item,
+      ownerEmail: ['song-saa', 'praek', 'river-palm-demo', 'forest-edge-demo'].includes(item.slug) ? 'owner@resortescape.demo' : item.slug === 'old-market-demo' ? 'owner-two@resortescape.demo' : item.ownerEmail,
+    }));
+    const persisted = readDemoState().resorts;
+    const byId = new Map(persisted.map((item) => [item.id, item]));
+    return [...base.map((item) => byId.get(item.id) ?? item), ...persisted.filter((item) => !base.some((baseItem) => baseItem.id === item.id))];
+  })());
 
-  detailBySlug(slug: string): ResortDetail | undefined {
-    return this.resortDetails.find((resort) => resort.slug === slug);
+  get listingResorts(): ListingResort[] { return this.managedResorts().filter((resort) => resort.status === 'APPROVED'); }
+  get allManagedResorts(): ListingResort[] { return this.managedResorts(); }
+  get pendingResorts(): ListingResort[] { return this.managedResorts().filter((resort) => resort.status === 'PENDING_APPROVAL'); }
+
+  detailBySlug(slug: string, includeUnpublished = false): ResortDetail | undefined {
+    const resort = this.managedResorts().find((item) => item.slug === slug);
+    if (!resort || (!includeUnpublished && resort.status !== 'APPROVED')) return undefined;
+    return detailFor(resort);
+  }
+
+  saveOwnerResort(name: string, nightlyUsd: number, roomName: string, maxGuests: number, existingSlug?: string, ownerEmail = 'owner@resortescape.demo'): ListingResort | null {
+    const cleanName = name.trim();
+    if (!cleanName || !roomName.trim() || !Number.isFinite(nightlyUsd) || nightlyUsd < 1) return null;
+    const slug = existingSlug ?? `${cleanName.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'sample-stay'}-${Date.now().toString(36)}`;
+    const old = this.managedResorts().find((resort) => resort.slug === slug);
+    const roomSample: RoomTypeSample = {
+      id: `${slug}-owner-room`, slug: 'owner-room', name: pair(roomName.trim(), `បន្ទប់គំរូ · ${roomName.trim()}`),
+      description: pair('A locally managed sample room type.', 'ប្រភេទបន្ទប់គំរូដែលគ្រប់គ្រងក្នុងកម្មវិធីនេះ។'),
+      maxGuests, bedLabel: pair('King bed', 'គ្រែធំ'), areaSqm: 42, sampleNightlyUsd: Math.round(nightlyUsd),
+      amenities: [breakfast, pair('Private terrace', 'រានហាលឯកជន')], imageUrl: photo('promise'), imageAlt: pair(`${roomName} sample room`, `បន្ទប់គំរូ ${roomName}`),
+    };
+    const resort: ListingResort = old ? {
+      ...old, ownerEmail: old.ownerEmail ?? ownerEmail, name: pair(cleanName, `រីសតគំរូ · ${cleanName}`), nightlyPriceUsd: Math.round(nightlyUsd), status: 'PENDING_APPROVAL', roomSamples: [roomSample],
+    } : {
+      id: `owner-${slug}`, ownerEmail, slug, destinationSlug: 'kampot', destinationName: pair('Kampot', 'កំពត'),
+      name: pair(cleanName, `រីសតគំរូ · ${cleanName}`), imageUrl: photo('kampot'), imageAlt: pair(`${cleanName} sample resort`, `រីសតគំរូ ${cleanName}`),
+      categories: ['riverside'], topAmenities: [pair('Garden', 'សួនច្បារ'), pair('Breakfast', 'អាហារព្រឹក')],
+      amenityKeys: ['garden', 'breakfast'], fixtureOrder: this.managedResorts().length, roomSamples: [roomSample],
+      nightlyPriceUsd: Math.round(nightlyUsd), rating: 0, reviewCount: 0, status: 'PENDING_APPROVAL', paymentMode: 'PAY_AT_PROPERTY',
+    };
+    if (old) this.managedResorts.update((items) => items.map((item) => item.id === old.id ? resort : item));
+    else this.managedResorts.update((items) => [...items, resort]);
+    this.persistResorts();
+    return resort;
+  }
+
+  saveOwnerRoomSample(resortSlug: string, roomName: string, nightlyUsd: number, maxGuests: number, existingRoomId?: string): RoomTypeSample | null {
+    const resort = this.managedResorts().find((item) => item.slug === resortSlug);
+    const cleanName = roomName.trim();
+    if (!resort || !cleanName || !Number.isFinite(nightlyUsd) || nightlyUsd < 1 || !Number.isFinite(maxGuests) || maxGuests < 1 || maxGuests > 8) return null;
+    const slug = cleanName.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'sample-room';
+    const roomId = existingRoomId ?? `${resort.slug}-${slug}`;
+    const room: RoomTypeSample = {
+      id: roomId, slug: existingRoomId ? (resort.roomSamples ?? []).find((item) => item.id === existingRoomId)?.slug ?? slug : slug,
+      name: pair(cleanName, `បន្ទប់គំរូ · ${cleanName}`),
+      description: pair('A locally managed sample room type.', 'ប្រភេទបន្ទប់គំរូដែលគ្រប់គ្រងក្នុងកម្មវិធីនេះ។'),
+      maxGuests: Math.floor(maxGuests), bedLabel: pair('King bed', 'គ្រែធំ'), areaSqm: 42,
+      sampleNightlyUsd: Math.round(nightlyUsd), amenities: [breakfast, pair('Private terrace', 'រានហាលឯកជន')],
+      imageUrl: photo('promise'), imageAlt: pair(`${cleanName} sample room`, `បន្ទប់គំរូ ${cleanName}`),
+    };
+    const rooms = resort.roomSamples ? [...resort.roomSamples] : detailFor(resort).rooms;
+    const index = rooms.findIndex((item) => item.id === roomId);
+    if (index < 0) rooms.push(room); else rooms[index] = room;
+    this.managedResorts.update((items) => items.map((item) => item.slug === resortSlug
+      ? { ...item, roomSamples: rooms, nightlyPriceUsd: Math.min(...rooms.map((sample) => sample.sampleNightlyUsd)), status: item.status === 'APPROVED' ? 'PENDING_APPROVAL' : item.status }
+      : item));
+    this.persistResorts();
+    return room;
+  }
+
+  decideResort(slug: string, decision: 'APPROVED' | 'REJECTED') {
+    this.managedResorts.update((items) => items.map((item) => item.slug === slug ? { ...item, status: decision } : item));
+    this.persistResorts();
   }
 
   toggle(id: string) {
@@ -265,5 +341,12 @@ export class MockMarketplaceService {
     if (next.has(id)) next.delete(id);
     else next.add(id);
     this.saved.set(next);
+    updateDemoState({ saved: [...next] });
   }
+
+  private persistResorts() {
+    updateDemoState({ resorts: this.managedResorts() });
+  }
+
+  syncCategories(next: string[]) { this.demoCategories.set([...next]); updateDemoState({ categories: [...next] }); }
 }

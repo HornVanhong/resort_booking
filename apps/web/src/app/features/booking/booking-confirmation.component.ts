@@ -4,6 +4,7 @@ import { RouterLink, ActivatedRoute } from '@angular/router';
 import { IconComponent } from '../../shared/ui/icon.component';
 import { LocaleService } from '../../core/i18n/locale.service';
 import { BookingDraftService } from '../../core/services/booking-draft.service';
+import { PortalDemoStateService } from '../../core/services/portal-demo-state.service';
 
 @Component({
   selector: 'rb-booking-confirmation',
@@ -16,11 +17,12 @@ export class BookingConfirmationComponent {
   readonly locale = inject(LocaleService);
   readonly t = this.locale.t;
   private readonly booking = inject(BookingDraftService);
+  private readonly portalState = inject(PortalDemoStateService);
   private readonly route = inject(ActivatedRoute);
   readonly reference = this.route.snapshot.paramMap.get('reference') ?? '';
   readonly snapshot = computed(() => {
     const item = this.booking.lastSnapshot();
-    return item?.reference === this.reference ? item : null;
+    return item?.reference === this.reference ? item : this.portalState.bookingSnapshot(this.reference);
   });
   readonly cancelDialog = signal(false);
   readonly copied = signal(false);
@@ -37,7 +39,7 @@ export class BookingConfirmationComponent {
   printSummary() { window.print(); }
   openCancel(opener: HTMLElement) { this.opener = opener; this.cancelDialog.set(true); setTimeout(() => document.querySelector<HTMLElement>('[data-cancel-dialog] button')?.focus(), 0); }
   closeCancel() { this.cancelDialog.set(false); setTimeout(() => this.opener?.focus(), 0); }
-  confirmCancel() { this.booking.cancelPreview(); this.closeCancel(); }
+  confirmCancel() { this.booking.cancelPreview(); this.portalState.cancelBooking(this.reference); this.closeCancel(); }
   dialogKey(event: KeyboardEvent) {
     if (event.key === 'Escape') { event.preventDefault(); this.closeCancel(); return; }
     if (event.key !== 'Tab') return;

@@ -1,5 +1,6 @@
 import { Injectable, signal } from '@angular/core';
 import { SimulatedBookingDraft, SimulatedBookingSnapshot } from '../models/marketplace.models';
+import { readDemoState, updateDemoState } from './demo-storage';
 
 export function calculateStayTotals(nightlyUsd: number, nights: number, quantity: number): number {
   const centsPerNight = Math.max(0, Math.round(nightlyUsd * 100));
@@ -10,7 +11,7 @@ export function calculateStayTotals(nightlyUsd: number, nights: number, quantity
 export class BookingDraftService {
   readonly draft = signal<SimulatedBookingDraft | null>(null);
   readonly lastSnapshot = signal<SimulatedBookingSnapshot | null>(null);
-  private sequence = 0;
+  private sequence = readDemoState().bookings.length;
 
   begin(draft: Omit<SimulatedBookingDraft, 'guestName' | 'guestEmail' | 'guestPhone' | 'specialRequests' | 'acknowledgedPrototype'>) {
     this.lastSnapshot.set(null);
@@ -51,6 +52,10 @@ export class BookingDraftService {
   cancelPreview() {
     const snapshot = this.lastSnapshot();
     if (snapshot) this.lastSnapshot.set({ ...snapshot, previewStatus: 'CANCELLED_PREVIEW' });
+  }
+
+  saveSession(snapshot: SimulatedBookingSnapshot) {
+    updateDemoState({ bookings: [...readDemoState().bookings.filter((item) => item.reference !== snapshot.reference), { ...snapshot, customerEmail: snapshot.guestEmail, status: 'upcoming', workflowStatus: 'CONFIRMED' }] });
   }
 
   clear() {

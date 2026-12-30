@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { HomeComponent } from './features/home/home.component';
+import { demoRoleGuard } from './core/guards/demo-role.guard';
 
 const preview = () => import('./features/resorts/resort-list.component').then((m) => m.ResortListComponent);
 const publicPage = () => import('./features/public-page/public-page.component').then((m) => m.PublicPageComponent);
@@ -17,6 +18,7 @@ export const routes: Routes = [
         ? { consumed: [locale], posParams: { locale } }
         : null;
     },
+    canActivateChild: [demoRoleGuard],
     children: [
       { path: '', component: HomeComponent },
       { path: 'resorts', loadComponent: preview },

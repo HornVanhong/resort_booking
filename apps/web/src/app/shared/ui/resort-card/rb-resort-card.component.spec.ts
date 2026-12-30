@@ -1,9 +1,11 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { expect, it } from 'vitest';
 import { MockMarketplaceService } from '../../../core/services/mock-marketplace.service';
 import { ResortCardComponent } from './rb-resort-card.component';
 
 it('TC-015 toggles the heart fill and pressed state for one card only', () => {
+  TestBed.configureTestingModule({ providers: [provideRouter([])] });
   const data = TestBed.inject(MockMarketplaceService);
   const cards = data.resorts.slice(0, 2).map((item) => {
     const fixture = TestBed.createComponent(ResortCardComponent);
