@@ -170,10 +170,14 @@ const viewports = [[375,812],[390,844],[768,1024],[1024,768],[1280,800],[1440,90
     await expect(dialog).toHaveCount(0); await expect(trigger).toBeFocused();
   });
 
-  test(`TC-041 result cards do not navigate before Phase 2B`, async ({ page, lang }) => {
+  test(`TC-041 result cards open the localized sample detail route`, async ({ page, lang }) => {
     await page.goto(`/${lang}/resorts`); await ready(page);
-    await expect(page.locator('.listing-grid article a')).toHaveCount(0);
-    await expect(page.locator('.listing-grid article button').first()).toHaveAttribute('aria-label',/Save|រក្សាទុក/);
+    const card=page.locator('.listing-grid article').first();
+    await expect(card.locator('button').first()).toHaveAttribute('aria-label',/Save|រក្សាទុក/);
+    await expect(card.locator('a').first()).toHaveAttribute('href',new RegExp(`/${lang}/resorts/[^/]+`));
+    await card.locator('a').first().click();
+    await expect(page).toHaveURL(new RegExp(`/${lang}/resorts/[^/]+$`));
+    await expect(page.locator('.prototype-note')).toContainText(lang==='en'?'illustrative':'គំរូ');
   });
 
   for (const [width,height] of viewports) {

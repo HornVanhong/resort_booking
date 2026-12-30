@@ -1,0 +1,32 @@
+<main class="page booking-page py-8 md:py-12">
+  @if (recovery) {
+    <section class="booking-card recovery-card"><p class="eyebrow">{{ t('prototypeBooking') }}</p><h1>{{ t('bookingRecovery') }}</h1><p>{{ t('bookingRecoveryHelp') }}</p><a class="pill primary mt-5 inline-flex" [routerLink]="['/', locale.locale(), 'resorts']">{{ t('explore') }}</a></section>
+  } @else {
+    <div class="prototype-banner"><rb-icon name="info" />{{ t('bookingPrototypeNotice') }}</div>
+    <nav class="booking-steps" [attr.aria-label]="t('bookingSteps')"><span [class.active]="step()==='details'">1 · {{ t('guestDetails') }}</span><span [class.active]="step()==='review'">2 · {{ t('reviewBooking') }}</span></nav>
+    @if (step() === 'details') {
+      <section class="booking-grid"><div class="booking-card"><p class="eyebrow">{{ t('guestDetails') }}</p><h1>{{ t('guestInformation') }}</h1><p class="text-ink-600 mt-2">{{ t('guestLocalOnly') }}</p>
+        <form [formGroup]="form" (ngSubmit)="submitDetails()" novalidate>
+          <label>{{ t('fullName') }}<input formControlName="guestName" autocomplete="name" [attr.aria-invalid]="fieldInvalid('guestName')" aria-describedby="name-error" /></label>
+          <p class="field-error" id="name-error" aria-live="polite" [hidden]="!fieldInvalid('guestName')">{{ fieldInvalid('guestName') ? t('nameRequired') : '' }}</p>
+          <label>{{ t('email') }}<input type="email" formControlName="guestEmail" autocomplete="email" [attr.aria-invalid]="fieldInvalid('guestEmail')" aria-describedby="email-error" /></label>
+          <p class="field-error" id="email-error" aria-live="polite" [hidden]="!fieldInvalid('guestEmail')">{{ fieldInvalid('guestEmail') ? t('emailInvalid') : '' }}</p>
+          <label>{{ t('phone') }}<input type="tel" formControlName="guestPhone" autocomplete="tel" placeholder="+855 12 345 678" [attr.aria-invalid]="fieldInvalid('guestPhone')" aria-describedby="phone-error" /></label>
+          <p class="field-error" id="phone-error" aria-live="polite" [hidden]="!fieldInvalid('guestPhone')">{{ fieldInvalid('guestPhone') ? t('phoneInvalid') : '' }}</p>
+          <label>{{ t('specialRequests') }}<textarea rows="3" formControlName="specialRequests" [attr.aria-invalid]="fieldInvalid('specialRequests')" aria-describedby="requests-error"></textarea></label>
+          <p class="field-error" id="requests-error" aria-live="polite" [hidden]="!fieldInvalid('specialRequests')">{{ fieldInvalid('specialRequests') ? t('requestsTooLong') : '' }}</p>
+          <div class="payment-note"><strong>{{ t('pay') }}</strong><p>{{ t('noPaymentCollected') }}</p></div>
+          <button class="pill primary mt-5" type="submit">{{ t('reviewBooking') }}</button>
+        </form>
+      </div><aside class="booking-summary"><p class="eyebrow">{{ t('sampleEstimate') }}</p><h2>{{ resort?.name?.[locale.locale()] }}</h2><p>{{ room?.name?.[locale.locale()] }} · {{ nights }} {{ t('nights') }}</p><strong class="tabular-price">{{ total | currency:'USD':'symbol':'1.0-2' }}</strong><p class="text-xs mt-2">{{ t('bookingSamplePrice') }}</p></aside></section>
+    } @else {
+      <section class="booking-grid"><div class="booking-card"><p class="eyebrow">{{ t('reviewBooking') }}</p><h1>{{ t('reviewSampleDetails') }}</h1>
+        <article class="review-block"><div class="flex justify-between gap-3"><h2>{{ t('yourStay') }}</h2><button class="text-link" type="button" [routerLink]="['/', locale.locale(), 'resorts', resort?.slug]">{{ t('editRoom') }}</button></div><p>{{ resort?.name?.[locale.locale()] }} · {{ room?.name?.[locale.locale()] }}</p><p>{{ booking.draft()?.checkIn }} → {{ booking.draft()?.checkOut }} · {{ booking.draft()?.quantity }} {{ t('rooms') }}</p></article>
+        <article class="review-block"><div class="flex justify-between gap-3"><h2>{{ t('guestInformation') }}</h2><button class="text-link" type="button" (click)="editDetails()">{{ t('editDetails') }}</button></div><p>{{ booking.draft()?.guestName }}</p><p>{{ booking.draft()?.guestEmail }} · {{ booking.draft()?.guestPhone }}</p></article>
+        <div class="payment-note"><strong>{{ t('pay') }}</strong><p>{{ t('noPaymentCollected') }}</p></div>
+        <label class="acknowledge"><input type="checkbox" [checked]="acknowledged()" (change)="acknowledged.set($any($event.target).checked)" />{{ t('acknowledgePrototype') }}</label>
+        <button class="pill primary mt-5" type="button" [disabled]="!acknowledged()" (click)="confirmPreview()">{{ t('simulateConfirmation') }}</button>
+      </div><aside class="booking-summary"><p class="eyebrow">{{ t('sampleEstimate') }}</p><h2>{{ t('itemizedEstimate') }}</h2><div class="summary-line"><span>{{ room?.name?.[locale.locale()] }} × {{ nights }} × {{ booking.draft()?.quantity }}</span><strong class="tabular-price">{{ total | currency:'USD':'symbol':'1.0-2' }}</strong></div><div class="summary-line total"><span>{{ t('sampleTotal') }}</span><strong class="tabular-price">{{ total | currency:'USD':'symbol':'1.0-2' }}</strong></div><p class="text-xs mt-3">{{ t('bookingSamplePrice') }}</p></aside></section>
+    }
+  }
+</main>

@@ -33,3 +33,31 @@ For a `BUG-###` or `CHORE-###`, you can skip BRD, PRD and SPEC:
 5. Add a DONE.md entry.
 
 If the fix changes approved behaviour, it is not a bug. Raise a change request instead.
+
+## Frontend-first staged delivery (approved 2026-12-30)
+
+This delivery mode applies only to Product Owner-approved static frontend prototype batches. It does not approve production behavior and does not remove any requirement, test, guardrail, or final verification criterion.
+
+### Before each batch
+
+1. Register and explicitly approve the bounded BR/PRD/FR/NFR scope. Production requirements remain unchanged unless separately approved.
+2. Create linked technical specification(s), acceptance cases, traceability rows, and a claimed implementation task.
+3. Confirm that mock-state, security, data, and payment boundaries are explicit.
+
+### Essential interim gate
+
+After each page or coherent batch, run the Angular production compilation, TypeScript checks, route/render smoke checks, basic interaction smoke checks, and all mandatory repository guards. Fix compilation and blocking runtime/navigation/accessibility defects before continuing. A critical defect may be corrected immediately within approved scope; non-blocking visual polish remains in the consolidated backlog.
+
+Record the page checklist as `Implemented` only when the essential checks for that page pass. Record deferred acceptance cases as `Pending / Not Run`; do not change them to Pass. Requirement status may be recorded as `Implemented (verification pending)` only when code is present and essential checks pass. This is not Verified and does not satisfy final Definition of Done.
+
+### Consolidated verification gate
+
+After the complete authorized frontend page inventory is implemented, run all linked unit and E2E tests, prior regression suites, accessibility scans, responsive and overflow checks, screenshot matrices, independent visual audits, traceability checks, and applicable guardrails. Fix failures and rerun affected/full suites. Only actual passing evidence can move a requirement to Verified. Preserve historical verification records and all existing assertions.
+
+The final Definition of Done in `requirements/REQUIREMENT_RULES.md` remains in force. This staged mode changes execution timing only; it does not weaken acceptance criteria or waive final verification.
+
+### Change record
+
+| Date | Decision | Approved by | Scope |
+|---|---|---|---|
+| 2026-12-30 | Frontend-first staged delivery with essential interim checks and consolidated comprehensive verification | Product owner | Approved static frontend prototype batches only |

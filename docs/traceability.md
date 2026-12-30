@@ -28,9 +28,31 @@ Each row follows the parent links in the [FRD](requirements/FRD.md) and [PRD](re
 | FR-017 | PRD-009 | BR-007 | SPEC-001 | TC-019, TC-020 | Verified |
 | NFR-006 | PRD-009 | BR-007 | SPEC-001 | TC-021, TC-022, TC-023, TC-024, TC-025, TC-026 | Verified |
 
-| BR-008 | PRD-010 | BR-008, BR-001 | SPEC-002 | TC-027–TC-045 | Verified (Phase 2A static prototype only; bilingual E2E passed) |
+| BR-008 | PRD-010, PRD-011, PRD-012 | BR-008, BR-001, BR-002 | SPEC-002, SPEC-003 | TC-027–TC-052 | Approved (Phase 2A verified; Phase 2B/2C pending) |
 | PRD-010 | PRD-010 | BR-008, BR-001 | SPEC-002 | TC-027–TC-045 | Verified (local sample catalog only; bilingual E2E passed) |
-| FR-018 | PRD-010 | BR-008, BR-001 | SPEC-002 | TC-027–TC-035, TC-041 | Verified (TC-027–TC-035 and TC-041 passed; static mock data only) |
+| FR-018 | PRD-010 | BR-008, BR-001 | SPEC-002 | TC-027–TC-035 | Verified (historical Phase 2A evidence; static mock data only) |
 | FR-019 | PRD-010 | BR-008, BR-001 | SPEC-002 | TC-036–TC-040 | Verified (TC-036–TC-040 passed; static criteria only) |
 | NFR-008 | PRD-010 | BR-008, BR-001 | SPEC-002 | TC-042–TC-045 | Verified (TC-042–TC-045 passed; Phase 2A only) |
-| NFR-007 | PRD-010, PRD-011, PRD-012 | BR-008 | - | - | Draft |
+| PRD-011 | PRD-011 | BR-008, BR-001 | SPEC-003 | TC-046–TC-048 | Implemented (verification pending; Phase 2B static only) |
+| PRD-012 | PRD-012 | BR-008, BR-002 | SPEC-003 | TC-049–TC-052 | Implemented (verification pending; Phase 2C static only) |
+| FR-020 | PRD-011 | BR-008, BR-001 | SPEC-003 | TC-041, TC-046–TC-047 | Implemented (verification pending; static details only) |
+| FR-021 | PRD-011 | BR-008, BR-001 | SPEC-003 | TC-048 | Implemented (verification pending; sample room estimate only) |
+| FR-022 | PRD-012 | BR-008, BR-002 | SPEC-003 | TC-049, TC-052 | Implemented (verification pending; local guest form only) |
+| FR-023 | PRD-012 | BR-008, BR-002 | SPEC-003 | TC-050–TC-052 | Implemented (verification pending; simulated confirmation only) |
+| NFR-007 | PRD-010–PRD-012 | BR-008, BR-005 | SPEC-003 | TC-046–TC-052, TC-064–TC-065 | Approved (Phase 2A–2C static only; verification pending) |
+| BR-009 | PRD-013–PRD-016 | BR-003, BR-004, BR-005 | SPEC-004–SPEC-006 | TC-053–TC-065 | Approved (portal prototypes/integration only) |
+| PRD-013 | PRD-013 | BR-009, BR-005 | SPEC-004 | TC-053–TC-055 | Approved (static customer portal only) |
+| PRD-014 | PRD-014 | BR-009, BR-003, BR-004 | SPEC-005 | TC-056–TC-058 | Approved (static owner portal only) |
+| PRD-015 | PRD-015 | BR-009, BR-004 | SPEC-005 | TC-059–TC-061 | Approved (static admin portal only) |
+| PRD-016 | PRD-016 | BR-009, BR-005, BR-008 | SPEC-006 | TC-062–TC-064 | Approved (static integration only) |
+| FR-024 | PRD-013 | BR-009, BR-005 | SPEC-004 | TC-053 | Approved (demo access/recovery UI only) |
+| FR-025 | PRD-013 | BR-009, BR-005 | SPEC-004 | TC-054 | Approved (sample booking views only) |
+| FR-026 | PRD-013 | BR-009, BR-005 | SPEC-004 | TC-055 | Approved (ephemeral profile/favorites only) |
+| FR-027 | PRD-014 | BR-009, BR-003 | SPEC-005 | TC-056 | Approved (local resort forms only) |
+| FR-028 | PRD-014 | BR-009, BR-003 | SPEC-005 | TC-057 | Approved (sample rooms/calendar/prices only) |
+| FR-029 | PRD-014 | BR-009, BR-004 | SPEC-005 | TC-058 | Approved (sample booking/analytics only) |
+| FR-030 | PRD-015 | BR-009, BR-004 | SPEC-005 | TC-059 | Approved (simulated moderation only) |
+| FR-031 | PRD-015 | BR-009, BR-004 | SPEC-005 | TC-060 | Approved (sample record views only) |
+| FR-032 | PRD-015 | BR-009, BR-004 | SPEC-005 | TC-061 | Approved (local admin previews only) |
+| FR-033 | PRD-016 | BR-009, BR-005, BR-008 | SPEC-006 | TC-062–TC-063 | Approved (frontend route/state integration only) |
+| NFR-009 | PRD-013–PRD-016 | BR-009, BR-005 | SPEC-004–SPEC-006 | TC-062–TC-065 | Approved (static frontend only; verification pending) |

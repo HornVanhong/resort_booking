@@ -1,0 +1,44 @@
+@let item = resort();
+@let lang = locale.locale();
+@if (item) {
+  <main class="page detail-page py-8 md:py-12 pb-32 lg:pb-16">
+    <nav class="text-sm text-ink-600 mb-5" [attr.aria-label]="t('breadcrumb')"><a [routerLink]="['/', lang]">{{ t('home') }}</a><span aria-hidden="true"> / </span><a [routerLink]="['/', lang, 'resorts']">{{ t('explore') }}</a><span aria-hidden="true"> / </span><span aria-current="page">{{ item.name[lang] }}</span></nav>
+    <header class="flex flex-wrap items-end justify-between gap-4 mb-6">
+      <div><p class="eyebrow mb-2">{{ item.destinationName[lang] }} · {{ t('sampleStay') }}</p><h1 class="text-3xl md:text-4xl">{{ item.name[lang] }}</h1><p class="mt-2 text-ink-600">{{ item.address[lang] }}</p></div>
+      <span class="sample-chip"><rb-icon name="info" [size]="17" />{{ t('sampleRating') }} · {{ item.rating }}</span>
+    </header>
+
+    <section class="gallery-grid mb-8" [attr.aria-label]="t('gallery')">
+      @for (image of item.gallery; track image.url + $index; let i = $index) {
+        <button class="gallery-tile" [class.main-tile]="i === 0" [attr.aria-label]="t('openPhoto') + ' ' + (i + 1)" (click)="openGallery(i, $any($event.currentTarget))">
+          <img [src]="image.url" [alt]="image.alt[lang]" />
+          @if (i === 4) { <span class="gallery-count">{{ t('viewPhotos') }}</span> }
+        </button>
+      }
+    </section>
+    <p class="prototype-note"><rb-icon name="info" [size]="18" />{{ t('detailDisclosure') }}</p>
+
+    <div class="content-grid mt-8">
+      <div class="min-w-0">
+        <section class="editorial-section"><p class="eyebrow">{{ t('aboutStay') }}</p><h2>{{ t('aPlaceToUnwind') }}</h2><p class="text-ink-600 leading-relaxed mt-3">{{ item.description[lang] }}</p></section>
+        <section class="editorial-section"><p class="eyebrow">{{ t('amenities') }}</p><h2>{{ t('thoughtfulDetails') }}</h2><div class="amenity-groups">@for (group of item.amenitiesByGroup; track group.group.en) { <div><h3>{{ group.group[lang] }}</h3><ul>@for (amenity of group.items; track amenity.en) { <li><rb-icon name="check" [size]="17" />{{ amenity[lang] }}</li> }</ul></div> }</div></section>
+        <section class="editorial-section" id="rooms"><p class="eyebrow">{{ t('roomChoices') }}</p><h2>{{ t('chooseYourRoom') }}</h2><p class="text-ink-600 mt-2">{{ t('roomDisclosure') }}</p>
+          <div class="room-list mt-5">@for (room of item.rooms; track room.id) { <article class="room-card" [class.room-selected]="selectedRoom() === room.id">
+            <img [src]="room.imageUrl" [alt]="room.imageAlt[lang]" />
+            <div class="room-copy"><div class="flex justify-between gap-3"><h3>{{ room.name[lang] }}</h3><span class="sample-chip">{{ t('sampleRate') }}</span></div><p class="text-ink-600 mt-2">{{ room.description[lang] }}</p><p class="text-sm text-ink-600 mt-3">{{ room.areaSqm }} m² · {{ room.bedLabel[lang] }} · {{ t('upTo') }} {{ room.maxGuests }}</p><p class="mt-3">@for (amenity of room.amenities; track amenity.en; let last = $last) { <span>{{ amenity[lang] }}@if (!last) { · } </span> }</p>@if (adults()+children()>room.maxGuests) { <p class="text-sm text-ink-600 mt-3">{{ t('roomOccupancyTooHigh') }}</p> }<div class="flex flex-wrap items-center justify-between gap-3 mt-4"><strong class="tabular-price">{{ money.format(room.sampleNightlyUsd) }} <small>/ {{ t('night') }}</small></strong><button type="button" class="pill outline" [disabled]="adults()+children()>room.maxGuests" [attr.aria-pressed]="selectedRoom() === room.id" (click)="selectRoom(room.id)">{{ selectedRoom() === room.id ? t('selected') : t('selectRoom') }}</button></div></div>
+          </article> }</div>
+        </section>
+        <section class="editorial-section"><p class="eyebrow">{{ t('policies') }}</p><h2>{{ t('stayInformation') }}</h2><div class="policy-grid"><p><strong>{{ t('checkIn') }}</strong><br />{{ item.checkInTime }}</p><p><strong>{{ t('checkOut') }}</strong><br />{{ item.checkOutTime }}</p></div><ul class="policy-list">@for (note of item.policyNotes; track note.en) { <li>{{ note[lang] }}</li> }</ul><p class="text-ink-600 mt-4">{{ item.transferNote[lang] }}</p></section>
+        <section class="editorial-section"><p class="eyebrow">{{ t('location') }}</p><h2>{{ t('around') }} {{ item.destinationName[lang] }}</h2><p class="text-ink-600 mt-3">{{ t('locationSample') }}</p><div class="location-card"><rb-icon name="pin" [size]="22" /><span>{{ item.address[lang] }}</span></div></section>
+      </div>
+      <aside class="price-summary" [attr.aria-label]="t('sampleEstimate')"><p class="eyebrow">{{ t('sampleEstimate') }}</p><h2>{{ t('yourStay') }}</h2><div class="date-summary"><span>{{ t('checkIn') }}<strong>{{ locale.formatDate(checkIn()) }}</strong></span><span>{{ t('checkOut') }}<strong>{{ locale.formatDate(checkOut()) }}</strong></span></div><p class="mt-4 text-ink-600">{{ nights() }} {{ nights() === 1 ? t('night') : t('nights') }} · {{ adults() + children() }} {{ t('guests') }}</p>
+        @if (activeRoom(); as room) { <div class="summary-total"><span>{{ room.name[lang] }} × {{ quantity() }}</span><strong>{{ total() }}</strong></div><div class="quantity-control"><span>{{ t('rooms') }}</span><button type="button" [disabled]="quantity() <= 1" [attr.aria-label]="t('removeRoom')" (click)="setQuantity(quantity()-1)">−</button><span aria-live="polite">{{ quantity() }}</span><button type="button" [disabled]="quantity() >= 3" [attr.aria-label]="t('addRoom')" (click)="setQuantity(quantity()+1)">+</button></div><p class="text-xs text-ink-600 mt-3">{{ t('estimateFormula') }}</p> }
+        @else { <p class="text-ink-600 mt-4">{{ t('selectRoomHelper') }}</p> }
+        <button type="button" class="pill primary w-full mt-5" [disabled]="!activeRoom() || !roomFits()" (click)="continueToBooking()">{{ t('continuePrototype') }}</button><p class="text-xs text-ink-600 mt-3">{{ t('pay') }} · {{ t('noAvailabilityCheck') }}</p>
+      </aside>
+    </div>
+  </main>
+  @if (lightbox()) { <div class="lightbox-backdrop" (click)="closeGallery()"><section class="lightbox" data-gallery-dialog role="dialog" aria-modal="true" [attr.aria-label]="t('gallery')" (keydown)="galleryKey($event)" (click)="$event.stopPropagation()"><button class="lightbox-close" type="button" [attr.aria-label]="t('close')" (click)="closeGallery()"><rb-icon name="close" /></button><button type="button" class="lightbox-arrow prev" [attr.aria-label]="t('previousPhoto')" (click)="moveGallery(-1)"><rb-icon name="left" /></button><img [src]="item.gallery[galleryIndex()].url" [alt]="item.gallery[galleryIndex()].alt[lang]" /><button type="button" class="lightbox-arrow next" [attr.aria-label]="t('nextPhoto')" (click)="moveGallery(1)"><rb-icon name="right" /></button><p class="lightbox-caption">{{ galleryIndex() + 1 }} / {{ item.gallery.length }} · {{ item.gallery[galleryIndex()].alt[lang] }}</p></section></div> }
+} @else {
+  <main class="page py-20"><section class="recovery-card"><p class="eyebrow">{{ t('sampleStay') }}</p><h1>{{ t('resortNotFound') }}</h1><p class="text-ink-600 mt-3">{{ t('resortNotFoundHelp') }}</p><a class="pill primary mt-6 inline-flex" [routerLink]="['/', lang, 'resorts']">{{ t('explore') }}</a></section></main>
+}

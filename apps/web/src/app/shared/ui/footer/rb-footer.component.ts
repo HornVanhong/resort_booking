@@ -33,8 +33,7 @@ import { BrandComponent, LanguageComponent } from '../brand.component';
             <h2 class="eyebrow">{{ t(section.heading) }}</h2>
             @for (link of section.links; track link[0]) {
               <a
-                [routerLink]="'/' + i.locale() + '/' + link[1]"
-                [queryParams]="link[0] === 'ownerLogin' || link[0] === 'list' ? { role: 'owner' } : {}"
+                [routerLink]="routeFor(link[1])"
                 >{{ t(link[0]) }}</a
               >
             }
@@ -69,6 +68,7 @@ export class FooterComponent {
   readonly i = inject(LocaleService);
   readonly t = this.i.t;
   readonly market = inject(MockMarketplaceService);
+  routeFor(path: string) { return ['/', this.i.locale(), ...path.split('/').filter(Boolean)]; }
   readonly badges = ['usd', 'pay'] as const;
   readonly sections = [
     {
@@ -77,14 +77,14 @@ export class FooterComponent {
         ['how', 'how'],
         ['faq', 'faq'],
         ['cancel', 'cancel'],
-        ['bookings', 'bookings'],
+        ['bookings', 'account/bookings'],
       ],
     },
     {
       heading: 'partners',
       links: [
-        ['list', 'auth/register'],
-        ['ownerLogin', 'auth/login'],
+        ['list', 'owner/resorts/new'],
+        ['ownerLogin', 'owner'],
         ['terms', 'terms'],
         ['privacy', 'privacy'],
       ],

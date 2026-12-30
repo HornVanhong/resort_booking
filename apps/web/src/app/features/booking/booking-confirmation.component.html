@@ -1,0 +1,21 @@
+<main class="page confirmation-page py-10 md:py-16">
+  @if (snapshot(); as item) {
+    <div class="prototype-banner print-hide"><rb-icon name="info" />{{ t('bookingPrototypeNotice') }}</div>
+    <section class="confirmation-card mt-6">
+      <p class="eyebrow">{{ t('simulatedConfirmation') }}</p>
+      <h1>{{ item.previewStatus === 'CANCELLED_PREVIEW' ? t('previewCancelled') : t('sampleConfirmationReady') }}</h1>
+      <p class="text-ink-600 mt-3">{{ t('confirmationNotReal') }}</p>
+      <div class="status-row mt-5"><span class="status simulated">{{ t('simulated') }}</span><span class="status unpaid">{{ t('unpaidPayProperty') }}</span>@if (item.previewStatus === 'CANCELLED_PREVIEW') { <span class="status cancelled">{{ t('cancelledPreview') }}</span> }</div>
+      <article class="snapshot-card mt-6">
+        <img [src]="item.imageUrl" [alt]="item.resortName[locale.locale()]" />
+        <div><p class="eyebrow">{{ t('bookingSnapshot') }}</p><h2>{{ item.resortName[locale.locale()] }}</h2><p>{{ item.roomName[locale.locale()] }}</p><p>{{ item.checkIn }} → {{ item.checkOut }} · {{ item.nights }} {{ t('nights') }} · {{ item.quantity }} {{ t('rooms') }}</p><p>{{ item.guestName }} · {{ item.guestEmail }}</p><p class="reference-line">{{ t('sampleReference') }} <strong>{{ item.reference }}</strong></p><p class="sample-total">{{ item.totalUsd | currency:'USD':'symbol':'1.0-2' }}</p></div>
+      </article>
+      <p class="prototype-note mt-5">{{ t('confirmationDisclosure') }}</p>
+      <div class="actions print-hide"><button type="button" class="pill outline" (click)="copyReference()">{{ copied() ? t('referenceCopied') : t('copyReference') }}</button><button type="button" class="pill outline" (click)="printSummary()">{{ t('printSummary') }}</button><button type="button" class="pill outline" [disabled]="item.previewStatus === 'CANCELLED_PREVIEW'" (click)="openCancel($any($event.currentTarget))">{{ t('cancelPreview') }}</button><a class="pill primary" [routerLink]="['/', locale.locale(), 'resorts']">{{ t('backToStays') }}</a></div>
+      @if (copied()) { <p role="status" class="copy-status print-hide">{{ t('referenceCopied') }}</p> }
+    </section>
+    @if (cancelDialog()) { <div class="modal-backdrop print-hide" (click)="closeCancel()"><section data-cancel-dialog role="dialog" aria-modal="true" [attr.aria-label]="t('cancelPreview')" (keydown)="dialogKey($event)" (click)="$event.stopPropagation()"><h2>{{ t('cancelPreviewQuestion') }}</h2><p>{{ t('cancelPreviewNotice') }}</p><div class="actions"><button class="pill outline" type="button" (click)="closeCancel()">{{ t('keepPreview') }}</button><button class="pill primary" type="button" (click)="confirmCancel()">{{ t('confirmCancelPreview') }}</button></div></section></div> }
+  } @else {
+    <section class="confirmation-card recovery-card"><p class="eyebrow">{{ t('prototypeBooking') }}</p><h1>{{ t('bookingRecovery') }}</h1><p class="text-ink-600 mt-3">{{ t('bookingRecoveryHelp') }}</p><a class="pill primary mt-5 inline-flex print-hide" [routerLink]="['/', locale.locale(), 'resorts']">{{ t('explore') }}</a></section>
+  }
+</main>

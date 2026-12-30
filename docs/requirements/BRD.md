@@ -2,7 +2,7 @@
 
 > **Project:** Resort Booking Cambodia
 > **Owner:** Product owner
-> **Status:** BR-001 through BR-005 remain Draft. BR-006/BR-007 are approved for Phase 1 static UI and BR-008 is approved for Phase 2A static discovery only.
+> **Status:** BR-001 through BR-005 remain Draft. BR-006/BR-007 are approved for Phase 1 static UI, BR-008 is approved for the static guest journey (Phases 2A–2C), and BR-009 is approved for static customer/owner/admin portal prototypes and their frontend integration only.
 > **Last Updated:** 2026-12-29
 
 ## 1. Background & Problem
@@ -34,7 +34,15 @@ The prototype makes no reservation, customer review verification or live availab
 |---|---|---|---|---|
 | BR-008 | Validate the static guest discovery journey | Visitors can filter, compare, sort and page through twelve localized sample stays, edit search criteria, and inspect honest prototype disclosures without contacting live inventory | BR-001, BR-002 | Approved |
 
-BR-008 supports a staged static prototype roadmap. Approval here covers Phase 2A discovery only. It does not approve resort detail or booking-flow implementation, real search, inventory, reservations, authentication or payments.
+BR-008 supports a staged static guest prototype roadmap. Its static-only scope now includes resort details and a simulated booking flow. It does not approve real search, inventory, reservations, authentication or payments.
+
+### Static portal prototype experience
+
+| ID | Objective | Success measure | Derived from | Status |
+|---|---|---|---|---|
+| BR-009 | Let stakeholders evaluate connected customer, owner, and admin frontend experiences before backend integration | Localized portal pages demonstrate navigation and mock interactions without credentials, APIs, persistent operations, or production authorization | BR-003, BR-004, BR-005 | Approved (static frontend prototypes and integration only) |
+
+BR-009 approval is limited to UI demonstrations. It does not approve account security, owner authorization, administrative enforcement, data persistence, or backend operations.
 
 ## 3. Stakeholders
 
@@ -101,3 +109,5 @@ BR-008 supports a staged static prototype roadmap. Approval here covers Phase 2A
 | 2026-12-29 | BRD-BASE | Initial project baseline | Pending |
 | 2026-12-29 | BR-006, BR-007 | Approved the Option 4 static UI objectives only | Product owner |
 | 2026-12-30 | BR-008 | Approved Phase 2A static resort discovery scope only | Product owner |
+| 2026-12-30 | BR-008 | Expanded approval to Phase 2B resort details and Phase 2C simulated booking only; production behavior remains excluded | Product owner |
+| 2026-12-30 | BR-009 | Approved static customer, owner, admin portal prototypes and frontend integration only | Product owner |

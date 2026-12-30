@@ -2,7 +2,7 @@
 
 > **Project:** Resort Booking Cambodia
 > **Owner:** Product owner
-> **Status:** Production baseline FR-001–FR-008 and NFR-001–NFR-005 remains Draft. Phase 1 FR-009–FR-017 and NFR-006 are approved. Phase 2A FR-018, FR-019 and NFR-008 are approved for static mock behavior only. NFR-007 and all Phase 2B/2C requirements remain Draft.
+> **Status:** Production baseline FR-001–FR-008 and NFR-001–NFR-005 remains Draft. Phase 1 FR-009–FR-017/NFR-006, Phase 2A FR-018/FR-019/NFR-008, Phase 2B/2C FR-020–FR-023/NFR-007, and static portal FR-024–FR-033/NFR-009 are approved for frontend prototype behavior only. No production behavior is approved by these prototype requirements.
 > **Last Updated:** 2026-12-29
 
 ## 1. Functional requirements
@@ -220,7 +220,7 @@ The product owner's 2026-12-29 decision covers discovery derived from FR-003, bi
   - Given active filters, when a chip is removed or reset is activated, then only the requested filter is removed or all filters return to defaults.
   - Given no matching fixtures, then a localized empty state and reset action appear. Given filter or sort changes, then a 300 ms sample loading state appears unless reduced motion requests a static state.
   - Given unsupported or malformed individual filter, sort, page or search values in the URL, then invalid values are normalized or removed using an allowlist. Invalid core date ranges restore valid Cambodia-local defaults and show a localized recovery notice. Untrusted query text is never rendered as markup.
-  - Given resort cards before Phase 2B, then they do not navigate to an unimplemented detail route.
+  - Given a sample resort card after the Phase 2B detail route is available, when activated, then it opens the matching localized detail route without claiming bookability.
 - **Status:** Approved (Phase 2A static mock behavior only)
 
 ### FR-019: Edit listing search criteria and apply mobile filters
@@ -246,8 +246,119 @@ The product owner's 2026-12-29 decision covers discovery derived from FR-003, bi
 
 ### NFR-007: Accessible bilingual Phase 2 experience
 - **Links:** PRD-010, PRD-011, PRD-012
-- **Requirement:** All Phase 2A–2C routes, states, errors, lightbox, drawers, print views and disclosures shall provide bilingual parity, target WCAG 2.2 AA, keyboard operation, 44 × 44 CSS pixel mobile targets, reduced-motion support and clean layouts at 375, 390, 768, 1024, 1280 and 1440 CSS pixels.
-- **Status:** Draft (cross-phase intent retained; Phase 2B and 2C unapproved)
+- **Requirement:** Phase 2A–2C static prototype routes, states, errors, lightbox, drawers, print views and disclosures shall provide bilingual parity, target WCAG 2.2 AA, keyboard operation, 44 × 44 CSS pixel mobile targets, reduced-motion support and clean layouts at 375, 390, 768, 1024, 1280 and 1440 CSS pixels.
+- **Acceptance:**
+  - Given either locale and specified viewport, when prototype guest pages render, then content remains readable without unintended clipping or overflow and interactive targets meet the stated minimum.
+  - Given keyboard-only operation, then dialogs, drawers, lightboxes, forms and navigation expose visible focus and their documented close/restore behavior.
+  - Given text, controls and state disclosures, then accessible names, localized errors and sample/prototype wording are available without making production claims.
+- **Status:** Approved (Phase 2A–2C static prototypes only; no production accessibility claim)
+
+### FR-020: View localized resort details and gallery
+- **Links:** PRD-011
+- **Priority:** Must
+- **Requirement:** Visitors shall open a known sample resort slug and inspect its localized overview, images, grouped amenities, policies and location context.
+- **Acceptance:** A known slug renders only typed local sample data; gallery navigation and keyboard lightbox work; unknown slugs show a localized recovery route; no live map, review verification or availability is implied.
+- **Status:** Implemented (verification pending; Phase 2B static prototype only)
+
+### FR-021: Select sample rooms and calculate an illustrative estimate
+- **Links:** PRD-011
+- **Priority:** Must
+- **Requirement:** Visitors shall compare sample room types, select a room and quantity, and see a deterministic USD estimate based on the current prototype stay criteria.
+- **Acceptance:** Room quantity remains within 1–3 and occupancy-compatible display rules are explicit; price math uses sample nightly rate × nights × rooms; the continue action requires a valid selected room and dates; no room is held or availability checked.
+- **Status:** Implemented (verification pending; Phase 2B static prototype only)
+
+### FR-022: Enter guest details in a local booking prototype
+- **Links:** PRD-012
+- **Priority:** Must
+- **Requirement:** Visitors shall complete a localized guest-information prototype form with accessible validation and a pay-at-property disclosure.
+- **Acceptance:** Form state remains in memory in the browser; submission to a service is absent; no payment fields or real credential collection exists; invalid fields expose localized errors, `aria-invalid` and focus to the first invalid field.
+- **Status:** Implemented (verification pending; Phase 2C static prototype only)
+
+### FR-023: Review and simulate a booking confirmation
+- **Links:** PRD-012
+- **Priority:** Must
+- **Requirement:** Visitors shall review an editable sample stay and guest summary, acknowledge prototype disclosures, and open a clearly simulated confirmation snapshot.
+- **Acceptance:** Estimate is itemized in USD; separate `SIMULATED` and `UNPAID · Pay at property` labels appear; generated reference uses a `SAMPLE-RBC-` prefix; print and local cancel-preview interactions do not create or cancel a real reservation.
+- **Status:** Implemented (verification pending; Phase 2C static prototype only)
+
+### FR-024: Preview customer access and account recovery screens
+- **Links:** PRD-013
+- **Priority:** Must
+- **Requirement:** Visitors shall navigate localized customer sign-in, registration, forgot-password and reset-password screen prototypes using demo-only local interaction.
+- **Acceptance:** No real credentials are requested, stored or transmitted; no account is created; demo entry is explicitly labeled and local-only; validation/recovery screens are usable and navigable.
+- **Status:** Approved (static customer UI prototype only)
+
+### FR-025: Browse sample customer bookings and details
+- **Links:** PRD-013
+- **Priority:** Must
+- **Requirement:** A demo customer shall browse local sample booking history and open a sample booking detail view.
+- **Acceptance:** Lists and details are localized and use fixtures; empty state and navigation back are available; no real booking is queried, modified or cancelled.
+- **Status:** Approved (static customer UI prototype only)
+
+### FR-026: Manage local customer favorites and profile preferences
+- **Links:** PRD-013
+- **Priority:** Must
+- **Requirement:** A demo customer shall view/toggle local favorites and edit sample profile/preferences in ephemeral mock state.
+- **Acceptance:** Changes update only the current prototype session, are clearly identified as unsaved sample changes, and can be reset; no profile data is transmitted or persisted.
+- **Status:** Approved (static customer UI prototype only)
+
+### FR-027: Manage sample resorts in the owner portal prototype
+- **Links:** PRD-014
+- **Priority:** Must
+- **Requirement:** A demo owner shall view, create and edit sample resort information in local prototype state.
+- **Acceptance:** Forms use localized accessible validation and sample disclosures; demo changes can be reset; no ownership is authenticated, no real listing is published, and no service is called.
+- **Status:** Approved (static owner UI prototype only)
+
+### FR-028: Manage sample rooms, availability and pricing in the owner prototype
+- **Links:** PRD-014
+- **Priority:** Must
+- **Requirement:** A demo owner shall inspect and locally edit sample room, calendar and USD price controls.
+- **Acceptance:** Calendar and prices are labeled illustrative; edits remain ephemeral and resettable; no room inventory, rate or availability is published or reserved.
+- **Status:** Approved (static owner UI prototype only)
+
+### FR-029: Browse owner booking and analytics prototypes
+- **Links:** PRD-014
+- **Priority:** Must
+- **Requirement:** A demo owner shall browse sample bookings, analytics and owner settings screens.
+- **Acceptance:** Screens use local fixtures and simulated status actions, disclose that data is sample, and do not send notifications or change real booking records.
+- **Status:** Approved (static owner UI prototype only)
+
+### FR-030: Review sample resorts in the admin prototype
+- **Links:** PRD-015
+- **Priority:** Must
+- **Requirement:** A demo administrator shall browse a sample resort queue and simulate approve/reject status changes locally.
+- **Acceptance:** Actions are explicitly prototype-only, reversible/resettable, and do not publish a resort or grant a real platform approval.
+- **Status:** Approved (static admin UI prototype only)
+
+### FR-031: Browse sample users and bookings in the admin prototype
+- **Links:** PRD-015
+- **Priority:** Must
+- **Requirement:** A demo administrator shall browse sample customer, owner and booking records and open their local detail presentations.
+- **Acceptance:** Fixtures are clearly sample data; controls do not enforce access, change real accounts, or modify reservations.
+- **Status:** Approved (static admin UI prototype only)
+
+### FR-032: Preview admin reports and configuration screens
+- **Links:** PRD-015
+- **Priority:** Must
+- **Requirement:** A demo administrator shall inspect sample analytics, category management, activity log and platform settings screens.
+- **Acceptance:** Values and events are labeled illustrative; local interactions may filter or edit mock state only; no platform configuration or audit event is persisted.
+- **Status:** Approved (static admin UI prototype only)
+
+### FR-033: Preserve coherent navigation and locale across prototype routes
+- **Links:** PRD-016
+- **Priority:** Must
+- **Requirement:** Shared frontend navigation shall connect approved public and portal prototype routes while preserving supported locale and in-session mock state.
+- **Acceptance:** Localized links resolve to implemented routes or clear recovery states; language switching preserves the equivalent page and supported query state; demo role switching is visibly simulated and never presented as authorization.
+- **Status:** Approved (static frontend integration only)
+
+### NFR-009: Accessible bilingual integrated frontend prototype
+- **Links:** PRD-013, PRD-014, PRD-015, PRD-016
+- **Requirement:** Approved static frontend routes shall maintain English/Khmer parity, responsive usability, keyboard operation, visible focus, reduced-motion support and WCAG 2.2 AA as the consolidated target.
+- **Acceptance:**
+  - Given supported routes in either locale at 375, 390, 768, 1024, 1280 and 1440 CSS pixel widths, then there is no unintended page overflow, blocked primary content or clipped Khmer diacritic.
+  - Given keyboard operation, then navigation, forms, menus, drawers and dialogs are operable with localized names, associated errors and visible focus; minimum mobile target is 44 × 44 CSS pixels.
+  - Given mock content, then sample-data and simulation boundaries are disclosed in both locales. Reduced-motion preferences are respected.
+- **Status:** Approved (static frontend prototype only; verification deferred to consolidated gate)
 
 ## 4. Change log
 
@@ -257,3 +368,5 @@ The product owner's 2026-12-29 decision covers discovery derived from FR-003, bi
 | 2026-12-29 | NFR-004 | Linked to PRD-006. Production scope remains Draft. | Product owner (link only) |
 | 2026-12-29 | NFR-001, NFR-002, NFR-003, NFR-005 | Documented draft parent mappings for matrix repair | Pending |
 | 2026-12-30 | BR-008, PRD-010, FR-018, FR-019, NFR-008 | Approved Phase 2A static listing scope and isolated Phase 2A accessibility requirement | Product owner |
+| 2026-12-30 | PRD-011, PRD-012, FR-020–FR-023, NFR-007 | Approved Phase 2B details and Phase 2C simulated booking UI only | Product owner |
+| 2026-12-30 | BR-009, PRD-013–PRD-016, FR-024–FR-033, NFR-009 | Approved static customer/owner/admin portal and frontend integration scope only | Product owner |

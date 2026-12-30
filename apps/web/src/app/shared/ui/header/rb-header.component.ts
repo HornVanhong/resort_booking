@@ -58,11 +58,10 @@ import { IconComponent } from '../icon.component';
       <a [routerLink]="['/', i.locale()]" fragment="promise">{{ t('why') }}</a>
     </ng-template>
     <ng-template #actions>
-      <a [routerLink]="['/', i.locale(), 'auth', 'login']">{{ t('login') }}</a>
+          <a [routerLink]="['/', i.locale(), 'account', 'login']">{{ t('login') }}</a>
       <a
         class="pill !px-5"
-        [routerLink]="['/', i.locale(), 'auth', 'register']"
-        [queryParams]="{ role: 'owner' }"
+        [routerLink]="['/', i.locale(), 'owner']"
         >{{ t('list') }}</a
       >
     </ng-template>`,

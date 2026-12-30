@@ -35,10 +35,11 @@
 
 ## 4. Status lifecycle
 
-`Draft` → `Review` → `Approved` → `Implemented` → `Verified` (or `Withdrawn`)
+`Draft` → `Review` → `Approved` → `Implemented (verification pending)` → `Verified` (or `Withdrawn`)
 
 - Only a human (product owner) moves a requirement to `Approved`.
-- `Implemented` = code merged and cites the ID. `Verified` = TCs pass and listed in a verify report.
+- `Implemented (verification pending)` = approved implementation is present and essential checks pass; comprehensive linked tests may remain Pending/Not Run under the approved frontend-first workflow. This status makes no verification claim.
+- `Verified` = every linked required test has passed and is listed in a verification report. Only the consolidated evidence gate can establish this for deferred frontend cases.
 
 ## 5. Change control
 
@@ -60,3 +61,11 @@
 - [ ] Verify report written in `docs/verify/`
 - [ ] Requirement status updated to `Verified`
 - [ ] `DONE.md` entry added; `TODO.md` row closed
+
+For approved frontend-first batches, implementation can continue after the essential interim gate described in [WORKFLOW.md](../WORKFLOW.md). The final Definition of Done above remains mandatory before a requirement is marked Verified or the frontend is declared complete; tests and guardrails are never removed or weakened.
+
+## 8. Change log
+
+| Date | Change | Approved by |
+|---|---|---|
+| 2026-12-30 | Added staged frontend delivery status and interim essential-check gate; retained full final verification requirements | Product owner |

@@ -1,5 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-import { AmenityKey, Category, Destination, LocalizedText, ListingResort, Resort, categories } from '../models/marketplace.models';
+import { AmenityKey, Category, Destination, LocalizedText, ListingResort, Resort, ResortDetail, RoomTypeSample, categories } from '../models/marketplace.models';
 
 const pair = (en: string, km: string): LocalizedText => ({ en, km });
 const photo = (key: string) => 'assets/images/' + key + '.jpg';
@@ -200,6 +200,52 @@ function amenityKeys(values: LocalizedText[]): AmenityKey[] {
 
 export const publicStays = (items: Resort[]) => items.filter((item) => item.status === 'APPROVED');
 
+function detailFor(resort: ListingResort): ResortDetail {
+  const room = (id: string, name: LocalizedText, description: LocalizedText, maxGuests: number, areaSqm: number, rate: number, image: string): RoomTypeSample => ({
+    id: `${resort.slug}-${id}`,
+    slug: id,
+    name,
+    description,
+    maxGuests,
+    bedLabel: maxGuests === 2 ? pair('King bed', 'គ្រែធំ') : pair('King bed · daybed', 'គ្រែធំ · គ្រែសម្រាក'),
+    areaSqm,
+    sampleNightlyUsd: rate,
+    amenities: [pair('Breakfast', 'អាហារពេលព្រឹក'), pair('Private terrace', 'រានហាលឯកជន')],
+    imageUrl: image,
+    imageAlt: pair(`${name.en} at ${resort.name.en}`, `${name.km} នៅ ${resort.name.km}`),
+  });
+  const destinationPhoto = destinations.find((item) => item.slug === resort.destinationSlug)?.imageUrl ?? photo('canopy');
+  const gallery: ResortDetail['gallery'] = [
+    { url: resort.imageUrl, alt: resort.imageAlt, caption: resort.name },
+    { url: destinationPhoto, alt: pair(`Landscape near ${resort.destinationName.en}`, `ទេសភាពក្បែរ ${resort.destinationName.km}`) },
+    { url: photo('promise'), alt: pair('A quiet resort terrace', 'រានហាលរីសតស្ងប់ស្ងាត់') },
+    { url: photo('kampot'), alt: pair('Cambodian riverside scenery', 'ទេសភាពមាត់ទឹកនៅកម្ពុជា') },
+    { url: photo('kep'), alt: pair('Cambodian coast at golden hour', 'ឆ្នេរកម្ពុជាពេលថ្ងៃលិច') },
+  ];
+  return {
+    ...resort,
+    address: pair(`${resort.destinationName.en}, Cambodia`, `${resort.destinationName.km} ប្រទេសកម្ពុជា`),
+    description: pair(`${resort.name.en} is presented here as a sample stay in ${resort.destinationName.en}. This editorial overview is illustrative and does not describe live services or availability.`, `${resort.name.km} ត្រូវបានបង្ហាញជាកន្លែងស្នាក់នៅគំរូនៅ ${resort.destinationName.km}។ ព័ត៌មាននេះជាគំរូ ហើយមិនបញ្ជាក់សេវាកម្ម ឬបន្ទប់ទំនេរពិតប្រាកដទេ។`),
+    checkInTime: '14:00',
+    checkOutTime: '12:00',
+    timezone: 'Asia/Phnom_Penh',
+    transferNote: pair('Transport details are sample information and should be confirmed directly with the property.', 'ព័ត៌មានធ្វើដំណើរនេះជាគំរូ ហើយគួរបញ្ជាក់ជាមួយរីសតដោយផ្ទាល់។'),
+    policyNotes: [
+      pair('Sample property information only; policies have not been verified.', 'ព័ត៌មានរីសតនេះជាគំរូ ហើយគោលការណ៍មិនទាន់បានផ្ទៀងផ្ទាត់ទេ។'),
+      pair('Illustrative prices are in USD per night. Availability has not been checked.', 'តម្លៃជាគំរូគិតជា USD ក្នុងមួយយប់។ មិនទាន់បានពិនិត្យបន្ទប់ទំនេរទេ។'),
+    ],
+    gallery,
+    amenitiesByGroup: [
+      { group: pair('Comfort', 'ផាសុកភាព'), items: resort.topAmenities },
+      { group: pair('Around the stay', 'តំបន់ជុំវិញ'), items: [pair('Cambodian setting', 'បរិយាកាសកម្ពុជា'), pair('Sample property details', 'ព័ត៌មានរីសតគំរូ')] },
+    ],
+    rooms: [
+      room('garden-terrace', pair('Garden Terrace Room', 'បន្ទប់រានហាលសួនច្បារ'), pair('A sample room with a private outdoor sitting area.', 'បន្ទប់គំរូមានកន្លែងអង្គុយខាងក្រៅឯកជន។'), 2, 38, Math.max(55, Math.round(resort.nightlyPriceUsd * 0.72)), photo('promise')),
+      room('deluxe-suite', pair('Deluxe View Suite', 'បន្ទប់ស្វីតទេសភាពពិសេស'), pair('A larger sample room with a calm view and lounge space.', 'បន្ទប់គំរូទំហំធំជាង មានទេសភាពស្ងប់ស្ងាត់ និងកន្លែងសម្រាក។'), 3, 56, resort.nightlyPriceUsd, destinationPhoto),
+    ],
+  };
+}
+
 @Injectable({ providedIn: 'root' })
 export class MockMarketplaceService {
   readonly destinations = destinations;
@@ -207,7 +253,12 @@ export class MockMarketplaceService {
   readonly resorts = publicStays(samples);
   readonly listingDestinations = [...destinations, place('koh-kong',pair('Koh Kong','កោះកុង'),pair('Coastal wilderness','ព្រៃធម្មជាតិតាមឆ្នេរ'),pair('Rainforest rivers & quiet shores','ព្រៃភ្លៀង មាត់ព្រែក និងឆ្នេរស្ងប់ស្ងាត់'),6,'canopy',pair('Rainforest lodge in Koh Kong','ផ្ទះស្នាក់ក្បែរព្រៃភ្លៀងនៅកោះកុង'))];
   readonly listingResorts: ListingResort[] = publicStays(extended) as ListingResort[];
+  readonly resortDetails: ResortDetail[] = this.listingResorts.map(detailFor);
   readonly saved = signal(new Set<string>());
+
+  detailBySlug(slug: string): ResortDetail | undefined {
+    return this.resortDetails.find((resort) => resort.slug === slug);
+  }
 
   toggle(id: string) {
     const next = new Set(this.saved());

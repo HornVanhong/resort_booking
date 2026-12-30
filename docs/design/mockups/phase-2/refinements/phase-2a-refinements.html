@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phase 2A Targeted Refinements — Before vs. After</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Noto+Serif+Khmer:wght@500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --forest-900: #122820; --forest-800: #1b3b2f; --forest-100: #e3eee8;
+    --brass-700: #7a5d30; --brass-300: #d7b477; --brass-100: #f5ecda;
+    --cream-50: #f7f3eb; --cream-100: #efeae0; --cream-200: #e6e0d4; --border-strong: #c9c1b2;
+    --ink-900: #1e2923; --ink-600: #5a665f; --warn: #7d5717; --warn-bg: #f8efd9;
+  }
+  body { margin: 0; padding: 24px; background: #e8e3d9; color: var(--ink-900); font-family: 'DM Sans', 'Noto Sans Khmer', sans-serif; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  h1 { margin: 0 0 6px; font-family: 'Playfair Display', serif; font-size: 32px; color: var(--forest-800); font-weight: 500; }
+  .sub { margin: 0 0 24px; font-size: 13.5px; color: var(--ink-600); }
+  .block { background: var(--cream-50); border: 1px solid #d5cec0; border-radius: 14px; padding: 20px; margin-bottom: 20px; }
+  .block h2 { margin: 0 0 14px; font-size: 15px; color: var(--forest-800); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .tag { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+  .b { background: #fae7e4; color: #9c3d32; }
+  .a { background: var(--forest-100); color: #1d5740; }
+
+  /* P2A-UI-001 Drawer mock */
+  .drawer { width: 290px; height: 290px; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--cream-50); overflow: hidden; position: relative; }
+  .drawer-before { padding: 14px; }
+  .drawer-before .bar { position: absolute; left: 14px; right: 14px; bottom: 18px; background: var(--cream-50); border-top: 1px solid var(--cream-200); padding: 10px 0; display: flex; gap: 8px; }
+  .drawer-after { display: flex; flex-direction: column; }
+  .d-head { padding: 12px 14px; border-bottom: 1px solid var(--cream-200); display: flex; justify-content: space-between; align-items: center; font-weight: 700; color: var(--forest-800); }
+  .d-body { flex: 1; padding: 10px 14px; overflow: hidden; font-size: 12.5px; }
+  .d-foot { border-top: 1px solid var(--cream-200); background: var(--cream-50); padding: 12px 14px; display: flex; gap: 8px; }
+  .row { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 12.5px; }
+  .cb-big { width: 20px; height: 20px; border: 1.5px solid #49524c; border-radius: 4px; display: inline-block; }
+  .cb-sm { width: 16px; height: 16px; border: 1.5px solid var(--forest-800); border-radius: 4px; display: inline-block; }
+  .pill { flex: 1; text-align: center; border-radius: 999px; padding: 9px 12px; font-size: 11.5px; font-weight: 700; }
+  .p-forest { background: var(--forest-800); color: #fff; }
+  .p-brass { background: var(--brass-300); color: var(--forest-900); }
+
+  /* P2A-UI-002 Search Criteria Bar */
+  .sb-box { background: #fff; border: 1px solid var(--cream-200); border-radius: 12px; padding: 14px; }
+  .sb-before { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .sb-after { display: grid; grid-template-columns: 1.35fr 1fr 1fr 0.6fr 0.6fr 0.6fr auto; gap: 8px; align-items: end; }
+  .f small { display: block; font-size: 10px; font-weight: 700; color: var(--forest-800); margin-bottom: 3px; }
+  .f div { border: 1px solid var(--cream-200); border-radius: 8px; padding: 7px 9px; font-size: 11.5px; background: #fff; }
+  .btn-inline { background: var(--brass-300); color: var(--forest-900); border-radius: 999px; padding: 8px 16px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+
+  /* P2A-UI-003 Sidebar */
+  .side { background: #fff; border: 1px solid var(--cream-200); border-radius: 12px; padding: 14px; font-size: 12px; }
+  .side-head { display: flex; justify-content: space-between; border-bottom: 1px solid var(--cream-200); padding-bottom: 8px; margin-bottom: 8px; font-weight: 700; color: var(--forest-800); }
+  .fg { padding: 8px 0; border-bottom: 1px solid var(--cream-200); }
+  .fg:last-child { border-bottom: 0; }
+  .fg b { display: block; color: var(--forest-800); font-size: 11.5px; margin-bottom: 4px; }
+
+  /* P2A-UI-006/007/008 Mobile bar & notices */
+  .mob-tool { display: flex; align-items: center; gap: 10px; background: #fff; padding: 12px; border-radius: 10px; border: 1px solid var(--cream-200); }
+  .disc-card { background: var(--cream-100); border: 1px solid var(--cream-200); border-radius: 12px; padding: 10px 14px; font-size: 12px; color: var(--ink-600); margin-top: 10px; }
+  .rec-card { background: var(--warn-bg); border: 1px solid rgba(125,87,23,0.25); color: var(--warn); border-radius: 10px; padding: 10px 14px; font-size: 12px; font-weight: 600; margin-top: 10px; }
+  @media (max-width: 820px) { .cols, .sb-before, .sb-after { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Phase 2A — Targeted UI Refinements</h1>
+  <p class="sub">Before vs. After visual reference for <code>PHASE_2A_VISUAL_AUDIT.md</code> &amp; <code>PHASE_2A_REFINEMENT_HANDOVER.md</code>. Preserves Option 4 Hybrid tokens.</p>
+
+  <section class="block">
+    <h2>P2A-UI-001 (Critical) · Mobile Filter Drawer Sticky Footer Leak</h2>
+    <div class="cols">
+      <div>
+        <span class="tag b">Before — Checkbox leaks below footer</span>
+        <div class="drawer drawer-before">
+          <div style="font-weight:700;color:var(--forest-800);margin-bottom:8px">Filters <span style="float:right;font-weight:400">×</span></div>
+          <div class="row"><i class="cb-big"></i>Heritage</div>
+          <div class="row"><i class="cb-big"></i>Wellness</div>
+          <div class="row"><i class="cb-big"></i>Pool Villa</div>
+          <div class="row"><i class="cb-big"></i>Highlands</div>
+          <div class="row"><i class="cb-big"></i>Spa</div>
+          <div class="row" style="margin-top:26px"><i class="cb-big"></i><span style="color:#666">Leaking row below bar</span></div>
+          <div class="bar"><span class="pill p-forest">Reset filters</span><span class="pill p-brass">Show 12 stays</span></div>
+        </div>
+      </div>
+      <div>
+        <span class="tag a">After — 3-zone flex drawer, zero leak</span>
+        <div class="drawer drawer-after">
+          <div class="d-head"><span>Filters</span><span aria-hidden="true">✕</span></div>
+          <div class="d-body">
+            <div class="row"><i class="cb-sm"></i>Heritage</div>
+            <div class="row"><i class="cb-sm"></i>Wellness</div>
+            <div class="row"><i class="cb-sm"></i>Pool Villa</div>
+            <div class="row"><i class="cb-sm"></i>Highlands</div>
+            <div class="row"><i class="cb-sm"></i>Price range · USD</div>
+          </div>
+          <div class="d-foot"><span class="pill p-forest">Reset</span><span class="pill p-brass">Show 12 stays</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>P2A-UI-002 (Major) · Desktop Search Criteria Bar &amp; Separate Labels</h2>
+    <div style="margin-bottom:14px">
+      <span class="tag b">Before — Orphaned button row + merged Children / Rooms</span>
+      <div class="sb-box sb-before">
+        <div class="f"><small>Destination</small><div>All destinations ▾</div></div>
+        <div class="f"><small>Check-in</small><div>31/12/2026</div></div>
+        <div class="f"><small>Check-out</small><div>03/01/2027</div></div>
+        <div class="f"><small>Adults</small><div>2</div></div>
+        <div class="f"><small>Children / Rooms</small><div style="display:flex;gap:4px"><span style="flex:1">0</span><span style="flex:1">1</span></div></div>
+        <div class="btn-inline" style="text-align:center">Update search</div>
+      </div>
+    </div>
+    <div>
+      <span class="tag a">After — Single balanced row + individual visible labels</span>
+      <div class="sb-box sb-after">
+        <div class="f"><small>Destination</small><div>All destinations ▾</div></div>
+        <div class="f"><small>Check-in</small><div>31 Dec 2026</div></div>
+        <div class="f"><small>Check-out</small><div>3 Jan 2027</div></div>
+        <div class="f"><small>Adults</small><div>2</div></div>
+        <div class="f"><small>Children</small><div>0</div></div>
+        <div class="f"><small>Rooms</small><div>1</div></div>
+        <div class="btn-inline">Update search</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>P2A-UI-003 (Major) · Desktop Sidebar Visibility &amp; P2A-UI-006/007/008 Polish</h2>
+    <div class="cols">
+      <div>
+        <span class="tag a">After — Compact luxury sidebar (all groups visible)</span>
+        <div class="side">
+          <div class="side-head"><span>Filters</span><span style="color:var(--brass-700);text-decoration:underline">Reset all</span></div>
+          <div class="fg"><b>Destination</b><div class="row"><i class="cb-sm"></i>Koh Rong · Kampot · Siem Reap…</div></div>
+          <div class="fg"><b>Stay type</b><div class="row"><i class="cb-sm"></i>Island · Riverside · Heritage…</div></div>
+          <div class="fg"><b>Nightly price (USD)</b><div style="display:flex;gap:8px;margin-top:4px"><span style="flex:1;border:1px solid var(--cream-200);border-radius:8px;padding:5px 8px">Min $</span><span style="flex:1;border:1px solid var(--cream-200);border-radius:8px;padding:5px 8px">Max $</span></div></div>
+          <div class="fg"><b>Amenities</b><div class="row"><i class="cb-sm"></i>Pool · Spa · Breakfast · Sea view</div></div>
+          <div style="margin-top:8px;background:var(--forest-100);color:var(--forest-800);border-radius:8px;padding:8px 10px;font-weight:600">✓ Pay at property only (USD)</div>
+        </div>
+      </div>
+      <div>
+        <span class="tag a">After — Mobile toolbar, card disclosure &amp; recovery banner</span>
+        <div class="mob-tool">
+          <span class="pill p-forest" style="flex:0 0 auto;white-space:nowrap;padding:10px 16px">Filters (0)</span>
+          <span style="font-size:13px;color:var(--ink-600);margin-left:auto">Sort</span>
+          <span style="border:1px solid var(--cream-200);border-radius:10px;padding:9px 12px;font-size:12.5px">Recommended ▾</span>
+        </div>
+        <div class="disc-card">ⓘ Sample stays &amp; illustrative nightly USD rates · Live availability hasn’t been checked.</div>
+        <div class="rec-card">⚠ Some search details were invalid and have been safely reset.</div>
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

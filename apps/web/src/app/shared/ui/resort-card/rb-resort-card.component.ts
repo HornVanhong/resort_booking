@@ -1,4 +1,5 @@
 import { Component, inject, input, output } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { LocaleService } from '../../../core/i18n/locale.service';
 import { Resort } from '../../../core/models/marketplace.models';
 
@@ -16,7 +17,7 @@ const usd = new Intl.NumberFormat('en-US', {
 
 @Component({
   selector: 'rb-resort-card',
-  imports: [IconComponent, PhotoComponent, SpotlightDirective, TiltDirective],
+  imports: [IconComponent, PhotoComponent, SpotlightDirective, TiltDirective, RouterLink],
   template: ` @let item = resort();
     @let lang = i.locale();
     <article
@@ -42,7 +43,7 @@ const usd = new Intl.NumberFormat('en-US', {
       </div>
       <div class="p-4 xl:p-5 flex flex-col flex-1">
         <div class="flex justify-between items-start gap-2">
-          <h3 class="min-h-[2.6rem] leading-snug break-words" [title]="item.name[lang]">{{ item.name[lang] }}</h3>
+          <h3 class="min-h-[2.6rem] leading-snug break-words" [title]="item.name[lang]"><a class="resort-title-link" [routerLink]="['/', lang, 'resorts', item.slug]" [queryParams]="queryParams()">{{ item.name[lang] }}</a></h3>
           <span class="inline-flex items-center gap-1 text-sm font-bold">
             <span class="sr-only">{{ t('rating') }}</span>
             <rb-icon name="star" class="text-brass-700" [filled]="true" [size]="14" />{{ item.rating }}
@@ -67,6 +68,9 @@ const usd = new Intl.NumberFormat('en-US', {
     </article>`,
   styles: `
     article { container-type: inline-size }
+    .resort-title-link { color: inherit; text-decoration: none; }
+    .resort-title-link:hover { color: #7a5d30; text-decoration: underline; text-underline-offset: 3px; }
+    .resort-title-link:focus-visible { outline: 2px solid #7a5d30; outline-offset: 3px; border-radius: 3px; }
     @container (max-width: 265px) {
       .rate { flex-direction: column; align-items: start }
     }
@@ -77,6 +81,7 @@ export class ResortCardComponent {
   readonly t = this.i.t;
   readonly usd = usd;
   readonly resort = input.required<Resort>();
+  readonly queryParams = input<Record<string, string | string[] | null>>({});
   readonly saved = input(false);
   readonly toggle = output<string>();
 }

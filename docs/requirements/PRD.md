@@ -2,7 +2,7 @@
 
 > **Project:** Resort Booking Cambodia
 > **Owner:** Product owner
-> **Status:** PRD-001 through PRD-007 remain Draft. PRD-008 and PRD-009 are approved for Phase 1 static UI. PRD-010 is approved for Phase 2A static listing only. PRD-011 and PRD-012 remain proposed and unapproved.
+> **Status:** PRD-001 through PRD-007 remain Draft. PRD-008/009 are approved for Phase 1 static UI; PRD-010/011/012 are approved for static Phase 2A/2B/2C only. PRD-013 through PRD-016 are approved for static portal prototypes and frontend integration only. Production functionality remains Draft.
 > **Last Updated:** 2026-12-29
 
 ## 1. Personas
@@ -85,8 +85,50 @@
 - **Derived from:** PRD-001
 - **Story:** As a traveler, I want to refine and compare localized sample resorts so I can evaluate the discovery experience without live inventory.
 - **Priority:** Must
-- **Acceptance:** The localized listing contains twelve typed sample resorts and supports destination, category, inclusive USD nightly price, all-selected-amenities filtering, deterministic sorting, six-item pagination, URL-synchronized criteria, removable filter chips, reset, loading and empty states, and safe recovery from invalid query values. Search criteria use the Phase 1.2 Cambodia date and occupancy rules. Sample data, illustrative nightly prices and sample ratings are disclosed, and live availability is explicitly unchecked. The page makes no booking or detail-page claim.
+- **Acceptance:** The localized listing contains twelve typed sample resorts and supports destination, category, inclusive USD nightly price, all-selected-amenities filtering, deterministic sorting, six-item pagination, URL-synchronized criteria, removable filter chips, reset, loading and empty states, and safe recovery from invalid query values. Search criteria use the Phase 1.2 Cambodia date and occupancy rules. Sample data, illustrative nightly prices and sample ratings are disclosed, and live availability is explicitly unchecked. Resort detail navigation opens the static Phase 2B prototype and never implies bookability.
 - **Status:** Approved (Phase 2A static prototype only)
+
+### PRD-011: Inspect sample resort details and room options
+- **Links:** BR-008, BR-001
+- **Story:** As a traveler, I want to inspect localized sample resort information and compare room options so I can understand a possible stay without live inventory.
+- **Priority:** Must
+- **Acceptance:** Resort detail pages show localized sample gallery, overview, amenities, location context, policies and room types. Selecting sample room quantities updates an illustrative USD estimate. No real availability, verified reviews, map service, reservation, or property approval is implied.
+- **Status:** Implemented (verification pending; Phase 2B static prototype only)
+
+### PRD-012: Walk through a simulated pay-at-property booking
+- **Links:** BR-008, BR-002
+- **Story:** As a traveler, I want to enter prototype guest details, review an illustrative total, and see a simulated confirmation so stakeholders can evaluate the guest journey.
+- **Priority:** Must
+- **Acceptance:** Local-only guest form and review steps lead to a clearly simulated confirmation with a sample reference. The prototype has no credential/payment collection, API transmission, inventory hold, or real reservation.
+- **Status:** Implemented (verification pending; Phase 2C static prototype only)
+
+### PRD-013: Explore a customer portal prototype
+- **Links:** BR-009, BR-005
+- **Story:** As a customer, I want to preview account and booking-management screens so I can evaluate the customer-facing portal.
+- **Priority:** Must
+- **Acceptance:** Localized demo entry, registration/recovery screen presentations, dashboard, sample booking list/details, favorites, profile, and settings use sample state. No real credentials are collected or transmitted; no account or booking is created or changed in production.
+- **Status:** Approved (static UI prototype only)
+
+### PRD-014: Explore a resort owner portal prototype
+- **Links:** BR-009, BR-003, BR-004
+- **Story:** As a resort owner, I want to preview resort, room, availability, pricing, booking, and analytics screens so I can evaluate the owner experience.
+- **Priority:** Must
+- **Acceptance:** Localized screens show editable mock resort/room forms and simulated calendar, pricing, booking, analytics, and settings states. Changes are local prototype state only and do not enforce ownership or persist to a service.
+- **Status:** Approved (static UI prototype only)
+
+### PRD-015: Explore a platform admin portal prototype
+- **Links:** BR-009, BR-004
+- **Story:** As a platform administrator, I want to preview marketplace oversight screens so I can evaluate the admin experience.
+- **Priority:** Must
+- **Acceptance:** Localized mock screens demonstrate resort review, sample customer/owner and booking lists, reports, category management, activity log, and platform settings. Actions change only clearly labeled local demo state and do not constitute moderation or security enforcement.
+- **Status:** Approved (static UI prototype only)
+
+### PRD-016: Navigate a connected bilingual frontend prototype
+- **Links:** BR-009, BR-005, BR-008
+- **Story:** As a visitor or demo user, I want public and portal pages to share consistent navigation and preserve prototype state when I move between routes and languages.
+- **Priority:** Must
+- **Acceptance:** Approved frontend routes use shared layouts and components, preserve supported mock state and locale during navigation, and provide localized loading, empty, error, validation, and recovery states. Role navigation remains a UI simulation.
+- **Status:** Approved (frontend integration prototype only)
 
 ## 3. User Flows
 
@@ -98,7 +140,7 @@
 
 | Release | PRD items | Target |
 |---|---|---|
-| Phase 2A static listing prototype | PRD-010 | Product Owner approval of SPEC-002 required before implementation |
+| Static frontend prototype | PRD-008–PRD-016 | Sequential implementation under the frontend-first workflow; comprehensive verification is consolidated after all approved pages |
 | Phase 1 static prototype | PRD-008, PRD-009 | Owner UI review |
 | MVP | PRD-001 through PRD-006 | To be scheduled |
 | Post-MVP | PRD-007 and enhancements | To be scheduled |
@@ -122,3 +164,5 @@
 | 2026-12-29 | PRD-BASE | Initial product baseline | Pending |
 | 2026-12-29 | PRD-008, PRD-009 | Approved the bilingual public prototype and simulated discovery only | Product owner |
 | 2026-12-30 | PRD-010 | Approved static listing and local mock discovery only | Product owner |
+| 2026-12-30 | PRD-011, PRD-012 | Approved static resort detail and simulated booking UI only | Product owner |
+| 2026-12-30 | PRD-013–PRD-016 | Approved static customer/owner/admin portal and frontend integration prototypes only | Product owner |

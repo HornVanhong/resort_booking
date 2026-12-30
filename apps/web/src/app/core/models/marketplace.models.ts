@@ -42,3 +42,67 @@ export interface Resort {
 
 export type AmenityKey = 'privatePool' | 'pool' | 'spa' | 'breakfast' | 'seaView' | 'beach' | 'garden' | 'kayaks' | 'trails' | 'snorkeling';
 export interface ListingResort extends Resort { amenityKeys: readonly AmenityKey[]; fixtureOrder: number; }
+
+export interface GalleryImage {
+  url: string;
+  alt: LocalizedText;
+  caption?: LocalizedText;
+}
+
+export interface RoomTypeSample {
+  id: string;
+  slug: string;
+  name: LocalizedText;
+  description: LocalizedText;
+  maxGuests: number;
+  bedLabel: LocalizedText;
+  areaSqm: number;
+  sampleNightlyUsd: number;
+  amenities: LocalizedText[];
+  imageUrl: string;
+  imageAlt: LocalizedText;
+}
+
+export interface ResortDetail extends ListingResort {
+  address: LocalizedText;
+  description: LocalizedText;
+  checkInTime: string;
+  checkOutTime: string;
+  timezone: 'Asia/Phnom_Penh';
+  transferNote: LocalizedText;
+  policyNotes: LocalizedText[];
+  gallery: GalleryImage[];
+  amenitiesByGroup: { group: LocalizedText; items: LocalizedText[] }[];
+  rooms: RoomTypeSample[];
+}
+
+export interface SimulatedBookingDraft {
+  resortSlug: string;
+  roomId: string;
+  quantity: number;
+  checkIn: string;
+  checkOut: string;
+  adults: number;
+  children: number;
+  guestName: string;
+  guestEmail: string;
+  guestPhone: string;
+  specialRequests: string;
+  acknowledgedPrototype: boolean;
+}
+
+export interface SimulatedBookingSnapshot extends SimulatedBookingDraft {
+  reference: string;
+  createdAtIso: string;
+  resortName: LocalizedText;
+  resortAddress: LocalizedText;
+  roomName: LocalizedText;
+  imageUrl: string;
+  nights: number;
+  nightlyUsd: number;
+  subtotalUsd: number;
+  totalUsd: number;
+  bookingStatus: 'SIMULATED';
+  paymentStatus: 'UNPAID';
+  previewStatus: 'ACTIVE' | 'CANCELLED_PREVIEW';
+}
