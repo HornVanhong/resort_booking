@@ -43,7 +43,12 @@ for (const [width, height] of sizes) {
     await check();
     await page.keyboard.press('Escape');
     await page.locator('button.submit').click();
-    await expect(page.locator('dd')).toHaveCount(5);
+    await expect(page).toHaveURL(new RegExp('/'+lang+'/resorts'));
+    await expect(page.locator('.notice')).toBeVisible();
+    await expect(page.locator('.criteria select').first()).toHaveValue('');
+    await expect(page.locator('.criteria input[type=date]').first()).toHaveValue(/\d{4}-\d\d-\d\d/);
+    await expect(page.locator('.criteria input[type=number]').first()).toHaveValue('2');
+    await expect(page.locator('.listing-grid article')).toHaveCount(6);
     await check();
   });
 }

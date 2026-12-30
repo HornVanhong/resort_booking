@@ -18,7 +18,7 @@ import { IconComponent } from '../icon.component';
         <button
           type="button"
           [attr.aria-pressed]="activeSlug() === key"
-          aria-controls="featured"
+          [attr.aria-controls]="resultsId()"
           class="snap-start flex flex-col items-center shrink-0 gap-2 text-[13px] font-medium text-ink-600 hover:text-forest border-b-2 border-transparent pt-2 pb-4"
           (click)="select.emit(key)"
         >
@@ -42,6 +42,7 @@ export class CategoryRailComponent implements OnDestroy {
   readonly t = inject(LocaleService).t;
   readonly categories = input.required<readonly Category[]>();
   readonly activeSlug = input.required<Category>();
+  readonly resultsId = input('featured');
   readonly select = output<Category>();
   readonly canScrollRight = signal(false);
   private readonly host = inject(ElementRef<HTMLElement>);

@@ -1,5 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-import { Category, Destination, LocalizedText, Resort, categories } from '../models/marketplace.models';
+import { AmenityKey, Category, Destination, LocalizedText, ListingResort, Resort, categories } from '../models/marketplace.models';
 
 const pair = (en: string, km: string): LocalizedText => ({ en, km });
 const photo = (key: string) => 'assets/images/' + key + '.jpg';
@@ -183,6 +183,21 @@ const samples = [
   ),
 ];
 
+
+const extended: ListingResort[] = [
+  ...samples.map((r, fixtureOrder) => ({...r, amenityKeys: amenityKeys(r.topAmenities), fixtureOrder})),
+  stay('bokor-mist',pair('Bokor Mist Villa','វីឡាបូកគោ មីស្ត'),'kampot',['highlands','wellness'],158,4.7,52,'hills',pair('Misty hills above a villa','វីឡាក្បែរជួរភ្នំក្នុងអ័ព្ទ'),[spa,pool]),
+  stay('heritage-palm',pair('Heritage Palm Residence','ហេរីថេជ ផាម រេស៊ីដេនស៍'),'siem-reap',['heritage','wellness'],220,4.8,88,'courtyard',pair('Palm courtyard residence','ផ្ទះស្នាក់នៅទីធ្លាដើមត្នោត'),[pair('Garden','សួនច្បារ'),spa,breakfast]),
+  stay('lazy-beach',pair('Lazy Beach Eco Cabins','ឡេហ្ស៊ី ប៊ិច អេកូ ខាប៊ីន'),'koh-rong-samloem',['island','jungle'],115,4.6,47,'samloem',pair('Eco cabins near a quiet beach','ខ្ទមអេកូក្បែរឆ្នេរស្ងប់ស្ងាត់'),[pair('Beach','ឆ្នេរ'),pair('Trails','ផ្លូវដើរ')]),
+  stay('mondulkiri-pine',pair('Mondulkiri Pine Sanctuary','មណ្ឌលគិរី ផាញ សែនចូអារី'),'mondulkiri',['highlands','jungle'],132,4.7,39,'hills',pair('Pine retreat in the highlands','កន្លែងសម្រាកក្បែរព្រៃស្រល់លើខ្ពង់រាប'),[pair('Trails','ផ្លូវដើរ'),pair('Garden','សួនច្បារ')]),
+  stay('kep-saltworks',pair('Kep Saltworks Boutique','កែប សលវើក ប៊ូទិក'),'kep',['riverside','wellness'],128,4.5,31,'cliff',pair('Boutique stay by Kep salt fields','រីសតប៊ូទិកក្បែរវាលអំបិលកែប'),[pair('Sea view','ទេសភាពសមុទ្រ'),spa]),
+  stay('long-set-cove',pair('Long Set Cove Suites','ឡុង សេត ខូវ ស៊្វីត'),'koh-rong',['island','pool-villa'],320,4.9,67,'song',pair('Suites overlooking Long Set Cove','បន្ទប់ស្នាក់នៅមើលឈូងសមុទ្រឡុងសិត'),[pair('Private pool','អាងឯកជន'),pair('Beach','ឆ្នេរ'),breakfast]),
+].map((r, fixtureOrder) => ({...r, amenityKeys: amenityKeys(r.topAmenities), fixtureOrder}));
+function amenityKeys(values: LocalizedText[]): AmenityKey[] {
+ const text=values.map(v=>v.en.toLowerCase()); const all: [string,AmenityKey][]=[['private pool','privatePool'],['pool','pool'],['spa','spa'],['breakfast','breakfast'],['sea view','seaView'],['beach','beach'],['garden','garden'],['kayaks','kayaks'],['trails','trails'],['snorkeling','snorkeling']];
+ return all.filter(([label])=>text.some(v=>v===label||v.includes(label))).map(([,key])=>key);
+}
+
 export const publicStays = (items: Resort[]) => items.filter((item) => item.status === 'APPROVED');
 
 @Injectable({ providedIn: 'root' })
@@ -190,6 +205,8 @@ export class MockMarketplaceService {
   readonly destinations = destinations;
   readonly categories = categories;
   readonly resorts = publicStays(samples);
+  readonly listingDestinations = [...destinations, place('koh-kong',pair('Koh Kong','កោះកុង'),pair('Coastal wilderness','ព្រៃធម្មជាតិតាមឆ្នេរ'),pair('Rainforest rivers & quiet shores','ព្រៃភ្លៀង មាត់ព្រែក និងឆ្នេរស្ងប់ស្ងាត់'),6,'canopy',pair('Rainforest lodge in Koh Kong','ផ្ទះស្នាក់ក្បែរព្រៃភ្លៀងនៅកោះកុង'))];
+  readonly listingResorts: ListingResort[] = publicStays(extended) as ListingResort[];
   readonly saved = signal(new Set<string>());
 
   toggle(id: string) {

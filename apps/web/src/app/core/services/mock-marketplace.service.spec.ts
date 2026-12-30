@@ -18,3 +18,23 @@ it('TC-003 exposes only approved bilingual examples', () => {
     }
   }
 });
+
+it('TC-027 provides twelve stable bilingual listing fixtures without changing homepage order', () => {
+  const data = new MockMarketplaceService();
+  const catalog = data.listingResorts;
+  expect(catalog).toHaveLength(12);
+  expect(data.resorts.map((stay) => stay.id)).toEqual(catalog.slice(0, 6).map((stay) => stay.id));
+  expect(new Set(catalog.map((stay) => stay.id)).size).toBe(12);
+  expect(new Set(catalog.map((stay) => stay.slug)).size).toBe(12);
+  expect(catalog.map((stay) => stay.fixtureOrder)).toEqual(Array.from({ length: 12 }, (_, index) => index));
+  for (const stay of catalog) {
+    expect(stay.name.en.length).toBeGreaterThan(0);
+    expect(stay.name.km).toMatch(/[ក-៹]/);
+    expect(data.listingDestinations.some((destination) => destination.slug === stay.destinationSlug)).toBe(true);
+    expect(stay.categories.length).toBeGreaterThan(0);
+    expect(stay.amenityKeys.length).toBeGreaterThan(0);
+    expect(stay.nightlyPriceUsd).toBeGreaterThan(0);
+    expect(stay.paymentMode).toBe('PAY_AT_PROPERTY');
+    expect(stay.imageUrl).toMatch(/^assets\/images\/.+\.jpg$/);
+  }
+});

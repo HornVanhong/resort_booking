@@ -38,3 +38,7 @@ export interface Resort {
   status: 'DRAFT' | 'PENDING_APPROVAL' | 'APPROVED' | 'REJECTED' | 'SUSPENDED' | 'ARCHIVED';
   paymentMode: 'PAY_AT_PROPERTY';
 }
+
+
+export type AmenityKey = 'privatePool' | 'pool' | 'spa' | 'breakfast' | 'seaView' | 'beach' | 'garden' | 'kayaks' | 'trails' | 'snorkeling';
+export interface ListingResort extends Resort { amenityKeys: readonly AmenityKey[]; fixtureOrder: number; }

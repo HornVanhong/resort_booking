@@ -8,6 +8,9 @@ import { ResortCardComponent } from '../../shared/ui/resort-card/rb-resort-card.
 import { SearchBarComponent } from '../../shared/ui/search-bar/rb-search-bar.component';
 import { IconComponent } from '../../shared/ui/icon.component';
 import { PhotoComponent } from '../../shared/ui/photo.component';
+import { RevealDirective } from '../../shared/ui/motion/rb-reveal.directive';
+import { SpotlightDirective } from '../../shared/ui/motion/rb-spotlight.directive';
+import { TiltDirective } from '../../shared/ui/motion/rb-tilt.directive';
 
 @Component({
   selector: 'rb-home',
@@ -18,6 +21,9 @@ import { PhotoComponent } from '../../shared/ui/photo.component';
     ResortCardComponent,
     IconComponent,
     PhotoComponent,
+    RevealDirective,
+    SpotlightDirective,
+    TiltDirective,
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',

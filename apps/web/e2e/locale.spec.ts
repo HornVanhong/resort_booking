@@ -4,16 +4,15 @@ test('TC-018 localized content, labels and date text', async ({ page, lang, copy
   await openSearch(page, lang);
   await expect(page.locator('html')).toHaveAttribute('lang', lang);
   await expect(page.locator('header strong')).toHaveText('resortescape');
-  await expect(page.locator('select')).toHaveAccessibleName(copy.destination);
+  await expect(page.locator('rb-search-bar select').first()).toHaveAccessibleName(copy.destination);
   await expect(page.locator('footer')).toContainText(copy.legal);
   await expect(page.locator('.hero img')).toHaveAttribute('alt', copy.heroAlt);
   await expect(page.locator('#checkIn')).toContainText(lang === 'en' ? 'Feb' : 'កុម្ភៈ');
-  await expect(page.locator('#featured .notice')).toHaveText(copy.sample + ' · ' + copy.pay);
+  await expect(page.locator('#checkIn')).toContainText('11');
   await expect(page.locator('article button').first()).toHaveAccessibleName(new RegExp(copy.save));
   await invalidRange(page);
   await expect(page.getByRole('alert')).toHaveText(copy.rangeError);
-  await page.locator('.hero a').click();
-  await expect(page.locator('main')).toContainText(copy.notice);
+  await expect(page.locator('rb-search-bar select')).toHaveAccessibleName(copy.destination);
 });
 
 test('TC-019 fallback and URL preservation', async ({ page, lang }) => {
@@ -24,9 +23,10 @@ test('TC-019 fallback and URL preservation', async ({ page, lang }) => {
   const suffix = '/resorts?category=jungle&tag=x&tag=y#main';
   await page.goto('/' + lang + suffix);
   await page.locator('header rb-language button').click();
-  await expect(page).toHaveURL((lang === 'en' ? '/km' : '/en') + suffix);
+  await expect(page).toHaveURL(new RegExp('/'+(lang==='en'?'km':'en')+'/resorts\\?category=jungle'));
+  await expect(page).not.toHaveURL(/tag=/);
   await page.locator('footer rb-language button').click();
-  await expect(page).toHaveURL('/' + lang + suffix);
+  await expect(page).toHaveURL(new RegExp('/'+lang+'/resorts\\?category=jungle'));
 });
 
 test('TC-020 preserve unsent inputs and invalid state', async ({ page, lang, copy }) => {

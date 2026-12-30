@@ -11,4 +11,5 @@
 
 
 ## 2026-12-30
-- Product Owner approved BR-008, PRD-010, FR-018, FR-019 and NFR-008 for Phase 2A static listing scope only. NFR-007 remains Draft with its cross-phase intent. Registered governance artifacts and planned TC-027 through TC-045 as Not Run. SPEC-002 awaits Product Owner approval; T-008 implementation remains gated. See [Phase 2A readiness report](docs/verify/VERIFY-2026-12-30-phase-2a-readiness.md).
+- Product Owner approved BR-008, PRD-010, FR-018, FR-019 and NFR-008 for Phase 2A static listing scope only. NFR-007 remains Draft with its cross-phase intent. Governance preparation initially recorded TC-027 through TC-045 as Not Run; SPEC-002 was subsequently approved and T-008 completed with all applicable tests passing. See the [Phase 2A readiness report](docs/verify/VERIFY-2026-12-30-phase-2a-readiness.md) and [implementation verification](docs/verify/VERIFY-2026-12-30-phase-2a-implementation.md).
+- Implemented T-008 Phase 2A static listing under approved SPEC-002; bilingual TC-027–TC-045 and full regression suite passed. Local mock catalog only; no 2B routes or production inventory. See [implementation verification](docs/verify/VERIFY-2026-12-30-phase-2a-implementation.md) and [regression resolution](docs/design/phase-2/PHASE_2A_REGRESSION_RESOLUTION_REPORT.md).

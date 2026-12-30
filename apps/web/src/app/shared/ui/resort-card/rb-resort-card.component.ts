@@ -4,6 +4,8 @@ import { Resort } from '../../../core/models/marketplace.models';
 
 import { IconComponent } from '../icon.component';
 import { PhotoComponent } from '../photo.component';
+import { SpotlightDirective } from '../motion/rb-spotlight.directive';
+import { TiltDirective } from '../motion/rb-tilt.directive';
 
 const usd = new Intl.NumberFormat('en-US', {
   style: 'currency',
@@ -14,11 +16,14 @@ const usd = new Intl.NumberFormat('en-US', {
 
 @Component({
   selector: 'rb-resort-card',
-  imports: [IconComponent, PhotoComponent],
+  imports: [IconComponent, PhotoComponent, SpotlightDirective, TiltDirective],
   template: ` @let item = resort();
     @let lang = i.locale();
     <article
-      class="group rounded-card border border-cream-200 bg-white h-full flex flex-col hover:shadow-card transition-shadow"
+      rbSpotlight
+      rbTilt
+      [maxTilt]="2"
+      class="group rounded-card border border-cream-200 hover:border-brass/50 bg-white h-full flex flex-col hover:shadow-sticky transition-[box-shadow,border-color]"
     >
       <div class="relative overflow-hidden rounded-t-card aspect-[4/3]">
         <rb-photo class="rounded-t-card" [url]="item.imageUrl" [alt]="item.imageAlt[lang]" />

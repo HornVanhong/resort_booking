@@ -67,8 +67,29 @@ import { IconComponent } from '../icon.component';
       >
     </ng-template>`,
   styles: `
+    header {
+      box-shadow: 0 1px 0 rgba(27, 59, 47, 0.04), 0 8px 28px -20px rgba(27, 59, 47, 0.22);
+    }
+    a:not(.pill) {
+      position: relative;
+    }
+    a:not(.pill)::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 8px;
+      height: 1.5px;
+      background: var(--rb-brass-500);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
     a:not(.pill):hover {
       color: var(--rb-brass-700);
+    }
+    nav a:not(.pill):hover::after {
+      transform: scaleX(1);
     }
     dialog[open] {display:flex;flex-direction:column;justify-content:space-between;gap:32px;
       animation: slide 0.26s cubic-bezier(0.22, 1, 0.36, 1);

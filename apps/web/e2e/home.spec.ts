@@ -26,11 +26,13 @@ test('TC-002 desktop and drawer links reach localized targets', async ({ page, l
   await page.locator('header nav a').nth(1).click();
   await expect(page).toHaveURL('/' + lang + '#destinations');
   await page.locator('.place').first().click();
-  await expect(page).toHaveURL('/' + lang + '/resorts?destination=koh-rong');
+  await expect(page).toHaveURL(new RegExp('/' + lang + '/resorts\\?destination=koh-rong'));
+  await expect(page.locator('.criteria select').first()).toHaveValue('koh-rong');
+  await expect(page.locator('.listing-grid article')).toHaveCount(2);
   await page.locator('header rb-brand a').click();
   await page.locator('header a.pill').click();
   await expect(page.locator('h1')).toHaveText(copy.list);
-  await page.locator('footer a').last().click();
+  await page.locator('footer a[href$="/privacy"]').click();
   await expect(page.locator('h1')).toHaveText(copy.privacy);
   await page.setViewportSize({ width: 375, height: 812 });
   await page.locator('header .round').click();
@@ -77,9 +79,9 @@ test('TC-014 category link', async ({ page, lang, copy }) => {
   await page.locator('rb-category-rail button').nth(1).click();
   await expect(page.locator('article')).toHaveCount(3);
   await page.locator('#featured a').click();
-  await expect(page).toHaveURL('/' + lang + '/resorts?category=island');
-  await expect(page.locator('dd')).toHaveText(copy.island);
-  await expect(page.locator('main')).toContainText(copy.notice);
+  await expect(page).toHaveURL(new RegExp('/' + lang + '/resorts\\?category=island'));
+  await expect(page.locator('.listing-grid article')).toHaveCount(5);
+  await expect(page.locator('.notice')).toContainText(copy.listingDisclosure);
 });
 
 test('TC-016 favorite lifetime', async ({ page, lang }) => {

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phase 2B — Resort Details (Resort Booking Cambodia)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Noto+Serif+Khmer:wght@500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --forest-900: #122820; --forest-800: #1b3b2f; --forest-700: #244b3a; --forest-100: #e3eee8;
+    --brass-700: #7a5d30; --brass-500: #b8925a; --brass-300: #d7b477;
+    --cream-50: #f7f3eb; --cream-100: #efeae0; --cream-200: #e6e0d4; --border-strong: #c9c1b2;
+    --ink-900: #1e2923; --ink-600: #5a665f; --terracotta: #a8553b;
+  }
+  body { margin: 0; background: var(--cream-50); color: var(--ink-900); font-family: 'DM Sans', 'Noto Sans Khmer', sans-serif; line-height: 1.6; padding-bottom: 90px; }
+  .km { display: none; }
+  html[lang="km"] .en { display: none; }
+  html[lang="km"] .km { display: inline; }
+  html[lang="km"] h1, html[lang="km"] h2, html[lang="km"] h3 { font-family: 'Noto Serif Khmer', serif !important; line-height: 1.5 !important; letter-spacing: 0 !important; }
+  html[lang="km"] .eyebrow { letter-spacing: 0 !important; text-transform: none !important; font-size: 12.5px; }
+
+  .proto-bar { background: var(--forest-900); color: var(--cream-50); font-size: 12px; padding: 8px 20px; display: flex; justify-content: space-between; align-items: center; }
+  .header { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,0.96); border-bottom: 1px solid var(--cream-200); }
+  .page { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+  .nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+  .mark { width: 36px; height: 36px; border-radius: 50% 50% 50% 6px; background: var(--forest-800); color: #e8cfa0; display: grid; place-items: center; font: italic 500 20px 'Playfair Display', serif; }
+  .brand strong { display: block; font-size: 16px; color: var(--forest-800); line-height: 1; }
+  .brand strong span { color: var(--brass-700); font-weight: 500; }
+  .lang-pill { display: inline-flex; border: 1px solid var(--cream-200); border-radius: 999px; padding: 3px; background: #fff; cursor: pointer; font: 600 12px/1 'DM Sans', 'Noto Sans Khmer', sans-serif; }
+  .lang-pill span { padding: 6px 11px; border-radius: 999px; color: var(--ink-600); }
+  .lang-pill .on { background: var(--cream-100); color: var(--forest-800); font-weight: 700; }
+
+  .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 0 10px; font-size: 13px; color: var(--ink-600); }
+  .topbar a { color: var(--forest-800); text-decoration: none; }
+  .act-row { display: flex; gap: 8px; }
+  .btn-sec { background: #fff; border: 1px solid var(--border-strong); color: var(--forest-800); border-radius: 999px; padding: 8px 16px; font: 600 12.5px 'DM Sans', 'Noto Sans Khmer', sans-serif; cursor: pointer; min-height: 44px; }
+  .btn-forest { background: var(--forest-800); color: #fff; border: 0; border-radius: 999px; padding: 12px 22px; font: 700 13px 'DM Sans', 'Noto Sans Khmer', sans-serif; cursor: pointer; min-height: 44px; }
+  .btn-forest:disabled { opacity: 0.45; cursor: not-allowed; }
+  .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass-700); }
+  .title-block h1 { margin: 6px 0 8px; font-family: 'Playfair Display', serif; font-size: clamp(30px, 3.8vw, 46px); font-weight: 500; color: var(--forest-800); line-height: 1.1; }
+  .meta { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13.5px; color: var(--ink-600); margin-bottom: 18px; align-items: center; }
+  .pill-soft { background: var(--cream-100); border: 1px solid var(--cream-200); border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 600; color: var(--ink-600); }
+
+  /* 5-Photo Mosaic Gallery */
+  .gallery { position: relative; display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 190px 190px; gap: 10px; border-radius: 14px; overflow: hidden; margin-bottom: 32px; }
+  .g-tile { border: 0; padding: 0; cursor: pointer; transition: opacity 180ms ease; position: relative; }
+  .g-tile:hover { opacity: 0.92; }
+  .g-main { grid-row: span 2; }
+  .g-btn { position: absolute; right: 16px; bottom: 16px; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); color: var(--forest-800); border: 1px solid var(--cream-200); border-radius: 999px; padding: 9px 16px; font: 700 12.5px 'DM Sans', 'Noto Sans Khmer', sans-serif; cursor: pointer; min-height: 44px; }
+
+  .content-grid { display: grid; grid-template-columns: 1fr 360px; gap: 36px; align-items: start; }
+  .block { padding: 26px 0; border-bottom: 1px solid var(--cream-200); }
+  .block h2 { margin: 0 0 12px; font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 500; color: var(--forest-800); }
+  .am-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; font-size: 13.5px; color: var(--ink-900); }
+  .am-item { background: #fff; border: 1px solid var(--cream-200); border-radius: 10px; padding: 12px 14px; }
+
+  .room-card { display: grid; grid-template-columns: 210px 1fr 175px; background: #fff; border: 1px solid var(--cream-200); border-radius: 14px; overflow: hidden; margin-bottom: 14px; transition: border-color 180ms ease; }
+  .room-card.selected { border: 2px solid var(--forest-800); box-shadow: 0 8px 24px -16px rgba(27,59,47,0.28); }
+  .room-img { min-height: 158px; }
+  .room-mid { padding: 16px 18px; }
+  .room-mid h3 { margin: 0 0 4px; font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 500; color: var(--forest-800); }
+  .room-specs { font-size: 12.5px; color: var(--ink-600); margin-bottom: 8px; }
+  .room-price { border-left: 1px solid var(--cream-200); padding: 16px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; text-align: right; }
+  .price-big { font-size: 22px; font-weight: 700; color: var(--forest-800); font-variant-numeric: tabular-nums; }
+
+  .policy-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+  .policy-box { background: #fff; border: 1px solid var(--cream-200); border-radius: 12px; padding: 14px; }
+  .policy-box strong { display: block; color: var(--forest-800); font-size: 16px; }
+  .map-card { background: linear-gradient(135deg, #dce6df, #efeae0); border: 1px solid var(--cream-200); border-radius: 14px; padding: 26px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+
+  .summary { position: sticky; top: 96px; background: #fff; border: 1px solid var(--cream-200); border-radius: 14px; padding: 22px; box-shadow: 0 14px 32px -18px rgba(27,59,47,0.22); }
+  .s-line { display: flex; justify-content: space-between; font-size: 13.5px; padding: 6px 0; color: var(--ink-600); font-variant-numeric: tabular-nums; }
+  .s-total { border-top: 1px solid var(--cream-200); margin-top: 8px; padding-top: 12px; font-size: 16px; font-weight: 700; color: var(--forest-800); }
+  .pay-box { background: var(--forest-100); color: var(--forest-800); border-radius: 10px; padding: 10px 12px; font-size: 12px; margin: 14px 0; }
+
+  .mobile-bar { display: none; position: fixed; inset: auto 0 0 0; z-index: 35; background: rgba(255,255,255,0.96); border-top: 1px solid var(--cream-200); padding: 12px 16px; justify-content: space-between; align-items: center; }
+
+  dialog#lightbox { width: min(920px, 94vw); background: var(--forest-900); color: #fff; border: 0; border-radius: 14px; padding: 20px; }
+  dialog::backdrop { background: rgba(18, 40, 32, 0.92); }
+  .lb-stage { height: 420px; border-radius: 10px; margin: 12px 0; }
+  .lb-foot { display: flex; justify-content: space-between; align-items: center; }
+
+  @media (max-width: 1023px) {
+    .gallery { grid-template-columns: 1fr; grid-template-rows: 260px; }
+    .gallery .g-tile:not(.g-main) { display: none; }
+    .content-grid { grid-template-columns: 1fr; }
+    .summary { display: none; }
+    .room-card { grid-template-columns: 1fr; }
+    .room-price { border-left: 0; border-top: 1px solid var(--cream-200); flex-direction: row; align-items: center; text-align: left; }
+    .am-grid, .policy-grid { grid-template-columns: 1fr 1fr; }
+    .mobile-bar { display: flex; }
+  }
+</style>
+</head>
+<body>
+<div class="proto-bar">
+  <span><span class="en">Phase 2B Interactive Mockup · Resort Details (Illustrative data · No live availability)</span><span class="km">គំរូអន្តរកម្មដំណាក់កាល 2B · ព័ត៌មានលម្អិតរីសត (ទិន្នន័យគំរូ)</span></span>
+  <span>USD · Pay at property</span>
+</div>
+
+<header class="header">
+  <div class="page nav">
+    <a class="brand" href="search-and-listing.html"><span class="mark">r</span><strong>resort<span>escape</span></strong></a>
+    <button class="lang-pill" onclick="toggleLang()"><span id="l-en" class="on">EN</span><span id="l-km">ខ្មែរ</span></button>
+  </div>
+</header>
+
+<main class="page">
+  <div class="topbar">
+    <nav aria-label="Breadcrumb"><a href="#"><span class="en">Home</span><span class="km">ទំព័រដើម</span></a> / <a href="search-and-listing.html"><span class="en">Resorts</span><span class="km">រីសត</span></a> / <span class="en">Koh Rong</span><span class="km">កោះរ៉ុង</span></nav>
+    <div class="act-row">
+      <button class="btn-sec" onclick="this.textContent=this.textContent.includes('♥')?'♡ Save':'♥ Saved'">♡ Save</button>
+      <button class="btn-sec" onclick="alert('Sample link copied!')">↗ Share</button>
+    </div>
+  </div>
+
+  <div class="title-block">
+    <span class="eyebrow"><span class="en">Island · Koh Rong Archipelago</span><span class="km">កោះ · ប្រជុំកោះរ៉ុង</span></span>
+    <h1><span class="en">Song Saa Sanctuary Villa</span><span class="km">សង្សារ សែងឈ័ររី វីឡា</span></h1>
+    <div class="meta">
+      <span>Koh Rong, Preah Sihanouk · <span class="en">Sample address</span><span class="km">អាសយដ្ឋានគំរូ</span></span>
+      <span class="pill-soft">★ 4.9 · <span class="en">Sample rating (no verified reviews)</span><span class="km">ការវាយតម្លៃគំរូ</span></span>
+      <span class="pill-soft">14:00 / 12:00 · Asia/Phnom_Penh</span>
+    </div>
+  </div>
+
+  <div class="gallery">
+    <button class="g-tile g-main" style="background:linear-gradient(155deg,#1b4f4e,#3c9390 56%,#e0caa0)" onclick="openLb(0)" aria-label="Open photo 1"></button>
+    <button class="g-tile" style="background:linear-gradient(155deg,#2c4f41,#64896f 58%,#cfc8b4)" onclick="openLb(1)" aria-label="Open photo 2"></button>
+    <button class="g-tile" style="background:linear-gradient(155deg,#5b4836,#a4815d 52%,#3a5447)" onclick="openLb(2)" aria-label="Open photo 3"></button>
+    <button class="g-tile" style="background:linear-gradient(155deg,#2e4a52,#658d91 55%,#c7b89c)" onclick="openLb(3)" aria-label="Open photo 4"></button>
+    <button class="g-tile" style="background:linear-gradient(155deg,#3d6e70,#7ab5a9 55%,#e1d6b8)" onclick="openLb(4)" aria-label="Open photo 5"></button>
+    <button class="g-btn" onclick="openLb(0)"><span class="en">View all photos (5)</span><span class="km">មើលរូបភាពទាំងអស់ (5)</span></button>
+  </div>
+
+  <div class="content-grid">
+    <div>
+      <span class="pill-soft">ⓘ <span class="en">Illustrative property details &amp; sample USD rates. Live availability is not checked.</span><span class="km">ព័ត៌មាន និងតម្លៃ USD គំរូ។ មិនមានការពិនិត្យបន្ទប់ទំនេរផ្ទាល់ទេ។</span></span>
+
+      <section class="block">
+        <h2><span class="en">About this stay</span><span class="km">អំពីរីសតនេះ</span></h2>
+        <p style="max-width:65ch;color:var(--ink-600)">
+          <span class="en">Set above calm turquoise coves on Koh Rong, this sample sanctuary highlights private teak decks, morning breezes, and unhurried tropical living. All details on this page demonstrate the planned Phase 2 resort showcase.</span>
+          <span class="km">ស្ថិតនៅលើឈូងសមុទ្រពណ៌ខៀវស្រងាត់នៃកោះរ៉ុង រីសតគំរូនេះបង្ហាញពីរានហាលឈើឯកជន ខ្យល់សមុទ្រពេលព្រឹក និងការសម្រាកកាយដ៏ស្ងប់ស្ងាត់។</span>
+        </p>
+      </section>
+
+      <section class="block">
+        <h2><span class="en">Amenities &amp; facilities</span><span class="km">បរិក្ខារ និងសេវាកម្ម</span></h2>
+        <div class="am-grid">
+          <div class="am-item">Private infinity pool</div>
+          <div class="am-item">Open-air spa pavilion</div>
+          <div class="am-item">Complimentary breakfast</div>
+          <div class="am-item">High-speed Wi-Fi</div>
+          <div class="am-item">Beachfront access</div>
+          <div class="am-item">Snorkeling &amp; kayaks</div>
+        </div>
+      </section>
+
+      <section class="block" id="rooms">
+        <h2><span class="en">Choose your room</span><span class="km">ជ្រើសរើសបន្ទប់</span></h2>
+        <div id="roomList"></div>
+      </section>
+
+      <section class="block">
+        <h2><span class="en">Check-in &amp; policies</span><span class="km">ពេលចូល-ចេញ និងគោលការណ៍</span></h2>
+        <div class="policy-grid">
+          <div class="policy-box"><span class="eyebrow">Check-in</span><strong>14:00</strong></div>
+          <div class="policy-box"><span class="eyebrow">Check-out</span><strong>12:00</strong></div>
+          <div class="policy-box"><span class="eyebrow">Timezone</span><strong>Asia/Phnom_Penh</strong></div>
+        </div>
+        <p style="font-size:13.5px;color:var(--ink-600);margin:0"><strong>Pay at property:</strong> USD accepted directly at check-in. Cancellation terms are sample placeholders pending product-owner approval.</p>
+      </section>
+
+      <section class="block" style="border-bottom:0">
+        <h2><span class="en">Location</span><span class="km">ទីតាំង</span></h2>
+        <div class="map-card">
+          <div><strong style="color:var(--forest-800)">Koh Rong Archipelago · 10.71° N, 103.24° E</strong><p style="margin:4px 0 0;font-size:13px;color:var(--ink-600)">Illustrative speedboat transfer (~45 min from Sihanoukville). Interactive map arrives in a later phase.</p></div>
+          <span class="pill-soft">Sample coords</span>
+        </div>
+      </section>
+    </div>
+
+    <aside class="summary" aria-label="Booking summary">
+      <div class="eyebrow"><span class="en">Sample estimate</span><span class="km">ការប៉ាន់ស្មានគំរូ</span></div>
+      <div style="font-size:26px;font-weight:700;color:var(--forest-800);margin:4px 0 12px;font-variant-numeric:tabular-nums" id="sumHeadline">$285 <small style="font-size:13px;font-weight:400;color:var(--ink-600)">/ night</small></div>
+      <div style="border:1px solid var(--cream-200);border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:14px">14 Jan – 17 Jan 2027 · 3 nights · 2 guests</div>
+      <div id="sumLines"></div>
+      <div class="pay-box">✓ <span class="en">Pay at property · No card required · Prototype only</span><span class="km">ទូទាត់នៅរីសត · មិនបាច់ប្រើកាត · គំរូប៉ុណ្ណោះ</span></div>
+      <button class="btn-forest" style="width:100%" id="contBtn" onclick="location.href='booking-information.html'"><span class="en">Continue to booking preview →</span><span class="km">បន្តទៅទម្រង់កក់គំរូ →</span></button>
+    </aside>
+  </div>
+</main>
+
+<div class="mobile-bar">
+  <div><strong style="font-size:18px;color:var(--forest-800);font-variant-numeric:tabular-nums" id="mobTotal">$855 est.</strong><div style="font-size:11.5px;color:var(--ink-600)">3 nights · Pay at property</div></div>
+  <button class="btn-forest" onclick="location.href='booking-information.html'">Continue →</button>
+</div>
+
+<dialog id="lightbox" aria-label="Photo gallery lightbox">
+  <div style="display:flex;justify-content:space-between;align-items:center"><span id="lbCount">1 / 5</span><button class="btn-sec" onclick="lb.close()">✕ Close</button></div>
+  <div class="lb-stage" id="lbStage"></div>
+  <div class="lb-foot"><button class="btn-sec" onclick="stepLb(-1)">← Prev</button><span id="lbCap">Infinity pool at twilight</span><button class="btn-sec" onclick="stepLb(1)">Next →</button></div>
+</dialog>
+
+<script>
+const rooms = [
+  { id:'ocean-villa', en:'Oceanfront Pool Villa', km:'វីឡាអាងទឹកមុខសមុទ្រ', spec:'Up to 2 guests · 1 King · 78 m²', price:285, bg:'linear-gradient(155deg,#1b4f4e,#3c9390 56%,#e0caa0)' },
+  { id:'garden-suite', en:'Garden Terrace Suite', km:'ស្វីតរានហាលសួនច្បារ', spec:'Up to 3 guests · 1 King + Daybed · 64 m²', price:220, bg:'linear-gradient(155deg,#2c4f41,#64896f 58%,#cfc8b4)' },
+  { id:'family-pavilion', en:'Two-Bedroom Lagoon Pavilion', km:'ផាវីលានបន្ទប់គេង 2 ក្បែរឆ្នេរ', spec:'Up to 4 guests · 2 Kings · 132 m²', price:440, bg:'linear-gradient(155deg,#5b4836,#a4815d 52%,#3a5447)' }
+];
+const photos = [
+  ['linear-gradient(155deg,#1b4f4e,#3c9390 56%,#e0caa0)','Infinity pool at twilight (sample)'],
+  ['linear-gradient(155deg,#2c4f41,#64896f 58%,#cfc8b4)','Timber terrace over calm water'],
+  ['linear-gradient(155deg,#5b4836,#a4815d 52%,#3a5447)','Warm courtyard pavilion'],
+  ['linear-gradient(155deg,#2e4a52,#658d91 55%,#c7b89c)','Sunset coastal horizon'],
+  ['linear-gradient(155deg,#3d6e70,#7ab5a9 55%,#e1d6b8)','Quiet turquoise shoreline']
+];
+let selRoom = rooms[0].id, lbIdx = 0, lang = 'en';
+const lb = document.getElementById('lightbox');
+
+function toggleLang() {
+  lang = lang === 'en' ? 'km' : 'en';
+  document.documentElement.lang = lang;
+  document.getElementById('l-en').classList.toggle('on', lang==='en');
+  document.getElementById('l-km').classList.toggle('on', lang==='km');
+  render();
+}
+function openLb(i) { lbIdx = i; updateLb(); lb.showModal(); }
+function stepLb(d) { lbIdx = (lbIdx + d + photos.length) % photos.length; updateLb(); }
+function updateLb() {
+  document.getElementById('lbStage').style.background = photos[lbIdx][0];
+  document.getElementById('lbCap').textContent = photos[lbIdx][1];
+  document.getElementById('lbCount').textContent = `${lbIdx+1} / ${photos.length}`;
+}
+document.addEventListener('keydown', e => {
+  if (!lb.open) return;
+  if (e.key === 'ArrowRight') stepLb(1);
+  if (e.key === 'ArrowLeft') stepLb(-1);
+});
+function render() {
+  document.getElementById('roomList').innerHTML = rooms.map(r => `
+    <div class="room-card ${selRoom===r.id?'selected':''}">
+      <div class="room-img" style="background:${r.bg}"></div>
+      <div class="room-mid">
+        <h3>${lang==='en'?r.en:r.km}</h3>
+        <div class="room-specs">${r.spec}</div>
+        <span class="pill-soft">${lang==='en'?'Sample room type · Availability unchecked':'ប្រភេទបន្ទប់គំរូ'}</span>
+      </div>
+      <div class="room-price">
+        <div><div class="price-big">$${r.price}</div><div style="font-size:12px;color:#5a665f">$${r.price*3} est. (3 nt)</div></div>
+        <button class="${selRoom===r.id?'btn-forest':'btn-sec'}" onclick="selRoom='${r.id}';render()">${selRoom===r.id?(lang==='en'?'Selected ✓':'បានជ្រើស ✓'):(lang==='en'?'Select room':'ជ្រើសបន្ទប់')}</button>
+      </div>
+    </div>`).join('');
+  const r = rooms.find(x => x.id === selRoom);
+  document.getElementById('sumHeadline').innerHTML = `$${r.price} <small style="font-size:13px;font-weight:400;color:#5a665f">/ ${lang==='en'?'night':'យប់'}</small>`;
+  document.getElementById('sumLines').innerHTML = `
+    <div class="s-line"><span>${lang==='en'?r.en:r.km}</span><span></span></div>
+    <div class="s-line"><span>$${r.price}.00 × 3 nights</span><span>$${(r.price*3).toFixed(2)}</span></div>
+    <div class="s-line s-total"><span>${lang==='en'?'Est. total (USD)':'សរុបប៉ាន់ស្មាន (USD)'}</span><span>$${(r.price*3).toFixed(2)}</span></div>`;
+  document.getElementById('mobTotal').textContent = `$${r.price*3} est.`;
+}
+render();
+</script>
+</body>
+</html>

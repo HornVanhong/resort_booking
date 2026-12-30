@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phase 2C (Step 3) — Simulated Confirmation (Resort Booking Cambodia)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Noto+Serif+Khmer:wght@500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --forest-900: #122820; --forest-800: #1b3b2f; --forest-100: #e3eee8;
+    --brass-700: #7a5d30; --brass-100: #f5ecda;
+    --cream-50: #f7f3eb; --cream-100: #efeae0; --cream-200: #e6e0d4; --border-strong: #c9c1b2;
+    --ink-900: #1e2923; --ink-600: #5a665f; --danger: #9c3d32; --danger-bg: #fae7e4;
+  }
+  body { margin: 0; background: var(--cream-50); color: var(--ink-900); font-family: 'DM Sans', 'Noto Sans Khmer', sans-serif; line-height: 1.6; }
+  .km { display: none; }
+  html[lang="km"] .en { display: none; }
+  html[lang="km"] .km { display: inline; }
+  html[lang="km"] h1, html[lang="km"] h2 { font-family: 'Noto Serif Khmer', serif !important; line-height: 1.5 !important; letter-spacing: 0 !important; }
+  .proto-notice { background: var(--brass-100); border-bottom: 1px solid #e2cfa8; color: #5b431c; padding: 10px 20px; font-size: 12.5px; font-weight: 600; text-align: center; }
+  .header { background: #fff; border-bottom: 1px solid var(--cream-200); }
+  .page { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+  .nav { min-height: 70px; display: flex; justify-content: space-between; align-items: center; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--forest-800); text-decoration: none; }
+  .mark { width: 34px; height: 34px; border-radius: 50% 50% 50% 6px; background: var(--forest-800); color: #e8cfa0; display: grid; place-items: center; font: italic 500 18px 'Playfair Display', serif; }
+  .lang-pill { display: inline-flex; border: 1px solid var(--cream-200); border-radius: 999px; padding: 3px; background: #fff; cursor: pointer; font: 600 12px/1 'DM Sans', 'Noto Sans Khmer', sans-serif; }
+  .lang-pill span { padding: 6px 11px; border-radius: 999px; color: var(--ink-600); }
+  .lang-pill .on { background: var(--cream-100); color: var(--forest-800); font-weight: 700; }
+
+  .hero-card { background: #fff; border: 1px solid var(--cream-200); border-radius: 14px; padding: 36px 28px; text-align: center; margin: 28px 0 18px; }
+  .check-orb { width: 56px; height: 56px; border-radius: 50%; background: var(--forest-100); color: var(--forest-800); display: grid; place-items: center; font-size: 26px; margin: 0 auto 14px; }
+  .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass-700); }
+  h1 { margin: 8px 0 16px; font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 500; color: var(--forest-800); }
+  .ref-box { display: inline-flex; align-items: center; gap: 12px; background: var(--cream-100); border: 1px dashed var(--border-strong); border-radius: 12px; padding: 10px 16px; margin-bottom: 16px; }
+  .ref-code { font: 700 18px/1.2 monospace; color: var(--forest-800); letter-spacing: 0.04em; }
+  .badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin: 0 4px; }
+  .b-sim { background: #e4eef2; color: #1d4e61; }
+  .b-cancel { background: var(--danger-bg); color: var(--danger); }
+  .b-unpaid { background: #f8efd9; color: #7d5717; }
+
+  .snap { background: #fff; border: 1px solid var(--cream-200); border-radius: 14px; padding: 26px; margin-bottom: 20px; }
+  .kv { display: flex; justify-content: space-between; font-size: 14px; padding: 7px 0; border-bottom: 1px solid var(--cream-100); color: var(--ink-600); font-variant-numeric: tabular-nums; }
+  .kv:last-child { border-bottom: 0; }
+  .kv strong { color: var(--ink-900); }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 48px; }
+  .btn-forest { background: var(--forest-800); color: #fff; border: 0; border-radius: 999px; padding: 12px 22px; font: 700 13px 'DM Sans', 'Noto Sans Khmer', sans-serif; cursor: pointer; min-height: 44px; }
+  .btn-sec { background: #fff; border: 1px solid var(--border-strong); color: var(--forest-800); border-radius: 999px; padding: 11px 18px; font: 600 13px 'DM Sans', 'Noto Sans Khmer', sans-serif; cursor: pointer; min-height: 44px; }
+  .btn-danger { background: #fff; border: 1px solid rgba(156,61,50,0.45); color: var(--danger); border-radius: 999px; padding: 11px 18px; font: 600 13px 'DM Sans', 'Noto Sans Khmer', sans-serif; cursor: pointer; min-height: 44px; }
+
+  dialog { width: min(440px, 92vw); border: 0; border-radius: 14px; padding: 24px; background: #fff; color: var(--ink-900); }
+  dialog::backdrop { background: rgba(18,40,32,0.58); }
+  @media print { .no-print { display: none !important; } body { background: #fff; } .hero-card, .snap { border: 1px solid #ddd; } }
+</style>
+</head>
+<body>
+<div class="proto-notice no-print">ⓘ <span class="en">Simulated confirmation — Design preview only. No room has been held and no reservation exists in any database.</span><span class="km">ការបញ្ជាក់គំរូ — សម្រាប់ការមើលរចនាប៉ុណ្ណោះ។ មិនមានបន្ទប់ណាត្រូវបានកក់ទុកទេ។</span></div>
+<header class="header no-print"><div class="nav"><a class="brand" href="search-and-listing.html"><span class="mark">r</span>resortescape</a><button class="lang-pill" onclick="toggleLang()"><span id="l-en" class="on">EN</span><span id="l-km">ខ្មែរ</span></button></div></header>
+
+<main class="page">
+  <section class="hero-card">
+    <div class="check-orb">✓</div>
+    <span class="eyebrow"><span class="en">Simulated booking preview</span><span class="km">គំរូសង្ខេបការកក់សាកល្បង</span></span>
+    <h1><span class="en">Your sample booking summary is ready.</span><span class="km">សេចក្តីសង្ខេបគំរូរបស់អ្នករួចរាល់ហើយ។</span></h1>
+    <div class="ref-box">
+      <span class="ref-code" id="refCode">SAMPLE-RBC-2027-4K9M</span>
+      <button class="btn-sec no-print" style="min-height:36px;padding:6px 12px" onclick="copyRef(this)"><span class="en">Copy</span><span class="km">ចម្លង</span></button>
+    </div>
+    <div>
+      <span class="badge b-sim" id="bookStatus">SIMULATED</span>
+      <span class="badge b-unpaid">UNPAID · Pay at property</span>
+    </div>
+  </section>
+
+  <section class="snap">
+    <h2 style="margin:0 0 12px;font-family:'Playfair Display',serif;font-size:22px;color:var(--forest-800)"><span class="en">Booking snapshot (sample)</span><span class="km">ព័ត៌មានសង្ខេបគំរូ</span></h2>
+    <div class="kv"><span>Resort</span><strong>Song Saa Sanctuary Villa · Koh Rong</strong></div>
+    <div class="kv"><span>Room</span><strong>Oceanfront Pool Villa × 1</strong></div>
+    <div class="kv"><span>Stay dates</span><strong>14 Jan – 17 Jan 2027 (3 nights)</strong></div>
+    <div class="kv"><span>Guest</span><strong>Sophea Chan · +855 12 345 678</strong></div>
+    <div class="kv"><span>Nightly USD rate (sample)</span><strong>$285.00 × 3 nights</strong></div>
+    <div class="kv"><span><strong>Estimated total due at property</strong></span><strong style="color:var(--forest-800);font-size:17px">$855.00 USD</strong></div>
+  </section>
+
+  <div class="actions no-print">
+    <button class="btn-forest" onclick="location.href='search-and-listing.html'"><span class="en">Explore more resorts</span><span class="km">មើលរីសតផ្សេងទៀត</span></button>
+    <button class="btn-sec" onclick="window.print()">🖨 <span class="en">Print summary</span><span class="km">បោះពុម្ព</span></button>
+    <button class="btn-danger" onclick="dlg.showModal()"><span class="en">Cancel preview</span><span class="km">បោះបង់គំរូ</span></button>
+  </div>
+</main>
+
+<dialog id="dlg">
+  <h2 style="margin:0 0 8px;font-family:'Playfair Display',serif;color:var(--forest-800)">Cancel sample preview?</h2>
+  <p style="font-size:13.5px;color:var(--ink-600);margin:0 0 18px">This demonstrates the planned cancellation dialog. No real booking or room inventory is affected.</p>
+  <div style="display:flex;justify-content:flex-end;gap:8px">
+    <button class="btn-sec" onclick="dlg.close()">Keep preview</button>
+    <button class="btn-danger" onclick="cancelSim()">Confirm cancel preview</button>
+  </div>
+</dialog>
+
+<script>
+const dlg = document.getElementById('dlg');
+function toggleLang() {
+  const km = document.documentElement.lang === 'en';
+  document.documentElement.lang = km ? 'km' : 'en';
+  document.getElementById('l-en').classList.toggle('on', !km);
+  document.getElementById('l-km').classList.toggle('on', km);
+}
+function copyRef(btn) {
+  navigator.clipboard?.writeText(document.getElementById('refCode').textContent);
+  btn.textContent = 'Copied ✓';
+  setTimeout(() => btn.textContent = 'Copy', 2000);
+}
+function cancelSim() {
+  const b = document.getElementById('bookStatus');
+  b.className = 'badge b-cancel';
+  b.textContent = 'SIMULATED · CANCELLED';
+  dlg.close();
+}
+</script>
+</body>
+</html>

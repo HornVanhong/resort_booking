@@ -24,7 +24,7 @@ export const sizes = [
   [1280, 800],
   [1440, 900],
 ];
-export const screenshots = '../../docs/design/screenshots/phase-1/';
+export const screenshots = '../../docs/design/screenshots/phase-2a/';
 export async function ready(page: Page) {
   await page.locator('h1').waitFor();
   await page.evaluate(async () => {

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phase 2A — Search &amp; Resort Listing (Resort Booking Cambodia)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Noto+Serif+Khmer:wght@500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --forest-900: #122820; --forest-800: #1b3b2f; --forest-700: #244b3a; --forest-100: #e3eee8;
+    --brass-700: #7a5d30; --brass-500: #b8925a; --brass-300: #d7b477;
+    --cream-50: #f7f3eb; --cream-100: #efeae0; --cream-200: #e6e0d4; --border-strong: #c9c1b2;
+    --ink-900: #1e2923; --ink-600: #5a665f; --terracotta: #a8553b; --danger: #9c3d32; --danger-bg: #fae7e4;
+  }
+  body { margin: 0; background: var(--cream-50); color: var(--ink-900); font-family: 'DM Sans', 'Noto Sans Khmer', sans-serif; line-height: 1.6; }
+  .km { display: none; }
+  html[lang="km"] .en { display: none; }
+  html[lang="km"] .km { display: inline; }
+  html[lang="km"] { font-family: 'Noto Sans Khmer', sans-serif; letter-spacing: 0 !important; }
+  html[lang="km"] h1, html[lang="km"] h2, html[lang="km"] h3 { font-family: 'Noto Serif Khmer', serif !important; line-height: 1.5 !important; letter-spacing: 0 !important; }
+  html[lang="km"] em { font-style: normal !important; }
+  html[lang="km"] .eyebrow { letter-spacing: 0 !important; text-transform: none !important; font-size: 12.5px; }
+
+  .proto-bar { background: var(--forest-900); color: var(--cream-50); font-size: 12px; padding: 8px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+  .proto-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .proto-btn { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; padding: 5px 12px; font: 600 11.5px/1 'DM Sans', 'Noto Sans Khmer', sans-serif; cursor: pointer; }
+  .proto-btn.active { background: var(--brass-300); color: var(--forest-900); border-color: var(--brass-300); }
+
+  .header { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--cream-200); }
+  .page { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+  .nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+  .mark { width: 36px; height: 36px; border-radius: 50% 50% 50% 6px; background: var(--forest-800); color: #e8cfa0; display: grid; place-items: center; font: italic 500 20px 'Playfair Display', serif; }
+  .brand strong { display: block; font-size: 16px; color: var(--forest-800); line-height: 1; }
+  .brand strong span { color: var(--brass-700); font-weight: 500; }
+  .brand small { display: block; font-size: 8.5px; letter-spacing: 0.22em; color: var(--ink-600); margin-top: 3px; }
+  html[lang="km"] .brand small { font-size: 10.5px; letter-spacing: 0; }
+  .lang-pill { display: inline-flex; border: 1px solid var(--cream-200); border-radius: 999px; padding: 3px; background: #fff; cursor: pointer; font: 600 12px/1 'DM Sans', 'Noto Sans Khmer', sans-serif; }
+  .lang-pill span { padding: 6px 11px; border-radius: 999px; color: var(--ink-600); }
+  .lang-pill .on { background: var(--cream-100); color: var(--forest-800); font-weight: 700; }
+
+  .search-band { background: #fff; border-bottom: 1px solid var(--cream-200); padding-top: 14px; }
+  .crumbs { font-size: 12.5px; color: var(--ink-600); margin-bottom: 12px; }
+  .crumbs a { color: var(--forest-800); text-decoration: none; }
+  .compact-search {
+    display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.1fr auto; gap: 0;
+    border: 1px solid var(--border-strong); border-radius: 12px; background: #fff; overflow: hidden;
+    box-shadow: 0 6px 20px -12px rgba(27,59,47,0.16);
+  }
+  .cs-seg { padding: 10px 14px; border-right: 1px solid var(--cream-200); }
+  .eyebrow { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass-700); }
+  .cs-seg strong, .cs-seg select { font: 500 13.5px/1.3 'DM Sans', 'Noto Sans Khmer', sans-serif; color: var(--ink-900); border: 0; background: transparent; width: 100%; padding: 2px 0 0; }
+  .btn-forest { background: var(--forest-800); color: #fff; border: 0; border-radius: 999px; padding: 12px 20px; font: 700 13px/1 'DM Sans', 'Noto Sans Khmer', sans-serif; cursor: pointer; min-height: 44px; }
+  .btn-forest:hover { background: var(--forest-700); }
+  .btn-search { border-radius: 0; padding: 0 22px; }
+
+  .cat-rail { display: flex; gap: 26px; overflow-x: auto; padding: 14px 0 0; margin-top: 6px; scrollbar-width: none; }
+  .cat-btn { background: none; border: 0; border-bottom: 2px solid transparent; padding: 6px 2px 12px; font: 500 13px/1.4 'DM Sans', 'Noto Sans Khmer', sans-serif; color: var(--ink-600); cursor: pointer; white-space: nowrap; }
+  .cat-btn.active { color: var(--forest-800); font-weight: 700; border-bottom-color: var(--forest-800); }
+
+  .disclosure { display: inline-flex; align-items: center; gap: 8px; background: var(--cream-100); border: 1px solid var(--cream-200); border-radius: 999px; padding: 6px 14px; font-size: 12px; color: var(--ink-600); margin: 20px 0 18px; }
+
+  .workspace { display: grid; grid-template-columns: 276px 1fr; gap: 28px; padding-bottom: 64px; align-items: start; }
+  .sidebar { position: sticky; top: 96px; background: #fff; border: 1px solid var(--cream-200); border-radius: 14px; padding: 18px; }
+  .sb-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--cream-200); }
+  .sb-head h2 { margin: 0; font-size: 16px; color: var(--forest-800); font-family: 'DM Sans', 'Noto Sans Khmer', sans-serif; font-weight: 700; }
+  .link-btn { background: none; border: 0; color: var(--brass-700); font: 600 12.5px/1 'DM Sans', 'Noto Sans Khmer', sans-serif; cursor: pointer; text-decoration: underline; }
+  .fg { padding: 14px 0; border-bottom: 1px solid var(--cream-200); }
+  .fg:last-child { border-bottom: 0; padding-bottom: 0; }
+  .fg-title { font-size: 12.5px; font-weight: 700; color: var(--forest-800); margin: 0 0 8px; }
+  .chk { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; padding: 5px 0; cursor: pointer; }
+  .chk input { accent-color: var(--forest-800); width: 16px; height: 16px; }
+  .chk small { color: var(--ink-600); font-variant-numeric: tabular-nums; }
+  .price-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .price-row input { width: 100%; border: 1px solid var(--border-strong); border-radius: 8px; padding: 7px 10px; font: 500 13px 'DM Sans', sans-serif; }
+  .pay-note { background: var(--forest-100); color: var(--forest-800); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; font-weight: 600; }
+
+  .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 14px; }
+  .toolbar h1 { margin: 0; font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 500; color: var(--forest-800); line-height: 1.15; }
+  .toolbar p { margin: 4px 0 0; font-size: 13px; color: var(--ink-600); }
+  .sort-sel { border: 1px solid var(--border-strong); border-radius: 999px; background: #fff; padding: 10px 14px; font: 600 13px 'DM Sans', 'Noto Sans Khmer', sans-serif; color: var(--forest-800); min-height: 44px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; align-items: center; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; background: var(--cream-100); border: 1px solid var(--cream-200); border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 600; color: var(--forest-800); }
+  .chip button { background: none; border: 0; cursor: pointer; font-size: 14px; color: var(--ink-600); padding: 0; line-height: 1; }
+
+  .list { display: grid; gap: 16px; }
+  .hcard {
+    display: grid; grid-template-columns: 248px 1fr 188px;
+    background: #fff; border: 1px solid var(--cream-200); border-radius: 14px; overflow: hidden;
+    transition: box-shadow 180ms ease;
+  }
+  .hcard:hover { box-shadow: 0 10px 28px -16px rgba(27,59,47,0.22); }
+  .hcard-img { position: relative; min-height: 196px; padding: 12px; display: flex; justify-content: flex-end; align-items: flex-start; }
+  .heart { width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.88); backdrop-filter: blur(6px); cursor: pointer; font-size: 17px; color: var(--forest-800); box-shadow: 0 2px 8px rgba(0,0,0,0.14); }
+  .heart.saved { color: var(--terracotta); }
+  .hcard-mid { padding: 18px 20px; display: flex; flex-direction: column; }
+  .hcard-mid h3 { margin: 4px 0 4px; font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 500; color: var(--forest-800); line-height: 1.25; }
+  .hcard-loc { font-size: 13px; color: var(--ink-600); margin-bottom: 10px; }
+  .am-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+  .am-pill { background: var(--cream-50); border: 1px solid var(--cream-200); border-radius: 999px; padding: 3px 10px; font-size: 12px; color: var(--ink-600); }
+  .hcard-price { border-left: 1px solid var(--cream-200); padding: 18px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; text-align: right; }
+  .rate-pill { background: var(--cream-100); border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; color: var(--forest-800); }
+  .price-num { font-size: 24px; font-weight: 700; color: var(--forest-800); font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .price-sub { font-size: 12px; color: var(--ink-600); margin: 3px 0 12px; font-variant-numeric: tabular-nums; }
+
+  /* Skeleton & empty */
+  .skel-card { display: grid; grid-template-columns: 248px 1fr 188px; background: #fff; border: 1px solid var(--cream-200); border-radius: 14px; overflow: hidden; height: 196px; }
+  .skel { background: linear-gradient(90deg, #efeae0 25%, #f7f3eb 50%, #efeae0 75%); background-size: 200% 100%; animation: shimmer 1.2s infinite; }
+  @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+  .empty { background: #fff; border: 1px solid var(--cream-200); border-radius: 14px; padding: 56px 24px; text-align: center; }
+  .empty h2 { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--forest-800); margin: 0 0 8px; }
+
+  .pagination { display: flex; justify-content: center; gap: 8px; margin-top: 28px; }
+  .pg-btn { min-width: 44px; min-height: 44px; border-radius: 999px; border: 1px solid var(--cream-200); background: #fff; color: var(--forest-800); font: 600 13px 'DM Sans', sans-serif; cursor: pointer; }
+  .pg-btn.active { background: var(--forest-800); border-color: var(--forest-800); color: #fff; }
+  .mobile-filter-btn { display: none; }
+
+  @media (max-width: 1023px) {
+    .workspace { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .mobile-filter-btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border-strong); background: #fff; border-radius: 999px; padding: 10px 16px; font: 600 13px 'DM Sans', 'Noto Sans Khmer', sans-serif; color: var(--forest-800); min-height: 44px; }
+    .compact-search { grid-template-columns: 1fr 1fr; }
+    .btn-search { grid-column: span 2; min-height: 44px; }
+    .hcard { grid-template-columns: 1fr; }
+    .hcard-price { border-left: 0; border-top: 1px solid var(--cream-200); flex-direction: row; align-items: center; text-align: left; }
+  }
+</style>
+</head>
+<body>
+<div class="proto-bar">
+  <span><span class="en">Phase 2A Interactive Mockup · Search &amp; Resort Listing (Sample data only)</span><span class="km">គំរូអន្តរកម្មដំណាក់កាល 2A · ស្វែងរក និងបញ្ជីរីសត (ទិន្នន័យគំរូប៉ុណ្ណោះ)</span></span>
+  <div class="proto-actions">
+    <button class="proto-btn active" onclick="setMode('results', this)">Results</button>
+    <button class="proto-btn" onclick="setMode('loading', this)">Skeleton</button>
+    <button class="proto-btn" onclick="setMode('empty', this)">Empty</button>
+  </div>
+</div>
+
+<header class="header">
+  <div class="page nav">
+    <a class="brand" href="#"><span class="mark">r</span><span><strong>resort<span>escape</span></strong><small><span class="en">CAMBODIA</span><span class="km">កម្ពុជា</span></small></span></a>
+    <button class="lang-pill" onclick="toggleLang()" aria-label="Switch language"><span id="l-en" class="on">EN</span><span id="l-km">ខ្មែរ</span></button>
+  </div>
+</header>
+
+<section class="search-band">
+  <div class="page">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="#"><span class="en">Home</span><span class="km">ទំព័រដើម</span></a> / <span><span class="en">Resorts</span><span class="km">រីសត</span></span></nav>
+    <div class="compact-search">
+      <div class="cs-seg">
+        <span class="eyebrow"><span class="en">Destination</span><span class="km">គោលដៅ</span></span>
+        <select id="destSel" onchange="render()">
+          <option value="all">All destinations / គ្រប់គោលដៅ</option>
+          <option value="koh-rong">Koh Rong / កោះរ៉ុង</option>
+          <option value="kampot">Kampot / កំពត</option>
+          <option value="siem-reap">Siem Reap / សៀមរាប</option>
+          <option value="kep">Kep / កែប</option>
+          <option value="koh-rong-samloem">Koh Rong Samloem / កោះរ៉ុងសន្លឹម</option>
+          <option value="mondulkiri">Mondulkiri / មណ្ឌលគិរី</option>
+        </select>
+      </div>
+      <div class="cs-seg"><span class="eyebrow"><span class="en">Check-in</span><span class="km">ថ្ងៃចូល</span></span><strong>14 Jan 2027</strong></div>
+      <div class="cs-seg"><span class="eyebrow"><span class="en">Check-out</span><span class="km">ថ្ងៃចេញ</span></span><strong>17 Jan 2027</strong></div>
+      <div class="cs-seg" style="border-right:0"><span class="eyebrow"><span class="en">Guests &amp; rooms</span><span class="km">ភ្ញៀវ និងបន្ទប់</span></span><strong><span class="en">2 guests · 1 room</span><span class="km">ភ្ញៀវ 2 នាក់ · 1 បន្ទប់</span></strong></div>
+      <button class="btn-forest btn-search" onclick="render()"><span class="en">Update</span><span class="km">ស្វែងរក</span></button>
+    </div>
+    <div class="cat-rail" id="catRail"></div>
+  </div>
+</section>
+
+<main class="page">
+  <div class="disclosure">ⓘ <span class="en">Sample stays &amp; illustrative nightly USD rates · Pay at property · Availability has not been checked.</span><span class="km">រីសត និងតម្លៃ USD គំរូ · ទូទាត់នៅរីសត · មិនទាន់ពិនិត្យបន្ទប់ទំនេរទេ។</span></div>
+
+  <div class="workspace">
+    <aside class="sidebar" aria-label="Filters">
+      <div class="sb-head">
+        <h2><span class="en">Filters</span><span class="km">តម្រង</span></h2>
+        <button class="link-btn" onclick="resetAll()"><span class="en">Reset all</span><span class="km">កំណត់ឡើងវិញ</span></button>
+      </div>
+      <div class="fg">
+        <p class="fg-title"><span class="en">Nightly price (USD)</span><span class="km">តម្លៃក្នុងមួយយប់ (USD)</span></p>
+        <label class="chk"><span><input type="radio" name="price" value="all" checked onchange="priceBand='all';render()"> <span class="en">Any price</span><span class="km">គ្រប់តម្លៃ</span></span></label>
+        <label class="chk"><span><input type="radio" name="price" value="under150" onchange="priceBand='under150';render()"> <span class="en">Under $150</span><span class="km">ក្រោម $150</span></span></label>
+        <label class="chk"><span><input type="radio" name="price" value="150to220" onchange="priceBand='150to220';render()"> $150 – $220</span></label>
+        <label class="chk"><span><input type="radio" name="price" value="220plus" onchange="priceBand='220plus';render()"> $220+</span></label>
+      </div>
+      <div class="fg">
+        <p class="fg-title"><span class="en">Amenities</span><span class="km">បរិក្ខារ</span></p>
+        <label class="chk"><span><input type="checkbox" value="Pool" onchange="toggleAm(this)"> <span class="en">Pool</span><span class="km">អាងទឹក</span></span></label>
+        <label class="chk"><span><input type="checkbox" value="Spa" onchange="toggleAm(this)"> <span class="en">Spa</span><span class="km">ស្ប៉ា</span></span></label>
+        <label class="chk"><span><input type="checkbox" value="Breakfast" onchange="toggleAm(this)"> <span class="en">Breakfast</span><span class="km">អាហារព្រឹក</span></span></label>
+      </div>
+      <div class="fg">
+        <div class="pay-note">✓ <span class="en">Pay at property only (USD)</span><span class="km">ទូទាត់នៅរីសតប៉ុណ្ណោះ (USD)</span></div>
+      </div>
+    </aside>
+
+    <section>
+      <div class="toolbar">
+        <div>
+          <h1 id="countHeading">6 sample stays</h1>
+          <p><span class="en">3 nights · Estimated USD total shown per card</span><span class="km">3 យប់ · បង្ហាញការប៉ាន់ស្មាន USD លើកាតនីមួយៗ</span></p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="mobile-filter-btn"><span class="en">Filters</span><span class="km">តម្រង</span></button>
+          <select class="sort-sel" id="sortSel" onchange="render()">
+            <option value="rec">Recommended / ណែនាំ</option>
+            <option value="asc">Price: low to high / ថោកទៅថ្លៃ</option>
+            <option value="desc">Price: high to low / ថ្លៃទៅថោក</option>
+            <option value="rate">Sample rating / ការវាយតម្លៃគំរូ</option>
+          </select>
+        </div>
+      </div>
+      <div class="chips" id="chipsRow"></div>
+      <div class="list" id="resultsList"></div>
+      <nav class="pagination" aria-label="Pagination" id="pager"></nav>
+    </section>
+  </div>
+</main>
+
+<script>
+const cats = [
+  ['all','All stays','ទាំងអស់'],['island','Island','កោះ'],['riverside','Riverside','មាត់ទន្លេ'],
+  ['jungle','Jungle','ព្រៃភ្នំ'],['heritage','Heritage','បេតិកភណ្ឌ'],['wellness','Wellness','សុខភាព'],
+  ['pool-villa','Pool Villa','វីឡាអាងទឹក'],['highlands','Highlands','ខ្ពង់រាប']
+];
+const stays = [
+  { id:'song-saa', en:'Song Saa Sanctuary Villa', km:'សង្សារ សែងឈ័ររី វីឡា', dest:'koh-rong', dEn:'Koh Rong', dKm:'កោះរ៉ុង', cats:['island','pool-villa'], am:['Pool','Spa','Breakfast'], price:285, rate:4.9, bg:'linear-gradient(155deg,#1d5a60,#48a09a 58%,#d9c59d)' },
+  { id:'praek', en:'Praek Riverside Retreat', km:'ព្រែក រីវើសាយ រីទ្រីត', dest:'kampot', dEn:'Kampot', dKm:'កំពត', cats:['riverside','wellness'], am:['Pool','Spa'], price:145, rate:4.8, bg:'linear-gradient(155deg,#2c4f41,#64896f 58%,#cfc8b4)' },
+  { id:'angkor', en:'Angkor Courtyard House', km:'អង្គរ ខតយ៉ាត ហៅស៍', dest:'siem-reap', dEn:'Siem Reap', dKm:'សៀមរាប', cats:['heritage','pool-villa'], am:['Pool','Breakfast'], price:195, rate:4.9, bg:'linear-gradient(155deg,#5b4836,#a4815d 52%,#3a5447)' },
+  { id:'kep-pavilion', en:'Kep Cliffside Pavilion', km:'កែប ឃ្លីបសាយ ផាវីលាន', dest:'kep', dEn:'Kep', dKm:'កែប', cats:['island','wellness'], am:['Pool','Spa'], price:165, rate:4.7, bg:'linear-gradient(155deg,#2e4a52,#658d91 55%,#c7b89c)' },
+  { id:'cardamom', en:'Cardamom Canopy Lodge', km:'ក្រវាញ ខាណូពី ឡត', dest:'koh-kong', dEn:'Koh Kong', dKm:'កោះកុង', cats:['jungle','highlands'], am:['Pool','Breakfast'], price:240, rate:4.9, bg:'linear-gradient(155deg,#223d2d,#4d6f4e 55%,#bfa77a)' },
+  { id:'saracen', en:'Saracen Bay Bungalows', km:'សារ៉ាសេន បេ បឹងហ្គាឡូ', dest:'koh-rong-samloem', dEn:'Koh Rong Samloem', dKm:'កោះរ៉ុងសន្លឹម', cats:['island'], am:['Breakfast'], price:178, rate:4.8, bg:'linear-gradient(155deg,#3d6e70,#7ab5a9 55%,#e1d6b8)' },
+  { id:'bokor', en:'Bokor Mist Villa', km:'វីឡាអ័ព្ទបូកគោ', dest:'kampot', dEn:'Kampot', dKm:'កំពត', cats:['highlands','wellness'], am:['Breakfast','Spa'], price:158, rate:4.7, bg:'linear-gradient(155deg,#3e564a,#7e9483 55%,#d2cbb8)' },
+  { id:'palm', en:'Heritage Palm Residence', km:'បេតិកភណ្ឌ ត្នោត រេស៊ីដិន', dest:'siem-reap', dEn:'Siem Reap', dKm:'សៀមរាប', cats:['heritage','wellness'], am:['Pool','Spa','Breakfast'], price:220, rate:4.9, bg:'linear-gradient(155deg,#5a4636,#9b7b56 55%,#395043)' }
+];
+let activeCat = 'all', priceBand = 'all', selAm = new Set(), saved = new Set(), mode = 'results', lang = 'en';
+
+function toggleLang() {
+  lang = lang === 'en' ? 'km' : 'en';
+  document.documentElement.lang = lang;
+  document.getElementById('l-en').classList.toggle('on', lang === 'en');
+  document.getElementById('l-km').classList.toggle('on', lang === 'km');
+  render();
+}
+function setMode(m, btn) {
+  mode = m;
+  document.querySelectorAll('.proto-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+function toggleAm(el) { el.checked ? selAm.add(el.value) : selAm.delete(el.value); render(); }
+function resetAll() {
+  activeCat = 'all'; priceBand = 'all'; selAm.clear(); mode = 'results';
+  document.getElementById('destSel').value = 'all';
+  document.querySelector('input[name="price"][value="all"]').checked = true;
+  document.querySelectorAll('.fg input[type="checkbox"]').forEach(c => c.checked = false);
+  render();
+}
+function render() {
+  document.getElementById('catRail').innerHTML = cats.map(c =>
+    `<button class="cat-btn ${activeCat===c[0]?'active':''}" onclick="activeCat='${c[0]}';render()">${lang==='en'?c[1]:c[2]}</button>`
+  ).join('');
+  const dest = document.getElementById('destSel').value;
+  let items = stays.filter(s => {
+    if (dest !== 'all' && s.dest !== dest) return false;
+    if (activeCat !== 'all' && !s.cats.includes(activeCat)) return false;
+    if (priceBand === 'under150' && s.price >= 150) return false;
+    if (priceBand === '150to220' && (s.price < 150 || s.price > 220)) return false;
+    if (priceBand === '220plus' && s.price < 220) return false;
+    for (const a of selAm) if (!s.am.includes(a)) return false;
+    return true;
+  });
+  const sort = document.getElementById('sortSel').value;
+  if (sort === 'asc') items.sort((a,b) => a.price - b.price);
+  if (sort === 'desc') items.sort((a,b) => b.price - a.price);
+  if (sort === 'rate') items.sort((a,b) => b.rate - a.rate);
+
+  const list = document.getElementById('resultsList');
+  const h = document.getElementById('countHeading');
+  if (mode === 'loading') {
+    h.textContent = lang === 'en' ? 'Searching sample stays…' : 'កំពុងស្វែងរករីសតគំរូ…';
+    list.innerHTML = [1,2,3].map(() => `<div class="skel-card"><div class="skel"></div><div style="padding:20px"><div class="skel" style="height:22px;width:60%;border-radius:6px;margin-bottom:12px"></div><div class="skel" style="height:14px;width:35%;border-radius:6px"></div></div><div class="skel" style="opacity:.45"></div></div>`).join('');
+    document.getElementById('pager').innerHTML = '';
+    return;
+  }
+  if (mode === 'empty' || items.length === 0) {
+    h.textContent = lang === 'en' ? '0 sample stays' : '0 រីសតគំរូ';
+    list.innerHTML = `<div class="empty"><h2>${lang==='en'?'No sample stays match those filters.':'មិនមានរីសតគំរូត្រូវនឹងតម្រងនេះទេ។'}</h2><p style="color:#5a665f;margin:0 0 20px">${lang==='en'?'Try widening your USD price range or clearing a category.':'សូមពង្រីកជួរតម្លៃ USD ឬដកតម្រងប្រភេទចេញ។'}</p><button class="btn-forest" onclick="resetAll()">${lang==='en'?'Reset filters':'កំណត់តម្រងឡើងវិញ'}</button></div>`;
+    document.getElementById('pager').innerHTML = '';
+    return;
+  }
+  h.textContent = lang === 'en' ? `${items.length} sample stays` : `រីសតគំរូ ${items.length} កន្លែង`;
+  const chips = [];
+  if (dest !== 'all') chips.push(`<span class="chip">${dest} <button onclick="document.getElementById('destSel').value='all';render()">×</button></span>`);
+  if (activeCat !== 'all') chips.push(`<span class="chip">${activeCat} <button onclick="activeCat='all';render()">×</button></span>`);
+  if (priceBand !== 'all') chips.push(`<span class="chip">${priceBand} <button onclick="priceBand='all';document.querySelector('input[value=all]').checked=true;render()">×</button></span>`);
+  document.getElementById('chipsRow').innerHTML = chips.join('') + (chips.length ? `<button class="link-btn" onclick="resetAll()">${lang==='en'?'Clear all':'លុបទាំងអស់'}</button>` : '');
+
+  list.innerHTML = items.slice(0,6).map(s => `
+    <article class="hcard">
+      <div class="hcard-img" style="background:${s.bg}">
+        <button class="heart ${saved.has(s.id)?'saved':''}" onclick="saved.has('${s.id}')?saved.delete('${s.id}'):saved.add('${s.id}');render()" aria-label="Save">${saved.has(s.id)?'♥':'♡'}</button>
+      </div>
+      <div class="hcard-mid">
+        <span class="eyebrow">${lang==='en'?s.dEn:s.dKm}</span>
+        <h3>${lang==='en'?s.en:s.km}</h3>
+        <div class="hcard-loc">${lang==='en'?'Sample stay · Pay at property':'រីសតគំរូ · ទូទាត់នៅរីសត'}</div>
+        <div class="am-row">${s.am.map(a=>`<span class="am-pill">${a}</span>`).join('')}</div>
+      </div>
+      <div class="hcard-price">
+        <span class="rate-pill">★ ${s.rate} <small style="font-weight:500;color:#5a665f">${lang==='en'?'sample':'គំរូ'}</small></span>
+        <div>
+          <div class="price-num">$${s.price} <small style="font-size:12px;font-weight:400;color:#5a665f">/ ${lang==='en'?'night':'យប់'}</small></div>
+          <div class="price-sub">$${s.price*3} ${lang==='en'?'est. (3 nights)':'ប៉ាន់ស្មាន (3 យប់)'}</div>
+          <button class="btn-forest" onclick="location.href='resort-details.html'">${lang==='en'?'View stay →':'មើលរីសត →'}</button>
+        </div>
+      </div>
+    </article>`).join('');
+  document.getElementById('pager').innerHTML = `<button class="pg-btn active" aria-current="page">1</button><button class="pg-btn">2</button>`;
+}
+render();
+</script>
+</body>
+</html>

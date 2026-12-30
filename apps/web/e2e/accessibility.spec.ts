@@ -98,3 +98,14 @@ test('TC-025 landmarks, names, motion and optional axe scan', async ({ page, lan
   await expect(page.locator('form')).toHaveCount(0);
   await scan(page);
 });
+
+test('TC-043 listing and mobile filter drawer axe scans', async ({ page, lang }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/' + lang + '/resorts');
+  await page.locator('h1').waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  await scan(page);
+  await page.locator('#open-filters').click();
+  await scan(page);
+  await page.keyboard.press('Escape');
+});
